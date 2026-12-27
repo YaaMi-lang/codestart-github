@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tantangan Harian | CodeStart</title>
+    <meta name="description" content="Satu tantangan kode terperiksa setiap hari di CodeStart. Selesaikan untuk 15 XP dan jaga streak belajarmu.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="tantangan-harian.html" class="nav-link active">Tantangan Harian</a>
+        <a href="pencapaian.html" class="nav-link">Pencapaian</a>
+    </nav>
+</header>
+
+<main class="lesson-page daily-page">
+    <section class="lesson-header">
+        <span class="lesson-label">CODESTART • TANTANGAN HARIAN</span>
+        <h1>Satu Tantangan Setiap Hari</h1>
+        <p>Soal baru setiap tengah malam WIB, bergilir konsep Bab 1–10.
+        Selesaikan untuk <strong>+15 XP</strong> dan jaga streak belajarmu.
+        Tidak perlu menyelesaikan bab tertentu dulu — petunjuk selalu tersedia.</p>
+    </section>
+
+    <div id="dailyRoot"></div>
+
+    <section class="lesson-panel level-panel" data-level-panel>
+        <p>Memuat levelmu…</p>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="javascript.html" class="button button-primary">▶ Lanjut Belajar</a>
+        <a href="pencapaian.html" class="button button-secondary">Lihat Pencapaian →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script src="daily.js"></script>
+<script src="gamification.js"></script>
+<script src="challenges.js"></script>
+<script src="common.js"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

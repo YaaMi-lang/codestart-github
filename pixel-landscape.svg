@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" shape-rendering="crispEdges">
+<rect width="1440" height="760" fill="#168bd0"/>
+<!-- blocky clouds -->
+<g fill="#73e7e9"><path d="M0 150h70v-24h52v-24h58v24h48v-24h45v48h36v24h-60v24h-82v-24H95v24H0z"/><path d="M340 104h80V80h72V56h76v24h44v24h54v24h-40v24h-90v-24h-72v24h-90v-24h-34z"/><path d="M760 135h60v-24h68V87h66v24h50v24h74v24h-70v24h-84v-24h-75v24h-89z"/><path d="M1110 95h72V71h70V47h72v24h48v24h68v48h-72v24h-90v-24h-82v24h-86z"/></g>
+<g fill="#a3f2ef"><path d="M0 180h90v-24h60v24h70v24H0z"/><path d="M265 140h65v-24h65v24h65v24h-90v24h-70v-24h-35z"/><path d="M500 105h58V81h66v24h58v24h60v24h-90v24h-80v-24h-72z"/><path d="M895 165h65v-24h55v24h78v24H895z"/><path d="M1200 155h72v-24h62v24h106v24h-100v24h-82v-24h-58z"/></g>
+<!-- distant mountains -->
+<path fill="#315f78" d="M0 350L115 270 170 292 280 190 365 292 440 230 530 330 640 220 735 320 840 200 935 315 1030 235 1135 335 1230 205 1325 295 1390 255 1440 280V510H0Z"/>
+<path fill="#20465f" d="M0 390L115 270 170 292 280 190 365 292 440 230 530 330 640 220 735 320 840 200 935 315 1030 235 1135 335 1230 205 1325 295 1390 255 1440 280V520H0Z"/>
+<g fill="#4b8992"><path d="M280 190l-45 72 45-18 40 30z"/><path d="M640 220l-42 68 42-18 44 40z"/><path d="M840 200l-40 75 40-20 45 38z"/><path d="M1230 205l-44 68 44-18 42 38z"/></g>
+<!-- green hills -->
+<path fill="#4b9b80" d="M0 430h130v-24h130v24h115v-24h140v24h140v-24h140v24h130v-24h130v24h115v-24h140v24h100v330H0Z"/>
+<path fill="#68b879" d="M0 465h95v-24h115v24h100v-24h120v24h130v-24h120v24h115v-24h130v24h115v-24h120v24h110v295H0Z"/>
+<path fill="#347e70" d="M0 555h120v-24h100v24h145v-24h130v24h140v-24h110v24h140v-24h120v24h120v-24h115v24h140v205H0Z"/>
+<!-- pixel flowers -->
+<g fill="#e68bc7"><path d="M100 560h12v-12h12v12h12v12h-12v12h-12v-12h-12zM260 505h12v-12h12v12h12v12h-12v12h-12v-12h-12zM420 610h12v-12h12v12h12v12h-12v12h-12v-12h-12zM600 520h12v-12h12v12h12v12h-12v12h-12v-12h-12zM850 590h12v-12h12v12h12v12h-12v12h-12v-12h-12zM1080 515h12v-12h12v12h12v12h-12v12h-12v-12h-12zM1290 600h12v-12h12v12h12v12h-12v12h-12v-12h-12zM140 665h12v-12h12v12h12v12h-12v12h-12v-12h-12zM740 675h12v-12h12v12h12v12h-12v12h-12v-12h-12z"/></g>
+<g fill="#ffb5dd"><rect x="108" y="560" width="5" height="5"/><rect x="268" y="505" width="5" height="5"/><rect x="428" y="610" width="5" height="5"/><rect x="608" y="520" width="5" height="5"/><rect x="858" y="590" width="5" height="5"/><rect x="1088" y="515" width="5" height="5"/><rect x="1298" y="600" width="5" height="5"/></g>
+<!-- pixel trees -->
+<g fill="#1b5e5a"><path d="M155 445h24v-25h16v25h16v25h-16v25h-24v-25h-16zM1150 440h24v-25h16v25h16v25h-16v25h-24v-25h-16zM1320 465h24v-25h16v25h16v25h-16v25h-24v-25h-16z"/></g>
+<g fill="#267a69"><path d="M150 430h35v-24h-12v-24h-12v24h-11v24h-12v24h47v-24zM1145 425h35v-24h-12v-24h-12v24h-11v24h-12v24h47v-24zM1315 450h35v-24h-12v-24h-12v24h-11v24h-12v24h47v-24z"/></g>
+<!-- foreground pixel grass -->
+<g fill="#111832"><path d="M0 710h48v-18h24v18h48v-24h24v24h72v-18h24v18h90v-25h24v25h110v-18h24v18h95v-25h24v25h120v-18h24v18h80v-25h24v25h90v-18h24v18h100v-25h24v25h95v-18h24v18h105v-25h24v25h48v50H0z"/></g>
+<g fill="#28345b"><rect x="30" y="700" width="6" height="6"/><rect x="220" y="720" width="6" height="6"/><rect x="370" y="698" width="6" height="6"/><rect x="580" y="725" width="6" height="6"/><rect x="780" y="705" width="6" height="6"/><rect x="1010" y="720" width="6" height="6"/><rect x="1230" y="698" width="6" height="6"/><rect x="1390" y="720" width="6" height="6"/></g>
+</svg>

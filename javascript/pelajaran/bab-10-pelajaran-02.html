@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logika Tebakan | CodeStart</title>
+    <meta name="description" content="Fungsi pemeriksa: terlalu kecil, terlalu besar, atau benar.">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../../index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../../index.html" class="nav-link">Beranda</a>
+        <a href="../../javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="../../javascript/bab-10.html" class="nav-link">Bab 10</a>
+    </nav>
+</header>
+
+<main class="lesson-page">
+    <a href="../bab-10.html" class="lesson-back">← Kembali ke Bab 10</a>
+
+    <section class="lesson-header">
+        <span class="lesson-label">JAVASCRIPT • BAB 10 • PELAJARAN 02</span>
+        <h1>Logika Tebakan</h1>
+        <p>Fungsi pemeriksa: terlalu kecil, terlalu besar, atau benar.</p>
+        <div class="lesson-meta">
+            <span>⏱️ 6 menit</span>
+            <span>📚 Proyek Akhir</span>
+            <span>⭐ Pemula</span>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>🎯 Tujuan Pembelajaran</h2>
+        <p>Setelah mempelajari materi ini, kamu diharapkan mampu:</p>
+        <ul>
+            <li>Fungsi pemeriksa: terlalu kecil, terlalu besar, atau benar.</li>
+            <li>Menjelaskan kembali konsepnya dengan kata-katamu sendiri.</li>
+            <li>Mengubah contoh kode dan memprediksi hasilnya.</li>
+        </ul>
+    </section>
+
+    <section class="lesson-panel lesson-content">
+        <span class="section-eyebrow">MATERI</span>
+        <h2>Logika Tebakan</h2>
+        <p>Inti game adalah fungsi <code>cekTebakan(tebakan, target)</code> yang mengembalikan petunjuk sebagai teks.</p>
+        <p>Dengan if / else if / else: tebakan &lt; target berarti "Terlalu kecil", tebakan &gt; target berarti "Terlalu besar", selain itu "Benar!".</p>
+        <p>Karena logikanya berupa fungsi murni, ia mudah diuji dengan beberapa tebakan contoh sebelum disambungkan ke tampilan.</p>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">CONTOH PRAKTIK</span>
+        <h2>Perhatikan Contohnya</h2>
+        <div class="code-example">
+            <div class="code-topbar"><span>JavaScript</span><span>Contoh kode</span></div>
+            <pre><code>function cekTebakan(tebakan, target) {
+    if (tebakan &lt; target) return &quot;Terlalu kecil&quot;;
+    if (tebakan &gt; target) return &quot;Terlalu besar&quot;;
+    return &quot;Benar!&quot;;
+}
+console.log(cekTebakan(30, 50));</code></pre>
+        </div>
+        <p><strong>Tantangan:</strong> Ubah contoh kode di editor sebelah kanan. Sebelum menjalankan, tebak dulu hasilnya.</p>
+    </section>
+
+    <section class="lesson-panel deepen-panel">
+        <span class="section-eyebrow">PENDALAMAN</span>
+        <h2>Merakit semua konsep jadi game</h2>
+        <p>Game tebak angka memakai hampir semua yang sudah kamu pelajari: variabel menyimpan target, fungsi memeriksa tebakan, percabangan memberi petunjuk, perulangan menjalankan ronde, dan DOM menampilkan hasilnya. Begitulah program nyata dibangun — konsep kecil yang dirangkai.</p>
+        <h3>Kesalahan umum pemula</h3>
+        <ul>
+            <li>Lupa membatasi percobaan sehingga game tidak pernah berakhir.</li>
+            <li>Membandingkan tebakan teks dari input tanpa mengubahnya menjadi angka.</li>
+            <li>Menulis semua logika dalam satu blok panjang; pecah jadi fungsi kecil yang mudah diuji.</li>
+        </ul>
+        <p>Setelah membaca ini, kerjakan tantangan terperiksa di sebelah kanan.
+        Tebak dulu hasilnya sebelum menekan tombol periksa — tebakan yang
+        meleset justru menunjukkan bagian mana yang belum kamu pahami.</p>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">COBA SENDIRI</span>
+        <h2>🧑‍💻 Praktikkan Kodemu</h2>
+        <p>Ubah kode berikut, lalu tekan Jalankan Kode untuk melihat hasilnya.</p>
+        <textarea id="codeEditor" class="lesson-editor" spellcheck="false">function cekTebakan(tebakan, target) {
+    if (tebakan &lt; target) return &quot;Terlalu kecil&quot;;
+    if (tebakan &gt; target) return &quot;Terlalu besar&quot;;
+    return &quot;Benar!&quot;;
+}
+console.log(cekTebakan(30, 50));</textarea>
+        <div class="editor-actions">
+            <button type="button" class="button button-primary" id="runCode">▶ Jalankan Kode</button>
+            <button type="button" class="button button-secondary" id="resetCode">Reset Kode</button>
+        </div>
+        <div class="output-container">
+            <div class="output-heading">Console Output</div>
+            <pre id="codeOutput">Hasil program akan muncul di sini...</pre>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">UJI PEMAHAMAN</span>
+        <h2>📝 Latihan Singkat</h2>
+        <div class="lesson-question">
+            <h3>Apa hasil cekTebakan(70, 50)?</h3>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="0">
+                Terlalu kecil
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="1">
+                Terlalu besar
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="2">
+                Benar!
+            </label>
+            <button type="button" class="button button-primary" id="checkAnswer">Periksa Jawaban</button>
+            <div id="quizFeedback" class="quiz-feedback"></div>
+        </div>
+    </section>
+
+    <section class="lesson-completion">
+        <span class="section-eyebrow">PELAJARAN 02</span>
+        <h2>Sudah Memahami Materi?</h2>
+        <p>Jawab kuis dengan benar dan luluskan tantangan kode, lalu tandai pelajaran ini selesai untuk menyimpan progres dan mendapatkan 10 XP.</p>
+        <button type="button" class="button button-primary" id="completeLesson">Tandai Selesai ✓</button>
+        <p id="completionMessage"></p>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="bab-10-pelajaran-01.html" class="button button-secondary">← Pelajaran Sebelumnya</a>
+        <a href="bab-10-pelajaran-03.html" class="button button-primary">Pelajaran Selanjutnya →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script>
+"use strict";
+const STORAGE_KEY = "codestart-progress-v1";
+const LESSON_KEY = "9-1";
+const CORRECT_ANSWER = "1";
+let quizCorrect = false;
+
+document.getElementById("checkAnswer").addEventListener("click", () => {
+    const selected = document.querySelector('input[name="quiz"]:checked');
+    const feedback = document.getElementById("quizFeedback");
+    if (!selected) {
+        quizCorrect = false;
+        feedback.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+        feedback.className = "quiz-feedback incorrect";
+        return;
+    }
+    quizCorrect = selected.value === CORRECT_ANSWER;
+    feedback.textContent = quizCorrect
+        ? "Benar! 70 lebih besar dari target 50, jadi petunjuknya &quot;Terlalu besar&quot;."
+        : "Belum tepat. 70 lebih besar dari target 50, jadi petunjuknya &quot;Terlalu besar&quot;.";
+    feedback.className = "quiz-feedback " + (quizCorrect ? "correct" : "incorrect");
+});
+
+function getProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.completed)) return saved;
+    } catch (_) {}
+    return { completed: [], xp: 0 };
+}
+
+const completeButton = document.getElementById("completeLesson");
+const completionMessage = document.getElementById("completionMessage");
+
+function refreshCompletion() {
+    const done = getProgress().completed.includes(LESSON_KEY);
+    completeButton.textContent = done ? "✓ Pelajaran Selesai" : "Tandai Selesai ✓";
+    if (done) completionMessage.textContent =
+        "Pelajaran ini sudah tersimpan dalam progres belajarmu.";
+}
+
+completeButton.addEventListener("click", () => {
+    const progress = getProgress();
+    if (progress.completed.includes(LESSON_KEY)) {
+        completionMessage.textContent =
+            "Pelajaran ini sudah pernah diselesaikan. XP tidak bertambah lagi.";
+        return;
+    }
+    if (!quizCorrect) {
+        completionMessage.textContent =
+            "Jawab kuis dengan benar terlebih dahulu, lalu tandai selesai.";
+        return;
+    }
+    progress.completed.push(LESSON_KEY);
+    progress.xp = (Number(progress.xp) || 0) + 10;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (_) {}
+    refreshCompletion();
+    completionMessage.textContent = "Hebat! Pelajaran selesai. Kamu mendapatkan 10 XP! 🎉";
+});
+
+refreshCompletion();
+</script>
+<script src="../../challenges.js"></script>
+<script src="../../daily.js"></script>
+<script src="../../gamification.js"></script>
+<script src="../../common.js"></script>
+<script src="../../supabase-config.js"></script>
+<script src="../../auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengubah Style dan Class | CodeStart</title>
+    <meta name="description" content="Mengubah warna dan menandai elemen dengan class.">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../../index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../../index.html" class="nav-link">Beranda</a>
+        <a href="../../javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="../../javascript/bab-09.html" class="nav-link">Bab 09</a>
+    </nav>
+</header>
+
+<main class="lesson-page">
+    <a href="../bab-09.html" class="lesson-back">← Kembali ke Bab 09</a>
+
+    <section class="lesson-header">
+        <span class="lesson-label">JAVASCRIPT • BAB 09 • PELAJARAN 03</span>
+        <h1>Mengubah Style dan Class</h1>
+        <p>Mengubah warna dan menandai elemen dengan class.</p>
+        <div class="lesson-meta">
+            <span>⏱️ 6 menit</span>
+            <span>📚 Manipulasi DOM</span>
+            <span>⭐ Pemula</span>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>🎯 Tujuan Pembelajaran</h2>
+        <p>Setelah mempelajari materi ini, kamu diharapkan mampu:</p>
+        <ul>
+            <li>Mengubah warna dan menandai elemen dengan class.</li>
+            <li>Menjelaskan kembali konsepnya dengan kata-katamu sendiri.</li>
+            <li>Mengubah contoh kode dan memprediksi hasilnya.</li>
+        </ul>
+    </section>
+
+    <section class="lesson-panel lesson-content">
+        <span class="section-eyebrow">MATERI</span>
+        <h2>Mengubah Style dan Class</h2>
+        <p>JavaScript bisa mengubah gaya elemen lewat <code>element.style</code>, misalnya <code>kotak.style.backgroundColor = "gold";</code></p>
+        <p>Cara yang lebih rapi: tambahkan <strong>class</strong> dengan <code>classList.add("aktif")</code>, dan biarkan CSS yang mengatur tampilannya.</p>
+        <p>Class aktif sering dipakai untuk menandai menu terpilih, jawaban benar, atau kartu yang sedang dibuka.</p>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">CONTOH PRAKTIK</span>
+        <h2>Perhatikan Contohnya</h2>
+        <div class="code-example">
+            <div class="code-topbar"><span>JavaScript</span><span>Contoh kode</span></div>
+            <pre><code>let kotak = document.querySelector(&quot;#kotak&quot;);
+kotak.classList.add(&quot;aktif&quot;);
+kotak.style.backgroundColor = &quot;gold&quot;;</code></pre>
+        </div>
+        <p><strong>Tantangan:</strong> Ubah contoh kode di editor sebelah kanan. Sebelum menjalankan, tebak dulu hasilnya.</p>
+    </section>
+
+    <section class="lesson-panel deepen-panel">
+        <span class="section-eyebrow">PENDALAMAN</span>
+        <h2>DOM: jembatan kode dan tampilan</h2>
+        <p>Sampai bab ini outputmu hanya teks di console. DOM (Document Object Model) adalah jembatan ke halaman sungguhan: JavaScript bisa membaca dan mengubah elemen yang dilihat pengguna, dan menanggapi klik mereka. Inilah yang membuat website terasa hidup.</p>
+        <h3>Kesalahan umum pemula</h3>
+        <ul>
+            <li>Salah menulis id pada querySelector sehingga elemen tidak ditemukan (null).</li>
+            <li>Mengira textContent dan innerHTML sama; textContent aman untuk teks biasa.</li>
+            <li>Memanggil fungsi handler langsung saat addEventListener, bukan menyerahkannya untuk dipanggil nanti.</li>
+        </ul>
+        <p>Setelah membaca ini, kerjakan tantangan terperiksa di sebelah kanan.
+        Tebak dulu hasilnya sebelum menekan tombol periksa — tebakan yang
+        meleset justru menunjukkan bagian mana yang belum kamu pahami.</p>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">COBA SENDIRI</span>
+        <h2>🧑‍💻 Praktikkan Kodemu</h2>
+        <p>Ubah kode berikut, lalu tekan Jalankan Kode untuk melihat hasilnya.</p>
+        <textarea id="codeEditor" class="lesson-editor" spellcheck="false">let kotak = document.querySelector(&quot;#kotak&quot;);
+kotak.classList.add(&quot;aktif&quot;);
+kotak.style.backgroundColor = &quot;gold&quot;;</textarea>
+        <div class="editor-actions">
+            <button type="button" class="button button-primary" id="runCode">▶ Jalankan Kode</button>
+            <button type="button" class="button button-secondary" id="resetCode">Reset Kode</button>
+        </div>
+        <div class="output-container">
+            <div class="output-heading">Console Output</div>
+            <pre id="codeOutput">Hasil program akan muncul di sini...</pre>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">UJI PEMAHAMAN</span>
+        <h2>📝 Latihan Singkat</h2>
+        <div class="lesson-question">
+            <h3>classList.add(&quot;aktif&quot;) berfungsi untuk?</h3>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="0">
+                Menghapus elemen
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="1">
+                Menambah class aktif ke elemen
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="2">
+                Membuat elemen baru
+            </label>
+            <button type="button" class="button button-primary" id="checkAnswer">Periksa Jawaban</button>
+            <div id="quizFeedback" class="quiz-feedback"></div>
+        </div>
+    </section>
+
+    <section class="lesson-completion">
+        <span class="section-eyebrow">PELAJARAN 03</span>
+        <h2>Sudah Memahami Materi?</h2>
+        <p>Jawab kuis dengan benar dan luluskan tantangan kode, lalu tandai pelajaran ini selesai untuk menyimpan progres dan mendapatkan 10 XP.</p>
+        <button type="button" class="button button-primary" id="completeLesson">Tandai Selesai ✓</button>
+        <p id="completionMessage"></p>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="bab-09-pelajaran-02.html" class="button button-secondary">← Pelajaran Sebelumnya</a>
+        <a href="bab-09-pelajaran-04.html" class="button button-primary">Pelajaran Selanjutnya →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script>
+"use strict";
+const STORAGE_KEY = "codestart-progress-v1";
+const LESSON_KEY = "8-2";
+const CORRECT_ANSWER = "1";
+let quizCorrect = false;
+
+document.getElementById("checkAnswer").addEventListener("click", () => {
+    const selected = document.querySelector('input[name="quiz"]:checked');
+    const feedback = document.getElementById("quizFeedback");
+    if (!selected) {
+        quizCorrect = false;
+        feedback.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+        feedback.className = "quiz-feedback incorrect";
+        return;
+    }
+    quizCorrect = selected.value === CORRECT_ANSWER;
+    feedback.textContent = quizCorrect
+        ? "Benar! classList.add menambahkan class tanpa menghapus class lain yang sudah ada."
+        : "Belum tepat. classList.add menambahkan class tanpa menghapus class lain yang sudah ada.";
+    feedback.className = "quiz-feedback " + (quizCorrect ? "correct" : "incorrect");
+});
+
+function getProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.completed)) return saved;
+    } catch (_) {}
+    return { completed: [], xp: 0 };
+}
+
+const completeButton = document.getElementById("completeLesson");
+const completionMessage = document.getElementById("completionMessage");
+
+function refreshCompletion() {
+    const done = getProgress().completed.includes(LESSON_KEY);
+    completeButton.textContent = done ? "✓ Pelajaran Selesai" : "Tandai Selesai ✓";
+    if (done) completionMessage.textContent =
+        "Pelajaran ini sudah tersimpan dalam progres belajarmu.";
+}
+
+completeButton.addEventListener("click", () => {
+    const progress = getProgress();
+    if (progress.completed.includes(LESSON_KEY)) {
+        completionMessage.textContent =
+            "Pelajaran ini sudah pernah diselesaikan. XP tidak bertambah lagi.";
+        return;
+    }
+    if (!quizCorrect) {
+        completionMessage.textContent =
+            "Jawab kuis dengan benar terlebih dahulu, lalu tandai selesai.";
+        return;
+    }
+    progress.completed.push(LESSON_KEY);
+    progress.xp = (Number(progress.xp) || 0) + 10;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (_) {}
+    refreshCompletion();
+    completionMessage.textContent = "Hebat! Pelajaran selesai. Kamu mendapatkan 10 XP! 🎉";
+});
+
+refreshCompletion();
+</script>
+<script src="../../challenges.js"></script>
+<script src="../../daily.js"></script>
+<script src="../../gamification.js"></script>
+<script src="../../common.js"></script>
+<script src="../../supabase-config.js"></script>
+<script src="../../auth.js"></script>
+</body>
+</html>

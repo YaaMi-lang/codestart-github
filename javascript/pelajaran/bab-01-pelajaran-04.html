@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komentar dalam Kode | CodeStart</title>
+    <link rel="stylesheet" href="../../style.css">
+
+    <style>
+        .lesson04-wrapper {
+            width: min(900px, 92%);
+            margin: 40px auto 80px;
+        }
+
+        .lesson04-breadcrumb {
+            margin-bottom: 25px;
+            color: var(--muted, #a6b4cc);
+        }
+
+        .lesson04-breadcrumb a,
+        .lesson04-navigation a {
+            color: var(--accent, #5593ff);
+            text-decoration: none;
+        }
+
+        .lesson04-hero,
+        .lesson04-panel {
+            padding: 28px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border, #293750);
+            border-radius: 16px;
+            background: var(--panel, #111b2e);
+        }
+
+        .lesson04-hero h1 {
+            font-size: clamp(27px, 5vw, 38px);
+            margin: 12px 0;
+        }
+
+        .lesson04-tag {
+            color: #8db7ff;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .lesson04-panel h2 {
+            margin-top: 0;
+        }
+
+        .lesson04-panel p,
+        .lesson04-panel li {
+            line-height: 1.8;
+        }
+
+        .lesson04-example {
+            padding: 18px;
+            background: #080d18;
+            border: 1px solid var(--border, #293750);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .lesson04-example code {
+            color: #9fc2ff;
+            white-space: pre;
+        }
+
+        .lesson04-editor {
+            width: 100%;
+            min-height: 190px;
+            padding: 16px;
+            resize: vertical;
+            border: 1px solid var(--border, #293750);
+            border-radius: 10px;
+            background: #080d18;
+            color: #b9d4ff;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .lesson04-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .lesson04-btn {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--accent, #5593ff);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .lesson04-btn.secondary {
+            background: #293750;
+        }
+
+        .lesson04-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .lesson04-output {
+            min-height: 75px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #080d18;
+            color: #9fe3ae;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .lesson04-option {
+            display: block;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid var(--border, #293750);
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .lesson04-option input {
+            margin-right: 9px;
+        }
+
+        .lesson04-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .lesson04-correct {
+            color: #7ee0a0;
+        }
+
+        .lesson04-incorrect {
+            color: #ff8585;
+        }
+
+        .lesson04-navigation {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .lesson04-hero,
+            .lesson04-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../auth.css">
+</head>
+
+<body>
+
+    <main class="lesson04-wrapper">
+
+        <div class="lesson04-breadcrumb">
+            <a href="../bab-01.html">← Kembali ke Bab 1</a>
+            <span> / Lesson 04</span>
+        </div>
+
+        <section class="lesson04-hero">
+            <span class="lesson04-tag">BAB 01 • PELAJARAN 04</span>
+            <h1>💬 Komentar dalam Kode</h1>
+            <p>
+                Pelajari cara memberikan catatan di dalam kode
+                agar program lebih mudah dipahami dan dikelola.
+            </p>
+            <p>⏱️ Estimasi belajar: 4 menit</p>
+        </section>
+
+        <section class="lesson04-panel">
+            <h2>🎯 Tujuan Pembelajaran</h2>
+            <p>Setelah menyelesaikan pelajaran ini, kamu diharapkan mampu:</p>
+            <ul>
+                <li>Memahami pengertian komentar dalam pemrograman.</li>
+                <li>Membuat komentar satu baris menggunakan //.</li>
+                <li>Membuat komentar beberapa baris menggunakan /* */.</li>
+                <li>Memahami manfaat komentar dalam kode program.</li>
+            </ul>
+        </section>
+
+        <section class="lesson04-panel">
+            <h2>1. Apa Itu Komentar dalam Kode?</h2>
+            <p>
+                Komentar adalah catatan atau keterangan yang ditulis
+                di dalam kode program untuk membantu programmer
+                memahami maksud dari suatu bagian kode.
+            </p>
+            <p>
+                Komentar tidak akan dijalankan sebagai instruksi
+                oleh JavaScript. Artinya, komentar hanya berfungsi
+                sebagai penjelasan bagi orang yang membaca kode.
+            </p>
+
+            <div class="lesson04-example">
+                <code>// Ini adalah komentar
+console.log("Halo, CodeStart!");</code>
+            </div>
+
+            <p>
+                Pada contoh tersebut, JavaScript hanya menjalankan
+                perintah console.log(). Baris komentar akan diabaikan.
+            </p>
+        </section>
+
+        <section class="lesson04-panel">
+            <h2>2. Komentar Satu Baris (Single-line)</h2>
+            <p>
+                Komentar satu baris dibuat menggunakan dua garis miring
+                atau <code>//</code>.
+            </p>
+
+            <div class="lesson04-example">
+                <code>// Menampilkan nama pengguna
+console.log("Nama: Hafidz");
+
+// Menampilkan kelas
+console.log("Kelas: TI24B");</code>
+            </div>
+
+            <p>
+                Semua teks setelah tanda // pada baris tersebut
+                akan dianggap sebagai komentar.
+            </p>
+        </section>
+
+        <section class="lesson04-panel">
+            <h2>3. Komentar Beberapa Baris (Multi-line)</h2>
+            <p>
+                Jika ingin menulis komentar yang terdiri dari beberapa
+                baris, JavaScript menyediakan tanda <code>/* */</code>.
+            </p>
+
+            <div class="lesson04-example">
+                <code>/*
+Program sederhana untuk menampilkan
+identitas seorang mahasiswa.
+*/
+
+console.log("Nama: Hafidz");
+console.log("Kelas: TI24B");</code>
+            </div>
+
+            <p>
+                Semua tulisan yang berada di antara tanda
+                <code>/*</code> dan <code>*/</code> akan dianggap
+                sebagai komentar.
+            </p>
+        </section>
+
+        <section class="lesson04-panel">
+            <h2>4. Mengapa Komentar Penting?</h2>
+            <p>
+                Komentar sangat membantu ketika kita membuat program,
+                terutama saat kode sudah semakin panjang.
+            </p>
+
+            <ul>
+                <li>Menjelaskan fungsi dari bagian kode tertentu.</li>
+                <li>Membantu programmer lain memahami program.</li>
+                <li>Mempermudah proses perbaikan dan pengembangan kode.</li>
+                <li>Mengingatkan programmer tentang tujuan suatu instruksi.</li>
+            </ul>
+
+            <p>
+                Biasakan menulis komentar yang jelas dan sesuai
+                dengan fungsi kode agar program lebih mudah dipelajari.
+            </p>
+        </section>
+
+        <section class="lesson04-panel">
+            <h2>💻 Praktik Langsung</h2>
+            <p>
+                Sekarang buatlah program sederhana dengan menerapkan
+                komentar satu baris dan komentar beberapa baris.
+            </p>
+
+            <p><strong>Tantangan:</strong></p>
+            <ol>
+                <li>Buat komentar satu baris untuk menjelaskan program.</li>
+                <li>Buat komentar beberapa baris.</li>
+                <li>Gunakan console.log() untuk menampilkan nama dan kelas.</li>
+                <li>Pastikan komentar tidak muncul sebagai output.</li>
+            </ol>
+
+            <textarea
+                id="codeEditor"
+                class="lesson04-editor"
+                spellcheck="false"
+                placeholder="Tulis kode JavaScript kamu di sini..."
+            ></textarea>
+
+            <div class="lesson04-actions">
+                <button class="lesson04-btn" id="runCode">▶ Jalankan Kode</button>
+                <button class="lesson04-btn secondary" id="resetCode">↻ Reset</button>
+            </div>
+
+            <h3>Output:</h3>
+            <pre id="codeOutput" class="lesson04-output">Hasil program akan muncul di sini...</pre>
+        </section>
+
+        <section class="lesson04-panel">
+            <h2>📝 Kuis Pemahaman</h2>
+            <p><strong>Manakah tanda yang digunakan untuk membuat komentar satu baris di JavaScript?</strong></p>
+
+            <label class="lesson04-option">
+                <input type="radio" name="quiz" value="0">
+                //
+            </label>
+
+            <label class="lesson04-option">
+                <input type="radio" name="quiz" value="1">
+                **
+            </label>
+
+            <label class="lesson04-option">
+                <input type="radio" name="quiz" value="2">
+                ##
+            </label>
+
+            <button class="lesson04-btn" id="checkAnswer">Periksa Jawaban</button>
+
+            <p id="quizFeedback" class="lesson04-feedback"></p>
+        </section>
+
+        <section class="lesson04-panel" style="text-align: center;">
+            <h2>🏆 Selesaikan Pelajaran</h2>
+            <p>
+                Kamu sudah mempelajari dasar-dasar pemrograman JavaScript
+                pada Bab 01. Selesaikan kuis untuk mendapatkan XP.
+            </p>
+
+            <button class="lesson04-btn" id="completeLesson">
+                Tandai Selesai (+10 XP)
+            </button>
+
+            <p id="completionMessage"></p>
+        </section>
+
+        <div class="lesson04-navigation">
+            <a href="bab-01-pelajaran-03.html">← Pelajaran Sebelumnya</a>
+            <a href="../rangkuman-bab-01.html">Rangkuman Bab 01 →</a>
+        </div>
+
+    </main>
+
+    <script>
+        // CODE PLAYGROUND
+        const editor = document.getElementById("codeEditor");
+        const output = document.getElementById("codeOutput");
+
+        const originalCode = "";
+
+        document.getElementById("runCode").addEventListener("click", () => {
+            const logs = [];
+            const originalLog = console.log;
+
+            try {
+                console.log = (...args) => {
+                    logs.push(
+                        args.map(value => {
+                            if (typeof value === "object" && value !== null) {
+                                return JSON.stringify(value);
+                            }
+                            return String(value);
+                        }).join(" ")
+                    );
+                };
+
+                new Function(editor.value)();
+
+                output.textContent = logs.join("\n") ||
+                    "(Program tidak menghasilkan output)";
+            } catch (error) {
+                output.textContent = error.name + ": " + error.message;
+            } finally {
+                console.log = originalLog;
+            }
+        });
+
+        document.getElementById("resetCode").addEventListener("click", () => {
+            editor.value = originalCode;
+            output.textContent = "Hasil program akan muncul di sini...";
+        });
+
+
+        // KUIS
+        let quizCorrect = false;
+
+        document.getElementById("checkAnswer").addEventListener("click", () => {
+            const selected = document.querySelector('input[name="quiz"]:checked');
+            const feedback = document.getElementById("quizFeedback");
+
+            if (!selected) {
+                feedback.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+                feedback.className = "lesson04-feedback lesson04-incorrect";
+                return;
+            }
+
+            if (selected.value === "0") {
+                quizCorrect = true;
+                feedback.textContent =
+                    "Benar! Tanda // digunakan untuk membuat komentar satu baris.";
+                feedback.className = "lesson04-feedback lesson04-correct";
+            } else {
+                quizCorrect = false;
+                feedback.textContent =
+                    "Belum tepat. Ingat, komentar satu baris menggunakan dua garis miring.";
+                feedback.className = "lesson04-feedback lesson04-incorrect";
+            }
+        });
+
+
+        // PROGRES DAN XP
+        const STORAGE_KEY = "codestart-progress-v1";
+        const LESSON_KEY = "0-3";
+
+        function getProgress() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+                if (
+                    saved &&
+                    Array.isArray(saved.completed) &&
+                    typeof saved.xp === "number"
+                ) {
+                    return saved;
+                }
+            } catch (error) {
+                console.warn("Data progres tidak dapat dibaca.", error);
+            }
+
+            return {
+                completed: [],
+                xp: 0
+            };
+        }
+
+ 
+        
+        document.getElementById("completeLesson").addEventListener("click", () => {
+            const message = document.getElementById("completionMessage");
+
+            if (!quizCorrect) {
+                message.textContent =
+                    "Selesaikan kuis dengan jawaban yang benar terlebih dahulu.";
+                return;
+            }
+
+            const progress = getProgress();
+
+            if (!progress.completed.includes(LESSON_KEY)) {
+                progress.completed.push(LESSON_KEY);
+                progress.xp += 10;
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+
+                message.textContent =
+                    "Selamat! Kamu mendapatkan 10 XP! 🎉";
+            } else {
+                message.textContent =
+                    "Pelajaran sudah selesai. Membuka rangkuman Bab 01...";
+            }
+
+            setTimeout(() => {
+                window.location.href = "../rangkuman-bab-01.html";
+            }, 1400);
+        });
+
+        const currentProgress = getProgress();
+
+        if (currentProgress.completed.includes(LESSON_KEY)) {
+            document.getElementById("completionMessage").textContent =
+                "Pelajaran ini sudah selesai! Kamu bisa membuka rangkuman Bab 01.";
+
+            document.getElementById("completeLesson").disabled = false;
+        }
+
+    </script>
+
+    <script src="../../challenges.js"></script>
+<script src="../../daily.js"></script>
+<script src="../../gamification.js"></script>
+<script src="../../common.js"></script>
+<script src="../../supabase-config.js"></script>
+<script src="../../auth.js"></script>
+</body>
+</html>

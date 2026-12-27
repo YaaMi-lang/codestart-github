@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pencapaian | CodeStart</title>
+    <meta name="description" content="Level, lencana, streak, dan peta perjalanan belajarmu di CodeStart.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="tantangan-harian.html" class="nav-link">Tantangan Harian</a>
+        <a href="pencapaian.html" class="nav-link active">Pencapaian</a>
+    </nav>
+</header>
+
+<main class="lesson-page achievement-page">
+    <section class="lesson-header">
+        <span class="lesson-label">CODESTART • PENCAPAIAN</span>
+        <h1>Pencapaianmu</h1>
+        <p>Level, lencana, streak, dan peta perjalananmu dalam satu tempat.
+        Terus belajar untuk membuka semuanya.</p>
+    </section>
+
+    <section class="lesson-panel level-panel" data-level-panel>
+        <p>Memuat levelmu…</p>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">RINGKASAN</span>
+        <h2>Statistik Perjalanan</h2>
+        <div class="achievement-summary" data-achievement-summary>
+            <p>Memuat ringkasan…</p>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">PETA PERJALANAN</span>
+        <h2>Sepuluh Bab JavaScript</h2>
+        <p>Klik bab untuk membukanya. Penanda menunjukkan posisimu sekarang,
+        bintang menunjukkan proyek dan lencana bab yang sudah terbuka.</p>
+        <div data-journey-map>
+            <p>Memuat peta perjalanan…</p>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">GALERI LENCANA</span>
+        <h2>Lencana Pencapaian</h2>
+        <p data-badge-count>Memuat lencana…</p>
+        <div class="badge-gallery" data-badge-gallery>
+            <p>Memuat galeri lencana…</p>
+        </div>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="javascript.html" class="button button-primary">▶ Lanjut Belajar</a>
+        <a href="tantangan-harian.html" class="button button-secondary">Tantangan Hari Ini →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script src="daily.js"></script>
+<script src="gamification.js"></script>
+<script src="common.js"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

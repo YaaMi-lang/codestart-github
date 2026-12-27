@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk | CodeStart</title>
+    <meta name="description" content="Masuk atau daftar CodeStart agar progres belajarmu tersimpan di cloud dan mengikuti akunmu di perangkat mana pun.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="tantangan-harian.html" class="nav-link">Tantangan Harian</a>
+        <a href="pencapaian.html" class="nav-link">Pencapaian</a>
+    </nav>
+</header>
+
+<main class="lesson-page auth-page">
+    <section class="lesson-header">
+        <span class="lesson-label">CODESTART • AKUN</span>
+        <h1>Progresmu, di mana pun</h1>
+        <p>Dengan akun, pelajaran selesai, XP, lencana, dan streak kamu
+        tersimpan di cloud dan mengikuti akunmu di perangkat mana pun.
+        Tanpa akun pun CodeStart tetap bisa dipakai — progresmu
+        tersimpan di browser ini sebagai mode tamu, dan akan tergabung
+        otomatis saat kamu masuk.</p>
+    </section>
+
+    <section class="lesson-panel" id="authPanel">
+        <div class="auth-tabs" role="tablist" aria-label="Pilih masuk atau daftar">
+            <button type="button" class="auth-tab is-active" id="tabSignIn"
+                    role="tab" aria-selected="true">Masuk</button>
+            <button type="button" class="auth-tab" id="tabSignUp"
+                    role="tab" aria-selected="false">Daftar</button>
+        </div>
+
+        <div class="auth-message" id="authMessage" role="status"
+             aria-live="polite"></div>
+
+        <form class="auth-form" id="authForm" novalidate>
+            <div class="auth-field" id="nameField" hidden>
+                <label for="displayName">Nama tampilan</label>
+                <input id="displayName" name="displayName" type="text"
+                       autocomplete="name" maxlength="40"
+                       placeholder="Mis. Rani Coder">
+            </div>
+            <div class="auth-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email"
+                       autocomplete="email" required
+                       placeholder="nama@email.com">
+            </div>
+            <div class="auth-field">
+                <label for="password">Kata sandi</label>
+                <input id="password" name="password" type="password"
+                       autocomplete="current-password" required
+                       minlength="6" placeholder="Minimal 6 karakter">
+                <span class="auth-hint">Kata sandi tidak pernah kami lihat
+                    atau simpan sendiri — ditangani aman oleh Supabase Auth.</span>
+            </div>
+            <button type="submit" class="button button-primary" id="authSubmit">
+                Masuk
+            </button>
+        </form>
+
+        <div class="auth-links">
+            <button type="button" class="auth-link-button" id="forgotPassword">
+                Lupa kata sandi?
+            </button>
+            <a href="javascript.html">Lanjut sebagai tamu →</a>
+        </div>
+
+        <p class="sync-status-line" data-sync-status></p>
+    </section>
+
+    <section class="lesson-panel" id="signedInPanel" hidden>
+        <span class="section-eyebrow">SUDAH MASUK</span>
+        <h2 id="signedInTitle">Kamu sudah masuk</h2>
+        <p id="signedInText">Progresmu tersinkron ke cloud.</p>
+        <div class="lesson-navigation">
+            <a href="profil.html" class="button button-primary">Lihat Profil</a>
+            <a href="javascript.html" class="button button-secondary">▶ Lanjut Belajar</a>
+        </div>
+        <p class="sync-status-line" data-sync-status></p>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script src="daily.js"></script>
+<script src="gamification.js"></script>
+<script src="common.js"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+<script>
+(function () {
+    "use strict";
+    var mode = "signin";
+    var form = document.getElementById("authForm");
+    var message = document.getElementById("authMessage");
+    var submit = document.getElementById("authSubmit");
+    var nameField = document.getElementById("nameField");
+    var password = document.getElementById("password");
+
+    function show(text, kind) {
+        message.textContent = text;
+        message.className = "auth-message is-" + kind;
+    }
+    function setMode(next) {
+        mode = next;
+        var signIn = mode === "signin";
+        document.getElementById("tabSignIn").classList.toggle("is-active", signIn);
+        document.getElementById("tabSignUp").classList.toggle("is-active", !signIn);
+        document.getElementById("tabSignIn").setAttribute("aria-selected", signIn);
+        document.getElementById("tabSignUp").setAttribute("aria-selected", !signIn);
+        nameField.hidden = signIn;
+        submit.textContent = signIn ? "Masuk" : "Daftar & Mulai";
+        password.autocomplete = signIn ? "current-password" : "new-password";
+        message.className = "auth-message";
+        message.textContent = "";
+    }
+    document.getElementById("tabSignIn").addEventListener("click", function () {
+        setMode("signin");
+    });
+    document.getElementById("tabSignUp").addEventListener("click", function () {
+        setMode("signup");
+    });
+
+    function refreshSignedIn() {
+        var user = window.CodeStartAuth && window.CodeStartAuth.getUser();
+        document.getElementById("authPanel").hidden = Boolean(user);
+        document.getElementById("signedInPanel").hidden = !user;
+        if (user) {
+            var profile = window.CodeStartAuth.getProfile();
+            document.getElementById("signedInTitle").textContent =
+                "Halo, " + (profile && profile.display_name || "Coder") + "!";
+            document.getElementById("signedInText").textContent =
+                "Kamu masuk sebagai " + user.email +
+                ". Progresmu tersinkron ke cloud.";
+        }
+    }
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var auth = window.CodeStartAuth;
+        if (!auth || !auth.configured) {
+            show("Akun belum dihubungkan ke Supabase. Pemilik situs perlu " +
+                 "mengisi supabase-config.js dulu (lihat PANDUAN-SUPABASE.md). " +
+                 "Sementara itu kamu bisa lanjut sebagai tamu.", "error");
+            return;
+        }
+        var email = document.getElementById("email").value.trim();
+        var pass = password.value;
+        var name = document.getElementById("displayName").value.trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+            show("Format emailnya belum benar. Contoh: nama@email.com", "error");
+            return;
+        }
+        if (pass.length < 6) {
+            show("Kata sandi minimal 6 karakter ya.", "error");
+            return;
+        }
+        if (mode === "signup" && !name) {
+            show("Isi nama tampilanmu dulu ya.", "error");
+            return;
+        }
+        submit.disabled = true;
+        submit.textContent = "Sebentar…";
+        try {
+            if (mode === "signup") {
+                var data = await auth.signUp(email, pass, name);
+                if (data.session) {
+                    show("Akun dibuat dan kamu sudah masuk. Selamat belajar!", "success");
+                    await auth.ready;
+                    refreshSignedIn();
+                } else {
+                    show("Akun dibuat! Kami mengirim tautan konfirmasi ke " +
+                         email + ". Buka tautan itu, lalu masuk di sini.", "success");
+                    setMode("signin");
+                }
+            } else {
+                await auth.signIn(email, pass);
+                show("Berhasil masuk. Progresmu sedang disinkronkan…", "success");
+                refreshSignedIn();
+            }
+        } catch (error) {
+            show(auth.translateAuthError(error), "error");
+        } finally {
+            submit.disabled = false;
+            submit.textContent = mode === "signin" ? "Masuk" : "Daftar & Mulai";
+        }
+    });
+
+    document.getElementById("forgotPassword").addEventListener("click", async function () {
+        var auth = window.CodeStartAuth;
+        var email = document.getElementById("email").value.trim();
+        if (!auth || !auth.configured) {
+            show("Akun belum dihubungkan ke Supabase, jadi reset kata sandi " +
+                 "belum tersedia.", "error");
+            return;
+        }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+            show("Isi emailmu dulu, lalu klik Lupa kata sandi lagi.", "error");
+            return;
+        }
+        try {
+            await auth.resetPassword(email);
+            show("Tautan reset kata sandi dikirim ke " + email +
+                 ". Periksa kotak masuk (dan folder spam) ya.", "success");
+        } catch (error) {
+            show(auth.translateAuthError(error), "error");
+        }
+    });
+
+    if (window.CodeStartAuth) {
+        window.CodeStartAuth.ready.then(refreshSignedIn);
+        document.addEventListener("codestart:auth", refreshSignedIn);
+        if (!window.CodeStartAuth.configured) {
+            show("Mode tamu: akun belum dihubungkan ke Supabase, jadi " +
+                 "progres tersimpan di browser ini. Pemilik situs dapat " +
+                 "mengaktifkannya lewat PANDUAN-SUPABASE.md.", "success");
+        }
+    }
+})();
+</script>
+</body>
+</html>

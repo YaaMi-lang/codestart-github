@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apa Itu Variabel? | CodeStart</title>
+    <link rel="stylesheet" href="../../style.css">
+
+    <style>
+        .lesson04-wrapper {
+            width: min(900px, 92%);
+            margin: 40px auto 80px;
+        }
+
+        .lesson04-breadcrumb {
+            margin-bottom: 25px;
+            color: var(--muted, #a6b4cc);
+        }
+
+        .lesson04-breadcrumb a,
+        .lesson04-navigation a {
+            color: var(--accent, #5593ff);
+            text-decoration: none;
+        }
+
+        .lesson04-hero,
+        .lesson04-panel {
+            padding: 28px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border, #293750);
+            border-radius: 16px;
+            background: var(--panel, #111b2e);
+        }
+
+        .lesson04-hero h1 {
+            font-size: clamp(27px, 5vw, 38px);
+            margin: 12px 0;
+        }
+
+        .lesson04-tag {
+            color: #8db7ff;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .lesson04-panel h2 {
+            margin-top: 0;
+        }
+
+        .lesson04-panel p,
+        .lesson04-panel li {
+            line-height: 1.8;
+        }
+
+        .lesson04-example {
+            padding: 18px;
+            background: #080d18;
+            border: 1px solid var(--border, #293750);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .lesson04-example code {
+            color: #9fc2ff;
+            white-space: pre;
+        }
+
+        .lesson04-editor {
+            width: 100%;
+            min-height: 190px;
+            padding: 16px;
+            resize: vertical;
+            border: 1px solid var(--border, #293750);
+            border-radius: 10px;
+            background: #080d18;
+            color: #b9d4ff;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .lesson04-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .lesson04-btn {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--accent, #5593ff);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .lesson04-btn.secondary {
+            background: #293750;
+        }
+
+        .lesson04-output {
+            min-height: 75px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #080d18;
+            color: #9fe3ae;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .lesson04-option {
+            display: block;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid var(--border, #293750);
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .lesson04-option input {
+            margin-right: 9px;
+        }
+
+        .lesson04-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .lesson04-correct {
+            color: #7ee0a0;
+        }
+
+        .lesson04-incorrect {
+            color: #ff8585;
+        }
+
+        .lesson04-navigation {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .lesson04-hero,
+            .lesson04-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../auth.css">
+</head>
+
+<body>
+
+<main class="lesson04-wrapper">
+
+    <div class="lesson04-breadcrumb">
+        <a href="../bab-02.html">← Kembali ke Bab 02</a>
+        <span> / Lesson 01</span>
+    </div>
+
+    <section class="lesson04-hero">
+        <span class="lesson04-tag">BAB 02 • PELAJARAN 01</span>
+        <h1>📦 Apa Itu Variabel?</h1>
+        <p>
+            Kenali cara JavaScript menyimpan informasi
+            menggunakan variabel dan bagaimana cara menggunakannya.
+        </p>
+        <p>⏱️ Estimasi belajar: 5 menit</p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>🎯 Tujuan Pembelajaran</h2>
+        <p>Setelah menyelesaikan pelajaran ini, kamu diharapkan mampu:</p>
+        <ul>
+            <li>Memahami pengertian variabel.</li>
+            <li>Mengetahui fungsi variabel dalam program.</li>
+            <li>Membuat variabel sederhana di JavaScript.</li>
+            <li>Menggunakan variabel untuk menyimpan informasi.</li>
+        </ul>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>1. Apa Itu Variabel?</h2>
+        <p>
+            Variabel adalah tempat untuk menyimpan sebuah data
+            di dalam program. Data tersebut bisa berupa nama,
+            umur, nilai, dan berbagai informasi lainnya.
+        </p>
+        <p>
+            Bayangkan variabel seperti sebuah kotak yang memiliki
+            nama. Kita bisa memasukkan informasi ke dalam kotak
+            tersebut dan menggunakan isinya ketika dibutuhkan.
+        </p>
+
+        <div class="lesson04-example">
+            <code>let nama = "Hafidz";</code>
+        </div>
+
+        <p>
+            Pada contoh tersebut, kita membuat variabel bernama
+            <code>nama</code> dan menyimpan teks "Hafidz" di dalamnya.
+        </p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>2. Mengapa Variabel Dibutuhkan?</h2>
+        <p>
+            Dalam kehidupan sehari-hari, kita sering menggunakan
+            informasi seperti nama, umur, alamat, dan nilai.
+            Program juga membutuhkan tempat untuk menyimpan informasi tersebut.
+        </p>
+
+        <p>Contohnya, program sederhana untuk menyimpan identitas mahasiswa:</p>
+
+        <div class="lesson04-example">
+            <code>let nama = "Hafidz";
+let kelas = "TI24B";
+let umur = 20;
+
+console.log(nama);
+console.log(kelas);
+console.log(umur);</code>
+        </div>
+
+        <p>
+            Dengan variabel, kita tidak perlu menuliskan informasi
+            yang sama berulang kali. Kita cukup memanggil nama variabelnya.
+        </p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>3. Bagaimana Cara Membuat Variabel?</h2>
+        <p>
+            Untuk membuat variabel di JavaScript, kita bisa
+            menggunakan kata kunci <code>let</code> atau
+            <code>const</code>. Keduanya akan kita pelajari lebih
+            dalam pada pelajaran berikutnya.
+        </p>
+
+        <p>Contoh sederhana:</p>
+
+        <div class="lesson04-example">
+            <code>let makanan = "Nasi Goreng";
+let harga = 15000;
+
+console.log(makanan);
+console.log(harga);</code>
+        </div>
+
+        <p>
+            Artinya, variabel <code>makanan</code> menyimpan nama
+            makanan, sedangkan <code>harga</code> menyimpan nilai harga.
+        </p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>4. Menggunakan Variabel dalam Program</h2>
+        <p>
+            Setelah dibuat, variabel dapat digunakan dalam perintah
+            lain. Misalnya untuk menampilkan informasi atau
+            menggabungkan beberapa data.
+        </p>
+
+        <div class="lesson04-example">
+            <code>let nama = "Hafidz";
+let pesan = "Selamat belajar, " + nama;
+
+console.log(pesan);</code>
+        </div>
+
+        <p>
+            Hasilnya adalah tulisan
+            <strong>Selamat belajar, Hafidz</strong>.
+            Ini menunjukkan bahwa data yang disimpan dalam variabel
+            dapat digunakan kembali.
+        </p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>💻 Praktik Langsung</h2>
+        <p>
+            Sekarang waktunya mencoba sendiri. Buat program
+            sederhana menggunakan variabel.
+        </p>
+
+        <p><strong>Tantangan:</strong></p>
+        <ol>
+            <li>Buat variabel bernama <code>nama</code> dan isi dengan nama kamu.</li>
+            <li>Buat variabel bernama <code>kelas</code> dan isi dengan kelas kamu.</li>
+            <li>Buat variabel bernama <code>umur</code> dan isi dengan angka.</li>
+            <li>Tampilkan ketiga variabel menggunakan <code>console.log()</code>.</li>
+        </ol>
+
+        <textarea
+            id="codeEditor"
+            class="lesson04-editor"
+            spellcheck="false"
+            placeholder="Tulis kode JavaScript kamu di sini..."
+        ></textarea>
+
+        <div class="lesson04-actions">
+            <button class="lesson04-btn" id="runCode">▶ Jalankan Kode</button>
+            <button class="lesson04-btn secondary" id="resetCode">↻ Reset</button>
+        </div>
+
+        <h3>Output:</h3>
+        <pre id="codeOutput" class="lesson04-output">Hasil program akan muncul di sini...</pre>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>📝 Kuis Pemahaman</h2>
+        <p>
+            <strong>Apa fungsi utama variabel dalam pemrograman?</strong>
+        </p>
+
+        <label class="lesson04-option">
+            <input type="radio" name="quiz" value="0">
+            Menyimpan data atau informasi
+        </label>
+
+        <label class="lesson04-option">
+            <input type="radio" name="quiz" value="1">
+            Menghapus seluruh kode program
+        </label>
+
+        <label class="lesson04-option">
+            <input type="radio" name="quiz" value="2">
+            Mengubah tampilan komputer
+        </label>
+
+        <button class="lesson04-btn" id="checkAnswer">
+            Periksa Jawaban
+        </button>
+
+        <p id="quizFeedback" class="lesson04-feedback"></p>
+    </section>
+
+    <section class="lesson04-panel" style="text-align: center;">
+        <h2>🏆 Selesaikan Pelajaran</h2>
+        <p>
+            Kamu sudah mempelajari pengertian dan fungsi variabel.
+            Selesaikan kuis untuk mendapatkan XP.
+        </p>
+
+        <button class="lesson04-btn" id="completeLesson">
+            Tandai Selesai (+10 XP)
+        </button>
+
+        <p id="completionMessage"></p>
+    </section>
+
+    <div class="lesson04-navigation">
+        <a href="../bab-02.html">← Kembali ke Bab 02</a>
+        <a href="bab-02-pelajaran-02.html">Pelajaran Berikutnya →</a>
+    </div>
+
+</main>
+
+<script>
+    // CODE PLAYGROUND
+    const editor = document.getElementById("codeEditor");
+    const output = document.getElementById("codeOutput");
+
+    const originalCode = "";
+
+    document.getElementById("runCode").addEventListener("click", () => {
+        const logs = [];
+        const originalLog = console.log;
+
+        try {
+            console.log = (...args) => {
+                logs.push(
+                    args.map(value => {
+                        if (typeof value === "object" && value !== null) {
+                            return JSON.stringify(value);
+                        }
+                        return String(value);
+                    }).join(" ")
+                );
+            };
+
+            new Function(editor.value)();
+
+            output.textContent = logs.join("\n") ||
+                "(Program tidak menghasilkan output)";
+        } catch (error) {
+            output.textContent = error.name + ": " + error.message;
+        } finally {
+            console.log = originalLog;
+        }
+    });
+
+    document.getElementById("resetCode").addEventListener("click", () => {
+        editor.value = originalCode;
+        output.textContent = "Hasil program akan muncul di sini...";
+    });
+
+
+    // KUIS
+    let quizCorrect = false;
+
+    document.getElementById("checkAnswer").addEventListener("click", () => {
+        const selected = document.querySelector('input[name="quiz"]:checked');
+        const feedback = document.getElementById("quizFeedback");
+
+        if (!selected) {
+            feedback.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+            feedback.className = "lesson04-feedback lesson04-incorrect";
+            return;
+        }
+
+        if (selected.value === "0") {
+            quizCorrect = true;
+            feedback.textContent =
+                "Benar! Variabel digunakan untuk menyimpan data atau informasi.";
+            feedback.className = "lesson04-feedback lesson04-correct";
+        } else {
+            quizCorrect = false;
+            feedback.textContent =
+                "Belum tepat. Variabel berfungsi sebagai tempat menyimpan data.";
+            feedback.className = "lesson04-feedback lesson04-incorrect";
+        }
+    });
+
+
+    // PROGRES DAN XP
+    const STORAGE_KEY = "codestart-progress-v1";
+    const LESSON_KEY = "1-0";
+
+    function getProgress() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+            if (
+                saved &&
+                Array.isArray(saved.completed) &&
+                typeof saved.xp === "number"
+            ) {
+                return saved;
+            }
+        } catch (error) {
+            console.warn("Data progres tidak dapat dibaca.", error);
+        }
+
+        return {
+            completed: [],
+            xp: 0
+        };
+    }
+
+    document.getElementById("completeLesson").addEventListener("click", () => {
+        const message = document.getElementById("completionMessage");
+
+        if (!quizCorrect) {
+            message.textContent =
+                "Selesaikan kuis dengan jawaban yang benar terlebih dahulu.";
+            return;
+        }
+
+        const progress = getProgress();
+
+        if (!progress.completed.includes(LESSON_KEY)) {
+            progress.completed.push(LESSON_KEY);
+            progress.xp += 10;
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+
+            message.textContent =
+                "Selamat! Kamu mendapatkan 10 XP! 🎉";
+        } else {
+            message.textContent =
+                "Pelajaran sudah selesai. Membuka pelajaran berikutnya...";
+        }
+
+        window.location.href = "bab-02-pelajaran-02.html";
+    });
+
+    const currentProgress = getProgress();
+
+    if (currentProgress.completed.includes(LESSON_KEY)) {
+        document.getElementById("completionMessage").textContent =
+            "Pelajaran ini sudah selesai! Kamu bisa melanjutkan ke Pelajaran 2.";
+
+        document.getElementById("completeLesson").disabled = false;
+    }
+</script>
+
+    <script src="../../challenges.js"></script>
+<script src="../../daily.js"></script>
+<script src="../../gamification.js"></script>
+<script src="../../common.js"></script>
+<script src="../../supabase-config.js"></script>
+<script src="../../auth.js"></script>
+</body>
+</html>

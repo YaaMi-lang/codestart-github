@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangkuman Bab 10 | CodeStart</title>
+    <meta name="description" content="Rangkuman dan evaluasi Bab 10 Proyek Akhir di CodeStart.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../index.html" class="nav-link">Beranda</a>
+        <a href="../javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="bab-10.html" class="nav-link">Bab 10</a>
+    </nav>
+</header>
+
+<main class="lesson-page">
+    <a href="bab-10.html" class="lesson-back">← Kembali ke Bab 10</a>
+
+    <section class="lesson-header">
+        <span class="lesson-label">JAVASCRIPT • BAB 10 • RANGKUMAN</span>
+        <h1>Rangkuman Proyek Akhir</h1>
+        <p>Ulangi inti Bab 10, lalu kerjakan evaluasinya. Jawab semua
+        soal dengan benar setelah menyelesaikan pelajaran bab ini untuk bonus 20 XP.</p>
+        <p id="progressText"></p>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>📚 Rangkuman Materi</h2>
+            <div class="summary-lesson">
+                <h3>Merancang Game</h3>
+                <p>Aturan dan variabel ditentukan sebelum menulis kode.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Logika Tebakan</h3>
+                <p>Fungsi murni cekTebakan memberi petunjuk kecil/besar/benar.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Skor &amp; Batas</h3>
+                <p>Skor 110 - percobaan * 10; maksimal 7 percobaan.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Menyelesaikan Game</h3>
+                <p>Simulasi perulangan membuktikan logika sebelum disambung ke tampilan.</p>
+            </div>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>🧪 Evaluasi Bab 10</h2>
+        <form id="summaryQuiz">
+
+                <div class="lesson-question">
+                    <h3>1. Maksimal percobaan dalam game kita?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="0">
+                        5
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="1">
+                        7
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="2">
+                        10
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>2. cekTebakan(30, 50) menghasilkan?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="0">
+                        Terlalu kecil
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="1">
+                        Terlalu besar
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="2">
+                        Benar!
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>3. Skor menang di percobaan pertama?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="0">
+                        90
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="1">
+                        100
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="2">
+                        110
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>4. masihBisaMain(7) menghasilkan?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="0">
+                        true
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="1">
+                        false
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="2">
+                        7
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>5. break dalam simulasi berfungsi?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="0">
+                        Mengulang tebakan
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="1">
+                        Berhenti saat menang
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="2">
+                        Menambah skor
+                    </label>
+                </div>
+            <button type="submit" class="button button-primary">Periksa Evaluasi</button>
+            <button type="button" class="button button-secondary" id="retryQuiz">Ulangi</button>
+            <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="bab-10.html" class="button button-secondary">← Kembali ke Bab 10</a>
+        <a href="proyek-bab-10.html" class="button button-primary">Proyek Akhir Bab 10 →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script>
+"use strict";
+const STORAGE_KEY = "codestart-progress-v1";
+const BONUS_KEY = "chapter-10-bonus";
+const LESSON_KEYS = ["9-0", "9-1", "9-2", "9-3"];
+const ANSWERS = ['1', '0', '1', '1', '1'];
+
+function getProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.completed)) return saved;
+    } catch (_) {}
+    return { completed: [], xp: 0 };
+}
+
+const feedback = document.getElementById("quizFeedback");
+const progress = getProgress();
+const doneCount = LESSON_KEYS.filter(k => progress.completed.includes(k)).length;
+document.getElementById("progressText").textContent =
+    doneCount + " dari " + LESSON_KEYS.length + " pelajaran selesai" +
+    (progress.completed.includes(BONUS_KEY) ? " · Bonus evaluasi sudah diterima ✓" : "");
+
+document.getElementById("summaryQuiz").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    let score = 0;
+    ANSWERS.forEach((answer, i) => {
+        if (form.get("q" + (i + 1)) === answer) score++;
+    });
+    if (score < ANSWERS.length) {
+        feedback.textContent = "Skor kamu " + score + "/" + ANSWERS.length +
+            ". Baca lagi rangkumannya, lalu coba lagi ya.";
+        feedback.className = "quiz-feedback incorrect";
+        return;
+    }
+    const current = getProgress();
+    if (!LESSON_KEYS.every(k => current.completed.includes(k))) {
+        feedback.textContent = "Semua jawaban benar! Bonus 20 XP bisa diklaim " +
+            "setelah semua pelajaran bab ini selesai.";
+        feedback.className = "quiz-feedback correct";
+        return;
+    }
+    if (!current.completed.includes(BONUS_KEY)) {
+        current.completed.push(BONUS_KEY);
+        current.xp = (Number(current.xp) || 0) + 20;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(current)); } catch (_) {}
+        feedback.textContent = "Sempurna! Kamu mendapatkan bonus 20 XP 🎉";
+    } else {
+        feedback.textContent = "Sempurna! Bonus evaluasi bab ini sudah pernah kamu terima.";
+    }
+    feedback.className = "quiz-feedback correct";
+});
+
+document.getElementById("retryQuiz").addEventListener("click", () => {
+    document.getElementById("summaryQuiz").reset();
+    feedback.textContent = "";
+    feedback.className = "quiz-feedback";
+});
+</script>
+<script src="../daily.js"></script>
+<script src="../gamification.js"></script>
+<script src="../common.js"></script>
+<script src="../supabase-config.js"></script>
+<script src="../auth.js"></script>
+</body>
+</html>

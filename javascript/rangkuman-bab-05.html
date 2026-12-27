@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangkuman Bab 05 | CodeStart</title>
+    <meta name="description" content="Rangkuman dan evaluasi Bab 05 Perulangan di CodeStart.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../index.html" class="nav-link">Beranda</a>
+        <a href="../javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="bab-05.html" class="nav-link">Bab 05</a>
+    </nav>
+</header>
+
+<main class="lesson-page">
+    <a href="bab-05.html" class="lesson-back">← Kembali ke Bab 05</a>
+
+    <section class="lesson-header">
+        <span class="lesson-label">JAVASCRIPT • BAB 05 • RANGKUMAN</span>
+        <h1>Rangkuman Perulangan</h1>
+        <p>Ulangi inti Bab 05, lalu kerjakan evaluasinya. Jawab semua
+        soal dengan benar setelah menyelesaikan pelajaran bab ini untuk bonus 20 XP.</p>
+        <p id="progressText"></p>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>📚 Rangkuman Materi</h2>
+            <div class="summary-lesson">
+                <h3>Mengenal Perulangan</h3>
+                <p>Menjalankan instruksi berulang tanpa menulisnya berkali-kali.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Perulangan for</h3>
+                <p>Inisialisasi, kondisi, dan perubahan nilai dalam satu baris.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Perulangan while</h3>
+                <p>Berjalan selama kondisi true; pastikan ada yang membuatnya berhenti.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Menggunakan break</h3>
+                <p>Menghentikan perulangan terdekat lebih awal.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Mini Project: Penghitung</h3>
+                <p>Gabungkan perulangan dan output untuk membuat penghitung.</p>
+            </div>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>🧪 Evaluasi Bab 05</h2>
+        <form id="summaryQuiz">
+
+                <div class="lesson-question">
+                    <h3>1. for (let i = 1; i &lt;= 3; i++) berjalan berapa kali?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="0">
+                        2
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="1">
+                        3
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="2">
+                        4
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>2. Apa risiko while tanpa perubahan nilai?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="0">
+                        Berhenti sendiri
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="1">
+                        Berjalan tanpa henti
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="2">
+                        Error sintaks
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>3. break berfungsi untuk?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="0">
+                        Melewati satu putaran
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="1">
+                        Menghentikan perulangan
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="2">
+                        Mengulang dari awal
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>4. Angka terakhir for (let i = 0; i &lt; 5; i++) adalah?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="0">
+                        4
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="1">
+                        5
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="2">
+                        6
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>5. i += 2 artinya?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="0">
+                        i ditambah 2
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="1">
+                        i dikali 2
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="2">
+                        i menjadi 2
+                    </label>
+                </div>
+            <button type="submit" class="button button-primary">Periksa Evaluasi</button>
+            <button type="button" class="button button-secondary" id="retryQuiz">Ulangi</button>
+            <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="bab-05.html" class="button button-secondary">← Kembali ke Bab 05</a>
+        <a href="proyek-bab-05.html" class="button button-primary">Proyek Mini Bab 05 →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script>
+"use strict";
+const STORAGE_KEY = "codestart-progress-v1";
+const BONUS_KEY = "chapter-05-bonus";
+const LESSON_KEYS = ["4-0", "4-1", "4-2", "4-3", "4-4"];
+const ANSWERS = ['1', '1', '1', '0', '0'];
+
+function getProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.completed)) return saved;
+    } catch (_) {}
+    return { completed: [], xp: 0 };
+}
+
+const feedback = document.getElementById("quizFeedback");
+const progress = getProgress();
+const doneCount = LESSON_KEYS.filter(k => progress.completed.includes(k)).length;
+document.getElementById("progressText").textContent =
+    doneCount + " dari " + LESSON_KEYS.length + " pelajaran selesai" +
+    (progress.completed.includes(BONUS_KEY) ? " · Bonus evaluasi sudah diterima ✓" : "");
+
+document.getElementById("summaryQuiz").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    let score = 0;
+    ANSWERS.forEach((answer, i) => {
+        if (form.get("q" + (i + 1)) === answer) score++;
+    });
+    if (score < ANSWERS.length) {
+        feedback.textContent = "Skor kamu " + score + "/" + ANSWERS.length +
+            ". Baca lagi rangkumannya, lalu coba lagi ya.";
+        feedback.className = "quiz-feedback incorrect";
+        return;
+    }
+    const current = getProgress();
+    if (!LESSON_KEYS.every(k => current.completed.includes(k))) {
+        feedback.textContent = "Semua jawaban benar! Bonus 20 XP bisa diklaim " +
+            "setelah semua pelajaran bab ini selesai.";
+        feedback.className = "quiz-feedback correct";
+        return;
+    }
+    if (!current.completed.includes(BONUS_KEY)) {
+        current.completed.push(BONUS_KEY);
+        current.xp = (Number(current.xp) || 0) + 20;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(current)); } catch (_) {}
+        feedback.textContent = "Sempurna! Kamu mendapatkan bonus 20 XP 🎉";
+    } else {
+        feedback.textContent = "Sempurna! Bonus evaluasi bab ini sudah pernah kamu terima.";
+    }
+    feedback.className = "quiz-feedback correct";
+});
+
+document.getElementById("retryQuiz").addEventListener("click", () => {
+    document.getElementById("summaryQuiz").reset();
+    feedback.textContent = "";
+    feedback.className = "quiz-feedback";
+});
+</script>
+<script src="../daily.js"></script>
+<script src="../gamification.js"></script>
+<script src="../common.js"></script>
+<script src="../supabase-config.js"></script>
+<script src="../auth.js"></script>
+</body>
+</html>

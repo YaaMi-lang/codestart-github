@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrow Function | CodeStart</title>
+    <meta name="description" content="Menulis fungsi dengan gaya ringkas modern.">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../../index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../../index.html" class="nav-link">Beranda</a>
+        <a href="../../javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="../../javascript/bab-06.html" class="nav-link">Bab 06</a>
+    </nav>
+</header>
+
+<main class="lesson-page">
+    <a href="../bab-06.html" class="lesson-back">← Kembali ke Bab 06</a>
+
+    <section class="lesson-header">
+        <span class="lesson-label">JAVASCRIPT • BAB 06 • PELAJARAN 04</span>
+        <h1>Arrow Function</h1>
+        <p>Menulis fungsi dengan gaya ringkas modern.</p>
+        <div class="lesson-meta">
+            <span>⏱️ 6 menit</span>
+            <span>📚 Fungsi</span>
+            <span>⭐ Pemula</span>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>🎯 Tujuan Pembelajaran</h2>
+        <p>Setelah mempelajari materi ini, kamu diharapkan mampu:</p>
+        <ul>
+            <li>Menulis fungsi dengan gaya ringkas modern.</li>
+            <li>Menjelaskan kembali konsepnya dengan kata-katamu sendiri.</li>
+            <li>Mengubah contoh kode dan memprediksi hasilnya.</li>
+        </ul>
+    </section>
+
+    <section class="lesson-panel lesson-content">
+        <span class="section-eyebrow">MATERI</span>
+        <h2>Arrow Function</h2>
+        <p><strong>Arrow function</strong> adalah cara ringkas menulis fungsi, ditandai panah <code>=&gt;</code>. Fungsi ini biasanya disimpan di variabel <code>const</code>.</p>
+        <p>Jika isinya hanya satu ekspresi, kurung kurawal dan <code>return</code> boleh dihilangkan: <code>const tambah = (a, b) =&gt; a + b;</code></p>
+        <p>Arrow function dan function biasa sama-sama fungsi; pilih yang paling mudah dibaca untuk situasinya.</p>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">CONTOH PRAKTIK</span>
+        <h2>Perhatikan Contohnya</h2>
+        <div class="code-example">
+            <div class="code-topbar"><span>JavaScript</span><span>Contoh kode</span></div>
+            <pre><code>const tambah = (a, b) =&gt; a + b;
+const sapa = nama =&gt; &quot;Halo, &quot; + nama;
+
+console.log(tambah(3, 4));
+console.log(sapa(&quot;Dewi&quot;));</code></pre>
+        </div>
+        <p><strong>Tantangan:</strong> Ubah contoh kode di editor sebelah kanan. Sebelum menjalankan, tebak dulu hasilnya.</p>
+    </section>
+
+    <section class="lesson-panel deepen-panel">
+        <span class="section-eyebrow">PENDALAMAN</span>
+        <h2>Fungsi itu seperti resep</h2>
+        <p>Fungsi adalah resep: ditulis sekali, bisa dipakai berkali-kali dengan bahan berbeda. Warung yang menghitung diskon tidak menulis ulang rumus untuk tiap pelanggan — cukup memanggil fungsi yang sama dengan harga yang berbeda.</p>
+        <h3>Kesalahan umum pemula</h3>
+        <ul>
+            <li>Membuat fungsi tapi lupa memanggilnya, sehingga tidak ada yang berjalan.</li>
+            <li>Mengira parameter dan argumen itu sama: parameter ada di definisi, argumen adalah nilai saat memanggil.</li>
+            <li>Menampilkan hasil dengan console.log padahal yang dibutuhkan nilai return untuk dihitung lagi.</li>
+        </ul>
+        <p>Setelah membaca ini, kerjakan tantangan terperiksa di sebelah kanan.
+        Tebak dulu hasilnya sebelum menekan tombol periksa — tebakan yang
+        meleset justru menunjukkan bagian mana yang belum kamu pahami.</p>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">COBA SENDIRI</span>
+        <h2>🧑‍💻 Praktikkan Kodemu</h2>
+        <p>Ubah kode berikut, lalu tekan Jalankan Kode untuk melihat hasilnya.</p>
+        <textarea id="codeEditor" class="lesson-editor" spellcheck="false">const tambah = (a, b) =&gt; a + b;
+const sapa = nama =&gt; &quot;Halo, &quot; + nama;
+
+console.log(tambah(3, 4));
+console.log(sapa(&quot;Dewi&quot;));</textarea>
+        <div class="editor-actions">
+            <button type="button" class="button button-primary" id="runCode">▶ Jalankan Kode</button>
+            <button type="button" class="button button-secondary" id="resetCode">Reset Kode</button>
+        </div>
+        <div class="output-container">
+            <div class="output-heading">Console Output</div>
+            <pre id="codeOutput">Hasil program akan muncul di sini...</pre>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">UJI PEMAHAMAN</span>
+        <h2>📝 Latihan Singkat</h2>
+        <div class="lesson-question">
+            <h3>Apa hasil const kuadrat = x =&gt; x * x; lalu kuadrat(6)?</h3>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="0">
+                12
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="1">
+                36
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="2">
+                x * x
+            </label>
+            <button type="button" class="button button-primary" id="checkAnswer">Periksa Jawaban</button>
+            <div id="quizFeedback" class="quiz-feedback"></div>
+        </div>
+    </section>
+
+    <section class="lesson-completion">
+        <span class="section-eyebrow">PELAJARAN 04</span>
+        <h2>Sudah Memahami Materi?</h2>
+        <p>Jawab kuis dengan benar dan luluskan tantangan kode, lalu tandai pelajaran ini selesai untuk menyimpan progres dan mendapatkan 10 XP.</p>
+        <button type="button" class="button button-primary" id="completeLesson">Tandai Selesai ✓</button>
+        <p id="completionMessage"></p>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="bab-06-pelajaran-03.html" class="button button-secondary">← Pelajaran Sebelumnya</a>
+        <a href="bab-06-pelajaran-05.html" class="button button-primary">Pelajaran Selanjutnya →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script>
+"use strict";
+const STORAGE_KEY = "codestart-progress-v1";
+const LESSON_KEY = "5-3";
+const CORRECT_ANSWER = "1";
+let quizCorrect = false;
+
+document.getElementById("checkAnswer").addEventListener("click", () => {
+    const selected = document.querySelector('input[name="quiz"]:checked');
+    const feedback = document.getElementById("quizFeedback");
+    if (!selected) {
+        quizCorrect = false;
+        feedback.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+        feedback.className = "quiz-feedback incorrect";
+        return;
+    }
+    quizCorrect = selected.value === CORRECT_ANSWER;
+    feedback.textContent = quizCorrect
+        ? "Benar! Arrow function satu ekspresi otomatis mengembalikan hasil ekspresinya: 6 * 6 = 36."
+        : "Belum tepat. Arrow function satu ekspresi otomatis mengembalikan hasil ekspresinya: 6 * 6 = 36.";
+    feedback.className = "quiz-feedback " + (quizCorrect ? "correct" : "incorrect");
+});
+
+function getProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.completed)) return saved;
+    } catch (_) {}
+    return { completed: [], xp: 0 };
+}
+
+const completeButton = document.getElementById("completeLesson");
+const completionMessage = document.getElementById("completionMessage");
+
+function refreshCompletion() {
+    const done = getProgress().completed.includes(LESSON_KEY);
+    completeButton.textContent = done ? "✓ Pelajaran Selesai" : "Tandai Selesai ✓";
+    if (done) completionMessage.textContent =
+        "Pelajaran ini sudah tersimpan dalam progres belajarmu.";
+}
+
+completeButton.addEventListener("click", () => {
+    const progress = getProgress();
+    if (progress.completed.includes(LESSON_KEY)) {
+        completionMessage.textContent =
+            "Pelajaran ini sudah pernah diselesaikan. XP tidak bertambah lagi.";
+        return;
+    }
+    if (!quizCorrect) {
+        completionMessage.textContent =
+            "Jawab kuis dengan benar terlebih dahulu, lalu tandai selesai.";
+        return;
+    }
+    progress.completed.push(LESSON_KEY);
+    progress.xp = (Number(progress.xp) || 0) + 10;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (_) {}
+    refreshCompletion();
+    completionMessage.textContent = "Hebat! Pelajaran selesai. Kamu mendapatkan 10 XP! 🎉";
+});
+
+refreshCompletion();
+</script>
+<script src="../../challenges.js"></script>
+<script src="../../daily.js"></script>
+<script src="../../gamification.js"></script>
+<script src="../../common.js"></script>
+<script src="../../supabase-config.js"></script>
+<script src="../../auth.js"></script>
+</body>
+</html>

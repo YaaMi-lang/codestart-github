@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangkuman Bab 09 | CodeStart</title>
+    <meta name="description" content="Rangkuman dan evaluasi Bab 09 Manipulasi DOM di CodeStart.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../index.html" class="nav-link">Beranda</a>
+        <a href="../javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="bab-09.html" class="nav-link">Bab 09</a>
+    </nav>
+</header>
+
+<main class="lesson-page">
+    <a href="bab-09.html" class="lesson-back">← Kembali ke Bab 09</a>
+
+    <section class="lesson-header">
+        <span class="lesson-label">JAVASCRIPT • BAB 09 • RANGKUMAN</span>
+        <h1>Rangkuman Manipulasi DOM</h1>
+        <p>Ulangi inti Bab 09, lalu kerjakan evaluasinya. Jawab semua
+        soal dengan benar setelah menyelesaikan pelajaran bab ini untuk bonus 20 XP.</p>
+        <p id="progressText"></p>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>📚 Rangkuman Materi</h2>
+            <div class="summary-lesson">
+                <h3>Mengenal DOM</h3>
+                <p>Halaman sebagai pohon elemen yang diakses lewat document.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>querySelector &amp; textContent</h3>
+                <p># untuk id, . untuk class; textContent mengubah teks dengan aman.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Style &amp; Class</h3>
+                <p>element.style mengubah gaya; classList.add menandai elemen untuk CSS.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Event Klik</h3>
+                <p>addEventListener menyerahkan fungsi untuk dipanggil browser saat klik.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Tombol Penghitung</h3>
+                <p>Pola interaksi: dengarkan event, ubah data, perbarui tampilan.</p>
+            </div>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>🧪 Evaluasi Bab 09</h2>
+        <form id="summaryQuiz">
+
+                <div class="lesson-question">
+                    <h3>1. Objek untuk mengakses halaman adalah?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="0">
+                        window saja
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="1">
+                        document
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="2">
+                        console
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>2. Selector &quot;#judul&quot; berarti?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="0">
+                        Class judul
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="1">
+                        Id judul
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="2">
+                        Tag judul
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>3. Mengubah teks elemen memakai?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="0">
+                        textContent
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="1">
+                        innerText saja
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="2">
+                        value
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>4. classList.add berfungsi?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="0">
+                        Menambah class
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="1">
+                        Menghapus elemen
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="2">
+                        Membuat tombol
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>5. Handler klik dijalankan?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="0">
+                        Saat halaman dibuka
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="1">
+                        Setiap klik terjadi
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="2">
+                        Sekali saja
+                    </label>
+                </div>
+            <button type="submit" class="button button-primary">Periksa Evaluasi</button>
+            <button type="button" class="button button-secondary" id="retryQuiz">Ulangi</button>
+            <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="bab-09.html" class="button button-secondary">← Kembali ke Bab 09</a>
+        <a href="proyek-bab-09.html" class="button button-primary">Proyek Mini Bab 09 →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script>
+"use strict";
+const STORAGE_KEY = "codestart-progress-v1";
+const BONUS_KEY = "chapter-09-bonus";
+const LESSON_KEYS = ["8-0", "8-1", "8-2", "8-3", "8-4"];
+const ANSWERS = ['1', '1', '0', '0', '1'];
+
+function getProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.completed)) return saved;
+    } catch (_) {}
+    return { completed: [], xp: 0 };
+}
+
+const feedback = document.getElementById("quizFeedback");
+const progress = getProgress();
+const doneCount = LESSON_KEYS.filter(k => progress.completed.includes(k)).length;
+document.getElementById("progressText").textContent =
+    doneCount + " dari " + LESSON_KEYS.length + " pelajaran selesai" +
+    (progress.completed.includes(BONUS_KEY) ? " · Bonus evaluasi sudah diterima ✓" : "");
+
+document.getElementById("summaryQuiz").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    let score = 0;
+    ANSWERS.forEach((answer, i) => {
+        if (form.get("q" + (i + 1)) === answer) score++;
+    });
+    if (score < ANSWERS.length) {
+        feedback.textContent = "Skor kamu " + score + "/" + ANSWERS.length +
+            ". Baca lagi rangkumannya, lalu coba lagi ya.";
+        feedback.className = "quiz-feedback incorrect";
+        return;
+    }
+    const current = getProgress();
+    if (!LESSON_KEYS.every(k => current.completed.includes(k))) {
+        feedback.textContent = "Semua jawaban benar! Bonus 20 XP bisa diklaim " +
+            "setelah semua pelajaran bab ini selesai.";
+        feedback.className = "quiz-feedback correct";
+        return;
+    }
+    if (!current.completed.includes(BONUS_KEY)) {
+        current.completed.push(BONUS_KEY);
+        current.xp = (Number(current.xp) || 0) + 20;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(current)); } catch (_) {}
+        feedback.textContent = "Sempurna! Kamu mendapatkan bonus 20 XP 🎉";
+    } else {
+        feedback.textContent = "Sempurna! Bonus evaluasi bab ini sudah pernah kamu terima.";
+    }
+    feedback.className = "quiz-feedback correct";
+});
+
+document.getElementById("retryQuiz").addEventListener("click", () => {
+    document.getElementById("summaryQuiz").reset();
+    feedback.textContent = "";
+    feedback.className = "quiz-feedback";
+});
+</script>
+<script src="../daily.js"></script>
+<script src="../gamification.js"></script>
+<script src="../common.js"></script>
+<script src="../supabase-config.js"></script>
+<script src="../auth.js"></script>
+</body>
+</html>

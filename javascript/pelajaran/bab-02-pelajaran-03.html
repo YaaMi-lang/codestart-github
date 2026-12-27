@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipe Data String dan Number | CodeStart</title>
+    <link rel="stylesheet" href="../../style.css">
+
+    <style>
+        .lesson04-wrapper {
+            width: min(900px, 92%);
+            margin: 40px auto 80px;
+        }
+
+        .lesson04-breadcrumb {
+            margin-bottom: 25px;
+            color: var(--muted, #a6b4cc);
+        }
+
+        .lesson04-breadcrumb a,
+        .lesson04-navigation a {
+            color: var(--accent, #5593ff);
+            text-decoration: none;
+        }
+
+        .lesson04-hero,
+        .lesson04-panel {
+            padding: 28px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border, #293750);
+            border-radius: 16px;
+            background: var(--panel, #111b2e);
+        }
+
+        .lesson04-hero h1 {
+            font-size: clamp(27px, 5vw, 38px);
+            margin: 12px 0;
+        }
+
+        .lesson04-tag {
+            color: #8db7ff;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .lesson04-panel h2 {
+            margin-top: 0;
+        }
+
+        .lesson04-panel p,
+        .lesson04-panel li {
+            line-height: 1.8;
+        }
+
+        .lesson04-example {
+            padding: 18px;
+            background: #080d18;
+            border: 1px solid var(--border, #293750);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .lesson04-example code {
+            color: #9fc2ff;
+            white-space: pre;
+        }
+
+        .lesson04-editor {
+            width: 100%;
+            min-height: 190px;
+            padding: 16px;
+            resize: vertical;
+            border: 1px solid var(--border, #293750);
+            border-radius: 10px;
+            background: #080d18;
+            color: #b9d4ff;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .lesson04-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .lesson04-btn {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--accent, #5593ff);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .lesson04-btn.secondary {
+            background: #293750;
+        }
+
+        .lesson04-output {
+            min-height: 75px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #080d18;
+            color: #9fe3ae;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .lesson04-option {
+            display: block;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid var(--border, #293750);
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .lesson04-option input {
+            margin-right: 9px;
+        }
+
+        .lesson04-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .lesson04-correct {
+            color: #7ee0a0;
+        }
+
+        .lesson04-incorrect {
+            color: #ff8585;
+        }
+
+        .lesson04-navigation {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .lesson04-hero,
+            .lesson04-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../auth.css">
+</head>
+
+<body>
+
+<main class="lesson04-wrapper">
+
+    <div class="lesson04-breadcrumb">
+        <a href="../bab-02.html">← Kembali ke Bab 02</a>
+        <span> / Lesson 03</span>
+    </div>
+
+    <section class="lesson04-hero">
+        <span class="lesson04-tag">BAB 02 • PELAJARAN 03</span>
+        <h1>🔤 Tipe Data String dan Number</h1>
+        <p>
+            Kenali perbedaan data berupa teks dan angka
+            serta cara menggunakannya dalam JavaScript.
+        </p>
+        <p>⏱️ Estimasi belajar: 5 menit</p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>🎯 Tujuan Pembelajaran</h2>
+        <p>Setelah menyelesaikan pelajaran ini, kamu diharapkan mampu:</p>
+        <ul>
+            <li>Memahami pengertian tipe data.</li>
+            <li>Mengenali tipe data String.</li>
+            <li>Mengenali tipe data Number.</li>
+            <li>Membedakan teks dan angka dalam JavaScript.</li>
+            <li>Menggunakan String dan Number dalam program sederhana.</li>
+        </ul>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>1. Apa Itu Tipe Data?</h2>
+        <p>
+            Tipe data adalah jenis informasi yang disimpan
+            dalam sebuah variabel. Setiap data memiliki karakteristik
+            dan cara penggunaan yang berbeda.
+        </p>
+
+        <p>
+            Misalnya, nama seseorang termasuk data teks,
+            sedangkan umur seseorang termasuk data angka.
+        </p>
+
+        <div class="lesson04-example">
+            <code>let nama = "Hafidz";
+let umur = 20;</code>
+        </div>
+
+        <p>
+            Pada contoh tersebut, nama menyimpan teks,
+            sedangkan umur menyimpan angka.
+        </p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>2. Mengenal String</h2>
+        <p>
+            String merupakan tipe data yang digunakan untuk
+            menyimpan teks atau kumpulan karakter.
+        </p>
+
+        <p>
+            String dapat berisi huruf, kata, kalimat,
+            bahkan angka yang ingin diperlakukan sebagai teks.
+            Penulisannya menggunakan tanda petik.
+        </p>
+
+        <div class="lesson04-example">
+            <code>let nama = "Hafidz";
+let kelas = "TI24B";
+let pesan = 'Selamat belajar!';
+
+console.log(nama);
+console.log(kelas);
+console.log(pesan);</code>
+        </div>
+
+        <p>
+            Tanda petik yang digunakan dapat berupa petik satu
+            (<code>' '</code>), petik dua (<code>" "</code>),
+            atau backtick (<code>` `</code>).
+        </p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>3. Mengenal Number</h2>
+        <p>
+            Number merupakan tipe data yang digunakan untuk
+            menyimpan angka, baik bilangan bulat maupun desimal.
+        </p>
+
+        <div class="lesson04-example">
+            <code>let umur = 20;
+let tinggi = 170.5;
+let harga = 15000;
+
+console.log(umur);
+console.log(tinggi);
+console.log(harga);</code>
+        </div>
+
+        <p>
+            Berbeda dengan String, angka pada Number tidak perlu
+            menggunakan tanda petik.
+        </p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>4. Perbedaan String dan Number</h2>
+        <p>Perhatikan contoh berikut:</p>
+
+        <div class="lesson04-example">
+            <code>let angka1 = 10;
+let angka2 = "10";
+
+console.log(typeof angka1);
+console.log(typeof angka2);</code>
+        </div>
+
+        <p>
+            Hasilnya:
+        </p>
+
+        <div class="lesson04-example">
+            <code>number
+string</code>
+        </div>
+
+        <p>
+            Walaupun keduanya terlihat sama-sama berisi angka 10,
+            JavaScript membedakan keduanya berdasarkan tipe datanya.
+        </p>
+
+        <p>
+            Angka tanpa tanda petik merupakan Number,
+            sedangkan angka dengan tanda petik merupakan String.
+        </p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>5. Operasi pada String dan Number</h2>
+        <p>
+            Kedua tipe data ini dapat digunakan untuk berbagai
+            kebutuhan dalam program.
+        </p>
+
+        <div class="lesson04-example">
+            <code>// Operasi angka
+let hasil = 10 + 5;
+console.log(hasil);
+
+// Menggabungkan teks
+let nama = "Hafidz";
+let salam = "Halo, " + nama;
+
+console.log(salam);</code>
+        </div>
+
+        <p>
+            Number dapat digunakan untuk perhitungan matematika,
+            sedangkan String dapat digunakan untuk menggabungkan teks.
+        </p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>💻 Praktik Langsung</h2>
+        <p>
+            Sekarang coba buat program yang menggunakan
+            String dan Number secara bersamaan.
+        </p>
+
+        <p><strong>Tantangan:</strong></p>
+        <ol>
+            <li>Buat variabel <code>nama</code> dengan tipe String.</li>
+            <li>Buat variabel <code>umur</code> dengan tipe Number.</li>
+            <li>Buat variabel <code>tinggi</code> dengan tipe Number.</li>
+            <li>Tampilkan semua informasi menggunakan console.log().</li>
+            <li>Tampilkan tipe data menggunakan typeof.</li>
+        </ol>
+
+        <textarea
+            id="codeEditor"
+            class="lesson04-editor"
+            spellcheck="false"
+            placeholder="Tulis kode JavaScript kamu di sini..."
+        ></textarea>
+
+        <div class="lesson04-actions">
+            <button class="lesson04-btn" id="runCode">▶ Jalankan Kode</button>
+            <button class="lesson04-btn secondary" id="resetCode">↻ Reset</button>
+        </div>
+
+        <h3>Output:</h3>
+        <pre id="codeOutput" class="lesson04-output">Hasil program akan muncul di sini...</pre>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>📝 Kuis Pemahaman</h2>
+        <p>
+            <strong>
+                Manakah contoh penulisan variabel yang menggunakan
+                tipe data Number?
+            </strong>
+        </p>
+
+        <label class="lesson04-option">
+            <input type="radio" name="quiz" value="0">
+            let umur = "20";
+        </label>
+
+        <label class="lesson04-option">
+            <input type="radio" name="quiz" value="1">
+            let umur = 20;
+        </label>
+
+        <label class="lesson04-option">
+            <input type="radio" name="quiz" value="2">
+            let umur = "dua puluh";
+        </label>
+
+        <button class="lesson04-btn" id="checkAnswer">
+            Periksa Jawaban
+        </button>
+
+        <p id="quizFeedback" class="lesson04-feedback"></p>
+    </section>
+
+    <section class="lesson04-panel" style="text-align: center;">
+        <h2>🏆 Selesaikan Pelajaran</h2>
+        <p>
+            Kamu sudah mempelajari tipe data String dan Number.
+            Selesaikan kuis untuk mendapatkan XP.
+        </p>
+
+        <button class="lesson04-btn" id="completeLesson">
+            Tandai Selesai (+10 XP)
+        </button>
+
+        <p id="completionMessage"></p>
+    </section>
+
+    <div class="lesson04-navigation">
+        <a href="bab-02-pelajaran-02.html">← Pelajaran Sebelumnya</a>
+        <a href="bab-02-pelajaran-04.html">Pelajaran Berikutnya →</a>
+    </div>
+
+</main>
+
+<script>
+    // CODE PLAYGROUND
+    const editor = document.getElementById("codeEditor");
+    const output = document.getElementById("codeOutput");
+
+    const originalCode = "";
+
+    document.getElementById("runCode").addEventListener("click", () => {
+        const logs = [];
+        const originalLog = console.log;
+
+        try {
+            console.log = (...args) => {
+                logs.push(
+                    args.map(value => {
+                        if (typeof value === "object" && value !== null) {
+                            return JSON.stringify(value);
+                        }
+                        return String(value);
+                    }).join(" ")
+                );
+            };
+
+            new Function(editor.value)();
+
+            output.textContent = logs.join("\n") ||
+                "(Program tidak menghasilkan output)";
+        } catch (error) {
+            output.textContent = error.name + ": " + error.message;
+        } finally {
+            console.log = originalLog;
+        }
+    });
+
+    document.getElementById("resetCode").addEventListener("click", () => {
+        editor.value = originalCode;
+        output.textContent = "Hasil program akan muncul di sini...";
+    });
+
+
+    // KUIS
+    let quizCorrect = false;
+
+    document.getElementById("checkAnswer").addEventListener("click", () => {
+        const selected = document.querySelector('input[name="quiz"]:checked');
+        const feedback = document.getElementById("quizFeedback");
+
+        if (!selected) {
+            feedback.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+            feedback.className = "lesson04-feedback lesson04-incorrect";
+            return;
+        }
+
+        if (selected.value === "1") {
+            quizCorrect = true;
+            feedback.textContent =
+                "Benar! Angka tanpa tanda petik merupakan tipe data Number.";
+            feedback.className = "lesson04-feedback lesson04-correct";
+        } else {
+            quizCorrect = false;
+            feedback.textContent =
+                "Belum tepat. Ingat, Number ditulis tanpa tanda petik.";
+            feedback.className = "lesson04-feedback lesson04-incorrect";
+        }
+    });
+
+
+    // PROGRES DAN XP
+    const STORAGE_KEY = "codestart-progress-v1";
+    const LESSON_KEY = "1-2";
+
+    function getProgress() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+            if (
+                saved &&
+                Array.isArray(saved.completed) &&
+                typeof saved.xp === "number"
+            ) {
+                return saved;
+            }
+        } catch (error) {
+            console.warn("Data progres tidak dapat dibaca.", error);
+        }
+
+        return {
+            completed: [],
+            xp: 0
+        };
+    }
+
+    document.getElementById("completeLesson").addEventListener("click", () => {
+        const message = document.getElementById("completionMessage");
+
+        if (!quizCorrect) {
+            message.textContent =
+                "Selesaikan kuis dengan jawaban yang benar terlebih dahulu.";
+            return;
+        }
+
+        const progress = getProgress();
+
+        if (!progress.completed.includes(LESSON_KEY)) {
+            progress.completed.push(LESSON_KEY);
+            progress.xp += 10;
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+
+            message.textContent =
+                "Selamat! Kamu mendapatkan 10 XP! 🎉";
+        } else {
+            message.textContent =
+                "Pelajaran sudah selesai. Membuka pelajaran berikutnya...";
+        }
+
+        window.location.href = "bab-02-pelajaran-04.html";
+    });
+
+    const currentProgress = getProgress();
+
+    if (currentProgress.completed.includes(LESSON_KEY)) {
+        document.getElementById("completionMessage").textContent =
+            "Pelajaran ini sudah selesai! Kamu bisa melanjutkan ke Pelajaran 4.";
+
+        document.getElementById("completeLesson").disabled = false;
+    }
+</script>
+
+    <script src="../../challenges.js"></script>
+<script src="../../daily.js"></script>
+<script src="../../gamification.js"></script>
+<script src="../../common.js"></script>
+<script src="../../supabase-config.js"></script>
+<script src="../../auth.js"></script>
+</body>
+</html>

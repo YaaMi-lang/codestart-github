@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apa Itu Pemrograman? | CodeStart</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../../index.html" class="logo">Code<span>Start</span></a>
+    <nav class="nav-links">
+        <a href="../../index.html" class="nav-link">Beranda</a>
+        <a href="../bab-01.html" class="nav-link">Bab 01</a>
+    </nav>
+</header>
+
+<main class="lesson-page">
+
+    <a href="../bab-01.html" class="lesson-back">
+        ← Kembali ke Bab 01
+    </a>
+
+    <!-- HEADER -->
+    <section class="lesson-header">
+        <span class="lesson-label">JAVASCRIPT • BAB 01 • PELAJARAN 01</span>
+        <h1>Apa Itu Pemrograman?</h1>
+        <p>
+            Kenali bagaimana komputer menerima instruksi dan
+            menjalankan tugas untuk membantu menyelesaikan masalah.
+        </p>
+        <div class="lesson-meta">
+            <span>⏱️ 5 menit</span>
+            <span>📚 Materi Dasar</span>
+            <span>⭐ Pemula</span>
+        </div>
+    </section>
+
+    <!-- TUJUAN -->
+    <section class="lesson-panel">
+        <h2>🎯 Tujuan Pembelajaran</h2>
+        <p>Setelah mempelajari materi ini, kamu diharapkan mampu:</p>
+        <ul>
+            <li>Menjelaskan pengertian pemrograman.</li>
+            <li>Memahami hubungan antara instruksi dan komputer.</li>
+            <li>Memberikan contoh penerapan pemrograman sehari-hari.</li>
+        </ul>
+    </section>
+
+    <!-- MATERI -->
+    <section class="lesson-panel lesson-content">
+        <span class="section-eyebrow">MATERI 01</span>
+        <h2>Apa Itu Pemrograman?</h2>
+
+        <p>
+            Pemrograman adalah proses membuat serangkaian instruksi
+            yang diberikan kepada komputer agar komputer dapat
+            melakukan tugas tertentu.
+        </p>
+
+        <p>
+            Komputer tidak bisa memahami keinginan manusia secara
+            langsung. Oleh karena itu, kita perlu menuliskan instruksi
+            menggunakan bahasa pemrograman agar komputer dapat
+            menjalankan perintah tersebut.
+        </p>
+
+        <h3>Contoh dalam kehidupan sehari-hari</h3>
+
+        <p>
+            Bayangkan kamu menggunakan aplikasi kalkulator.
+            Ketika memasukkan angka 10, memilih operasi penjumlahan,
+            lalu memasukkan angka 5, kalkulator akan menampilkan
+            hasil 15.
+        </p>
+
+        <p>
+            Proses tersebut dapat digambarkan melalui alur sederhana:
+        </p>
+
+        <div class="lesson-flow">
+            <div class="flow-box">
+                <span>01</span>
+                <strong>Input</strong>
+                <p>Memasukkan angka 10 dan 5.</p>
+            </div>
+
+            <div class="flow-arrow">→</div>
+
+            <div class="flow-box">
+                <span>02</span>
+                <strong>Process</strong>
+                <p>Komputer menghitung 10 + 5.</p>
+            </div>
+
+            <div class="flow-arrow">→</div>
+
+            <div class="flow-box">
+                <span>03</span>
+                <strong>Output</strong>
+                <p>Menampilkan hasil 15.</p>
+            </div>
+        </div>
+
+        <h3>Mengapa kita perlu belajar pemrograman?</h3>
+
+        <ul>
+            <li><strong>Melatih logika:</strong> Membiasakan diri berpikir secara terstruktur.</li>
+            <li><strong>Membuat aplikasi:</strong> Mengembangkan website, aplikasi, dan permainan.</li>
+            <li><strong>Menyelesaikan masalah:</strong> Mengubah suatu permasalahan menjadi langkah-langkah yang dapat dijalankan komputer.</li>
+        </ul>
+    </section>
+
+    <!-- CONTOH KODE -->
+    <section class="lesson-panel">
+        <span class="section-eyebrow">CONTOH PRAKTIK</span>
+        <h2>Program Pertamamu</h2>
+
+        <p>
+            Sekarang kita coba menuliskan instruksi sederhana
+            menggunakan JavaScript.
+        </p>
+
+        <div class="code-example">
+            <div class="code-topbar">
+                <span>JavaScript</span>
+                <span>Contoh kode</span>
+            </div>
+            <pre><code>console.log("Halo, saya sedang belajar pemrograman!");</code></pre>
+        </div>
+
+        <p>Penjelasan kode:</p>
+        <ul>
+            <li><code>console.log()</code> merupakan perintah untuk menampilkan informasi.</li>
+            <li>Teks di dalam tanda kutip merupakan pesan yang ingin ditampilkan.</li>
+            <li>Tanda titik koma (<code>;</code>) digunakan untuk mengakhiri pernyataan.</li>
+        </ul>
+    </section>
+
+    <!-- CODE PLAYGROUND -->
+    <section class="lesson-panel">
+        <span class="section-eyebrow">COBA SENDIRI</span>
+        <h2>🧑‍💻 Praktikkan Kodemu</h2>
+
+        <p>
+            Ubah teks di dalam kode berikut, kemudian tekan tombol
+            Jalankan Kode untuk melihat hasilnya.
+        </p>
+
+        <textarea
+            id="codeEditor"
+            class="lesson-editor"
+            spellcheck="false"
+        >console.log("Halo, saya sedang belajar pemrograman!");</textarea>
+
+        <div class="editor-actions">
+            <button class="button button-primary" id="runCode">
+                ▶ Jalankan Kode
+            </button>
+            <button class="button button-secondary" id="resetCode">
+                Reset Kode
+            </button>
+        </div>
+
+        <div class="output-container">
+            <div class="output-heading">Console Output</div>
+            <pre id="codeOutput">Hasil program akan muncul di sini...</pre>
+        </div>
+
+    </section>
+
+    <!-- LATIHAN -->
+    <section class="lesson-panel">
+        <span class="section-eyebrow">UJI PEMAHAMAN</span>
+        <h2>📝 Latihan Singkat</h2>
+
+        <p>
+            Sebelum melanjutkan, coba jawab pertanyaan berikut.
+        </p>
+
+        <div class="lesson-question">
+            <h3>
+                Apa tujuan utama pemrograman?
+            </h3>
+
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="0">
+                Memberikan instruksi kepada komputer untuk menyelesaikan tugas.
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="1">
+                Menghapus seluruh data yang ada di komputer.
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="2">
+                Menggantikan seluruh perangkat keras komputer.
+            </label>
+
+            <button class="button button-primary" id="checkAnswer">
+                Periksa Jawaban
+            </button>
+
+            <div id="quizFeedback" class="quiz-feedback"></div>
+        </div>
+    </section>
+
+    <!-- SELESAI -->
+    <section class="lesson-completion">
+        <div>
+            <span class="section-eyebrow">PELAJARAN 01</span>
+            <h2>Sudah Memahami Materi?</h2>
+            <p>
+                Tandai pelajaran ini sebagai selesai untuk menyimpan
+                progres dan mendapatkan XP.
+            </p>
+        </div>
+
+        <button class="button button-primary" id="completeLesson">
+            Tandai Selesai ✓
+        </button>
+
+        <p id="completionMessage"></p>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="../bab-01.html" class="button button-secondary">
+            ← Kembali ke Daftar Pelajaran
+        </a>
+
+        <a href="bab-01-pelajaran-02.html"
+           class="button button-primary">
+            Pelajaran Selanjutnya →
+        </a>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script>
+"use strict";
+
+
+// CODE PLAYGROUND
+const editor = document.getElementById("codeEditor");
+const output = document.getElementById("codeOutput");
+
+const originalCode =
+    'console.log("Halo, saya sedang belajar pemrograman!");';
+
+document.getElementById("runCode").addEventListener("click", () => {
+    const logs = [];
+    const originalLog = console.log;
+
+    try {
+        console.log = (...args) => {
+            logs.push(
+                args.map(value => {
+                    if (typeof value === "object" && value !== null) {
+                        return JSON.stringify(value);
+                    }
+                    return String(value);
+                }).join(" ")
+            );
+        };
+
+        new Function(editor.value)();
+
+        output.textContent = logs.join("\n") ||
+            "(Program tidak menghasilkan output)";
+    } catch (error) {
+        output.textContent = error.name + ": " + error.message;
+    } finally {
+        console.log = originalLog;
+    }
+});
+
+document.getElementById("resetCode").addEventListener("click", () => {
+    editor.value = originalCode;
+    output.textContent = "Hasil program akan muncul di sini...";
+});
+
+
+// QUIZ
+let quizCorrect = false;
+
+document.getElementById("checkAnswer").addEventListener("click", () => {
+    const selected = document.querySelector('input[name="quiz"]:checked');
+    const feedback = document.getElementById("quizFeedback");
+
+    if (!selected) {
+        feedback.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+        feedback.className = "quiz-feedback incorrect";
+        return;
+    }
+
+    if (selected.value === "0") {
+        quizCorrect = true;
+        feedback.textContent =
+            "Benar! Pemrograman digunakan untuk memberikan instruksi kepada komputer.";
+        feedback.className = "quiz-feedback correct";
+    } else {
+        quizCorrect = false;
+        feedback.textContent =
+            "Belum tepat. Coba pahami kembali pengertian pemrograman di atas.";
+        feedback.className = "quiz-feedback incorrect";
+    }
+});
+
+// PROGRESS
+const STORAGE_KEY = "codestart-progress-v1";
+const LESSON_KEY = "0-0";
+
+function getProgress() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+            completed: [],
+            xp: 0
+        };
+    } catch {
+        return { completed: [], xp: 0 };
+    }
+}
+
+function saveProgress(progress) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+const completeButton = document.getElementById("completeLesson");
+const completionMessage = document.getElementById("completionMessage");
+
+function updateCompletionState() {
+    const progress = getProgress();
+    const isCompleted = progress.completed.includes(LESSON_KEY);
+
+    completeButton.textContent = isCompleted
+        ? "✓ Pelajaran Selesai"
+        : "Tandai Selesai ✓";
+
+    completionMessage.textContent = isCompleted
+        ? "Pelajaran ini sudah tersimpan dalam progres belajarmu."
+        : "";
+}
+
+completeButton.addEventListener("click", () => {
+    const progress = getProgress();
+
+    if (!quizCorrect && !progress.completed.includes(LESSON_KEY)) {
+        completionMessage.textContent =
+            "Jawab kuis dengan benar terlebih dahulu, lalu tandai selesai.";
+        return;
+    }
+
+    if (progress.completed.includes(LESSON_KEY)) {
+        completionMessage.textContent =
+            "Pelajaran ini sudah pernah diselesaikan. XP tidak bertambah lagi.";
+        return;
+    }
+
+    progress.completed.push(LESSON_KEY);
+    progress.xp = (Number(progress.xp) || 0) + 10;
+
+    saveProgress(progress);
+    updateCompletionState();
+
+    completionMessage.textContent =
+        "Hebat! Pelajaran selesai. Kamu mendapatkan 10 XP!";
+});
+
+updateCompletionState();
+</script>
+
+    <script src="../../challenges.js"></script>
+<script src="../../daily.js"></script>
+<script src="../../gamification.js"></script>
+<script src="../../common.js"></script>
+<script src="../../supabase-config.js"></script>
+<script src="../../auth.js"></script>
+</body>
+</html>

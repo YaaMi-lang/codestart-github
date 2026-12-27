@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyek Bab 10: Game Tebak Angka | CodeStart</title>
+    <meta name="description" content="Proyek penutup Bab 10 Proyek Akhir di CodeStart.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../index.html" class="nav-link">Beranda</a>
+        <a href="../javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="bab-10.html" class="nav-link">Bab 10</a>
+    </nav>
+</header>
+
+<main class="lesson-page">
+    <a href="bab-10.html" class="lesson-back">← Kembali ke Bab 10</a>
+
+    <section class="lesson-header">
+        <span class="lesson-label">JAVASCRIPT • BAB 10 • PROYEK AKHIR</span>
+        <h1>Game Tebak Angka</h1>
+        <p>Penutup Bab 10 — Proyek Akhir. Gabungkan semua yang sudah
+        kamu pelajari di bab ini menjadi satu program kecil yang utuh.
+        Luluskan proyek ini setelah semua pelajaran bab selesai untuk bonus 30 XP.</p>
+        <div class="lesson-meta">
+            <span>🏗️ Proyek akhir</span>
+            <span>⭐ Bonus 30 XP</span>
+            <span>✓ Output diperiksa otomatis</span>
+        </div>
+    </section>
+
+    <div id="projectRoot" data-project="10"></div>
+
+    <section class="lesson-panel game-panel">
+        <span class="section-eyebrow">MAIN LANGSUNG</span>
+        <h2>🎮 Game Tebak Angka</h2>
+        <p>Komputer sudah memilih angka 1–100. Kamu punya 7 percobaan.
+        Skor menang: 110 dikurangi 10 per percobaan.</p>
+        <div class="game-controls">
+            <label for="gameInput">Tebakanmu</label>
+            <input id="gameInput" type="number" min="1" max="100" inputmode="numeric">
+            <button type="button" class="button button-primary" id="gameGuess">Tebak!</button>
+            <button type="button" class="button button-secondary" id="gameRestart">Main Lagi</button>
+        </div>
+        <p id="gameFeedback" class="game-feedback" aria-live="polite">Ayo mulai menebak!</p>
+        <p id="gameStatus" class="game-status"></p>
+        <ul id="gameHistory" class="game-history"></ul>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="bab-10.html" class="button button-secondary">← Kembali ke Bab 10</a>
+        <a href="rangkuman-bab-10.html" class="button button-primary">Rangkuman &amp; Evaluasi →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script>
+"use strict";
+function cekTebakan(tebakan, target) {
+    if (tebakan < target) return "Terlalu kecil";
+    if (tebakan > target) return "Terlalu besar";
+    return "Benar!";
+}
+function hitungSkor(percobaan) {
+    return 110 - percobaan * 10;
+}
+function masihBisaMain(percobaan) {
+    return percobaan < 7;
+}
+
+const gameInput = document.getElementById("gameInput");
+const gameFeedback = document.getElementById("gameFeedback");
+const gameStatus = document.getElementById("gameStatus");
+const gameHistory = document.getElementById("gameHistory");
+const guessButton = document.getElementById("gameGuess");
+let gameTarget = 0;
+let gameAttempts = 0;
+let gameOver = false;
+
+function startGame() {
+    gameTarget = Math.floor(Math.random() * 100) + 1;
+    gameAttempts = 0;
+    gameOver = false;
+    gameInput.value = "";
+    gameInput.disabled = false;
+    guessButton.disabled = false;
+    gameHistory.replaceChildren();
+    gameFeedback.textContent = "Ayo mulai menebak!";
+    gameStatus.textContent = "Percobaan: 0/7";
+    gameInput.focus();
+}
+
+function submitGuess() {
+    if (gameOver) return;
+    const guess = Number(gameInput.value);
+    if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
+        gameFeedback.textContent = "Masukkan angka bulat antara 1 dan 100 ya.";
+        return;
+    }
+    gameAttempts++;
+    const hint = cekTebakan(guess, gameTarget);
+    const item = document.createElement("li");
+    item.textContent = "Percobaan " + gameAttempts + ": " + guess + " — " + hint;
+    gameHistory.appendChild(item);
+    gameInput.value = "";
+    if (hint === "Benar!") {
+        gameOver = true;
+        // Catat kemenangan sekali saja untuk lencana Pemenang Game.
+        try {
+            const milestones = JSON.parse(
+                localStorage.getItem("codestart-milestones-v1")) || {};
+            if (!milestones.gameWin) {
+                milestones.gameWin = new Intl.DateTimeFormat("en-CA", {
+                    timeZone: "Asia/Jakarta", year: "numeric",
+                    month: "2-digit", day: "2-digit"
+                }).format(new Date());
+                localStorage.setItem("codestart-milestones-v1",
+                    JSON.stringify(milestones));
+            }
+        } catch (_) { /* penyimpanan tidak tersedia: abaikan */ }
+        gameFeedback.textContent = "🎉 Benar! Angkanya " + gameTarget +
+            ". Skor kamu " + hitungSkor(gameAttempts) + ".";
+    } else if (!masihBisaMain(gameAttempts)) {
+        gameOver = true;
+        gameFeedback.textContent = "Kesempatan habis. Angkanya adalah " +
+            gameTarget + ". Coba lagi ya!";
+    } else {
+        gameFeedback.textContent = hint + ". Sisa percobaan: " +
+            (7 - gameAttempts) + ".";
+    }
+    gameStatus.textContent = "Percobaan: " + gameAttempts + "/7";
+    if (gameOver) {
+        gameInput.disabled = true;
+        guessButton.disabled = true;
+    } else {
+        gameInput.focus();
+    }
+}
+
+guessButton.addEventListener("click", submitGuess);
+gameInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") submitGuess();
+});
+document.getElementById("gameRestart").addEventListener("click", startGame);
+startGame();
+</script>
+
+<script src="../daily.js"></script>
+<script src="../gamification.js"></script>
+<script src="../challenges.js"></script>
+<script src="../common.js"></script>
+<script src="../supabase-config.js"></script>
+<script src="../auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CodeStart - Belajar Coding dari Nol</title>
+    <meta
+        name="description"
+        content="Jelajahi berbagai jalur belajar pemrograman di CodeStart, dari JavaScript hingga Python, web development, dan database."
+    >
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#beranda" class="brand" aria-label="CodeStart Beranda">
+            <span class="brand-icon">&lt;/&gt;</span>
+            <span>CodeStart</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navigasi utama">
+            <a href="#beranda" class="nav-link active">Beranda</a>
+            <a href="#katalog" class="nav-link">Jelajahi Kelas</a>
+            <a href="tantangan-harian.html" class="nav-link">Tantangan Harian</a>
+            <a href="pencapaian.html" class="nav-link">Pencapaian</a>
+        </nav>
+
+        <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Ganti tema"
+        >
+            ☾
+        </button>
+    </header>
+
+    <main>
+        <!-- BERANDA PIXEL ART -->
+        <section class="hero section-container pixel-hero" id="beranda">
+            <div class="hero-content pixel-hero-content">
+                <span class="eyebrow pixel-eyebrow">
+                    ✦ YOUR CODING ADVENTURE STARTS HERE ✦
+                </span>
+
+                <h1>
+                    Belajar coding<br>
+                    <span class="gradient-text">dari nol, langsung praktik.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Satu jalur JavaScript yang tuntas untuk pemula Indonesia:
+                    baca materi singkat, coba kodenya di sampingnya, jawab kuis,
+                    dan selesaikan tantangan di setiap pelajaran.
+                </p>
+
+                <div class="hero-actions pixel-hero-actions">
+                    <a href="javascript.html" class="button button-primary pixel-button">
+                        MULAI BELAJAR <span aria-hidden="true">▶</span>
+                    </a>
+
+                    <a href="#katalog" class="button button-secondary pixel-button pixel-button-secondary">
+                        LIHAT KELAS LAIN
+                    </a>
+                </div>
+
+                <div class="hero-stats pixel-hero-stats">
+                    <div class="stat-item">
+                        <strong>47</strong>
+                        <span>PELAJARAN</span>
+                    </div>
+
+                    <div class="stat-item">
+                        <strong>10</strong>
+                        <span>BAB JAVASCRIPT</span>
+                    </div>
+
+                    <div class="stat-item">
+                        <strong>970</strong>
+                        <span>XP MAKSIMAL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pixel-mascot" aria-hidden="true">
+                <div class="pixel-spark spark-one">✦</div>
+                <div class="pixel-spark spark-two">✧</div>
+
+                <div class="pixel-computer">
+                    <div class="pixel-screen">
+                        <span class="pixel-eye eye-left"></span>
+                        <span class="pixel-eye eye-right"></span>
+                        <span class="pixel-smile"></span>
+                    </div>
+                    <div class="pixel-neck"></div>
+                    <div class="pixel-base"></div>
+                </div>
+
+                <div class="mascot-caption">YOUR CODING COMPANION</div>
+            </div>
+        </section>
+
+        <!-- LEVEL, TANTANGAN HARIAN, LENCANA (TAHAP 2) -->
+        <section class="section-container gamification-home" id="pencapaian">
+            <div class="gamification-grid">
+                <div class="lesson-panel level-panel" data-level-panel>
+                    <p>Memuat levelmu…</p>
+                </div>
+                <div class="lesson-panel daily-teaser" data-daily-teaser>
+                    <p>Memuat tantangan hari ini…</p>
+                </div>
+            </div>
+            <div class="badge-preview-strip">
+                <span data-badge-count>Memuat lencana…</span>
+                <a href="pencapaian.html">Lihat galeri lencana &amp; peta perjalanan →</a>
+            </div>
+        </section>
+
+        <!-- KATALOG KELAS -->
+        <section class="catalog-section section-container" id="katalog">
+            <div class="section-heading catalog-heading">
+                <div>
+                    <span class="eyebrow">CHOOSE YOUR ADVENTURE</span>
+                    <h2>Jelajahi Kelas Coding</h2>
+                    <p>
+                        Pilih bidang yang ingin kamu pelajari. Mulai dari dasar
+                        dan lanjutkan petualanganmu satu langkah demi satu langkah.
+                    </p>
+                </div>
+
+                <span class="section-counter" id="catalogCount">6 KELAS</span>
+            </div>
+
+            <!-- PENCARIAN DAN FILTER -->
+            <div class="catalog-tools">
+                <label class="catalog-search-wrap" for="courseSearch">
+                    <span aria-hidden="true">⌕</span>
+                    <input
+                        id="courseSearch"
+                        type="search"
+                        placeholder="Cari kelas, bahasa, atau topik..."
+                        autocomplete="off"
+                    >
+                </label>
+
+                <div class="catalog-filters" role="group" aria-label="Filter kategori kelas">
+                    <button
+                        class="catalog-filter is-active"
+                        type="button"
+                        data-filter="all"
+                        aria-pressed="true"
+                    >Semua</button>
+
+                    <button
+                        class="catalog-filter"
+                        type="button"
+                        data-filter="web"
+                        aria-pressed="false"
+                    >Web Development</button>
+
+                    <button
+                        class="catalog-filter"
+                        type="button"
+                        data-filter="programming"
+                        aria-pressed="false"
+                    >Programming</button>
+
+                    <button
+                        class="catalog-filter"
+                        type="button"
+                        data-filter="data"
+                        aria-pressed="false"
+                    >Data &amp; Database</button>
+                </div>
+            </div>
+
+            <!-- DAFTAR KELAS -->
+            <div class="course-grid" id="courseGrid">
+
+                <!-- KELAS 1: PYTHON -->
+                <article
+                    class="course-card course-python"
+                    data-course="python"
+                    data-category="programming"
+                    data-search="python pemrograman programming dasar variabel algoritma"
+                >
+                    <div class="course-art art-python" aria-hidden="true">
+                        <span class="art-sun"></span>
+                        <span class="art-mountain"></span>
+                        <span class="art-snake">Py</span>
+                        <span class="art-ground"></span>
+                    </div>
+
+                    <div class="course-card-body">
+                        <div class="course-meta">
+                            <span>COURSE 01</span>
+                            <span class="course-status coming">SEGERA HADIR</span>
+                        </div>
+
+                        <h3>Python</h3>
+                        <p>
+                            Mulai belajar pemrograman dengan sintaks yang mudah
+                            dibaca, variabel, kondisi, dan perulangan.
+                        </p>
+
+                        <div class="course-card-footer">
+                            <span class="level-tag">★ PEMULA</span>
+                            <button class="course-action" type="button" disabled>
+                                Segera Hadir
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- KELAS 2: HTML DAN CSS -->
+                <article
+                    class="course-card course-html"
+                    data-course="html-css"
+                    data-category="web"
+                    data-search="html css website web development desain halaman web"
+                >
+                    <div class="course-art art-html" aria-hidden="true">
+                        <span class="art-cloud cloud-a"></span>
+                        <span class="art-window">
+                            <i></i><i></i><i></i>
+                            <b>&lt;/&gt;</b>
+                        </span>
+                        <span class="art-ground"></span>
+                    </div>
+
+                    <div class="course-card-body">
+                        <div class="course-meta">
+                            <span>COURSE 02</span>
+                            <span class="course-status coming">SEGERA HADIR</span>
+                        </div>
+
+                        <h3>HTML &amp; CSS</h3>
+                        <p>
+                            Bangun halaman web pertamamu, atur warna, tata letak,
+                            dan desain responsif.
+                        </p>
+
+                        <div class="course-card-footer">
+                            <span class="level-tag">★ PEMULA</span>
+                            <button class="course-action" type="button" disabled>
+                                Segera Hadir
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- KELAS 3: JAVASCRIPT -->
+                <article
+                    class="course-card course-javascript"
+                    data-course="javascript"
+                    data-category="web programming"
+                    data-search="javascript js web programming interaktif variabel fungsi"
+                >
+                    <div class="course-art art-javascript" aria-hidden="true">
+                        <span class="art-star star-a">✦</span>
+                        <span class="art-js">JS</span>
+                        <span class="art-star star-b">✧</span>
+                        <span class="art-ground"></span>
+                    </div>
+
+                    <div class="course-card-body">
+                        <div class="course-meta">
+                            <span>COURSE 03</span>
+                            <span class="course-status available">TERSEDIA</span>
+                        </div>
+
+                        <h3>JavaScript</h3>
+                        <p>
+                            Pelajari dasar JavaScript, buat program interaktif,
+                            dan uji pemahaman lewat latihan.
+                        </p>
+
+                        <div class="course-card-footer">
+                            <span class="level-tag">★ PEMULA</span>
+                            <a
+                                class="course-action available-action"
+                                href="javascript.html"
+                            >
+                                Mulai Belajar <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- KELAS 4: JAVA -->
+                <article
+                    class="course-card course-java"
+                    data-course="java"
+                    data-category="programming"
+                    data-search="java object oriented oop aplikasi pemrograman"
+                >
+                    <div class="course-art art-java" aria-hidden="true">
+                        <span class="art-cloud cloud-b"></span>
+                        <span class="art-cup"><b>J</b></span>
+                        <span class="art-ground"></span>
+                    </div>
+
+                    <div class="course-card-body">
+                        <div class="course-meta">
+                            <span>COURSE 04</span>
+                            <span class="course-status coming">SEGERA HADIR</span>
+                        </div>
+
+                        <h3>Java</h3>
+                        <p>
+                            Kenali sintaks Java, class, object, dan konsep dasar
+                            pemrograman berorientasi objek.
+                        </p>
+
+                        <div class="course-card-footer">
+                            <span class="level-tag">★ PEMULA</span>
+                            <button class="course-action" type="button" disabled>
+                                Segera Hadir
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- KELAS 5: C++ -->
+                <article
+                    class="course-card course-cpp"
+                    data-course="cpp"
+                    data-category="programming"
+                    data-search="c++ cpp algoritma logika pemrograman dasar"
+                >
+                    <div class="course-art art-cpp" aria-hidden="true">
+                        <span class="art-pixel-cloud"></span>
+                        <span class="art-cpp-mark">C++</span>
+                        <span class="art-ground"></span>
+                    </div>
+
+                    <div class="course-card-body">
+                        <div class="course-meta">
+                            <span>COURSE 05</span>
+                            <span class="course-status coming">SEGERA HADIR</span>
+                        </div>
+
+                        <h3>C++</h3>
+                        <p>
+                            Bangun fondasi logika pemrograman, tipe data,
+                            kondisi, perulangan, dan fungsi.
+                        </p>
+
+                        <div class="course-card-footer">
+                            <span class="level-tag">★ PEMULA</span>
+                            <button class="course-action" type="button" disabled>
+                                Segera Hadir
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- KELAS 6: SQL DAN DATABASE -->
+                <article
+                    class="course-card course-sql"
+                    data-course="sql"
+                    data-category="data"
+                    data-search="sql database data query select join tabel"
+                >
+                    <div class="course-art art-sql" aria-hidden="true">
+                        <span class="art-database"><i></i><i></i><i></i></span>
+                        <span class="art-star star-c">✦</span>
+                        <span class="art-ground"></span>
+                    </div>
+
+                    <div class="course-card-body">
+                        <div class="course-meta">
+                            <span>COURSE 06</span>
+                            <span class="course-status coming">SEGERA HADIR</span>
+                        </div>
+
+                        <h3>SQL &amp; Database</h3>
+                        <p>
+                            Pelajari tabel, query, SELECT, WHERE, dan cara
+                            mengambil data dari database.
+                        </p>
+
+                        <div class="course-card-footer">
+                            <span class="level-tag">★ PEMULA</span>
+                            <button class="course-action" type="button" disabled>
+                                Segera Hadir
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="catalog-empty" id="catalogEmpty" hidden>
+                Tidak ada kelas yang cocok. Coba kata kunci atau kategori lain.
+            </p>
+
+            <p class="catalog-note">
+                Kelas bertanda <strong>Segera Hadir</strong> akan dibuka setelah
+                materi dan latihan siap digunakan.
+            </p>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <a href="#beranda" class="brand">
+                <span class="brand-icon">&lt;/&gt;</span>
+                <span>CodeStart</span>
+            </a>
+
+            <p>Belajar coding dimulai dari satu baris kode.</p>
+
+            <span class="footer-copy">
+                © 2026 CodeStart · Media Pembelajaran Dasar Pemrograman
+            </span>
+        </footer>
+    </main>
+
+    <!-- JAVASCRIPT KHUSUS KATALOG -->
+    <script src="catalog.js"></script>
+    <script src="daily.js"></script>
+    <script src="gamification.js"></script>
+
+    <!-- PENGATUR TEMA UNTUK HALAMAN BERANDA -->
+    <script>
+        (() => {
+            "use strict";
+
+            const themeToggle = document.getElementById("themeToggle");
+            const savedTheme = localStorage.getItem("codestart-theme");
+
+            if (savedTheme !== "dark") {
+                document.body.classList.add("light-theme");
+            }
+
+            function updateThemeButton() {
+                if (!themeToggle) return;
+
+                const isLight = document.body.classList.contains("light-theme");
+                themeToggle.textContent = isLight ? "☀" : "☾";
+                themeToggle.setAttribute(
+                    "aria-label",
+                    isLight ? "Aktifkan tema gelap" : "Aktifkan tema terang"
+                );
+            }
+
+            updateThemeButton();
+
+            if (themeToggle) {
+                themeToggle.addEventListener("click", () => {
+                    document.body.classList.toggle("light-theme");
+
+                    const isLight = document.body.classList.contains("light-theme");
+
+                    localStorage.setItem(
+                        "codestart-theme",
+                        isLight ? "light" : "dark"
+                    );
+
+                    updateThemeButton();
+                });
+            }
+        })();
+    </script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

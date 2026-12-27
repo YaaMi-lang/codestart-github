@@ -1,0 +1,179 @@
+/* CodeStart — tahap akun: navbar auth, halaman masuk & profil.
+   Mengikuti desain modern pixel yang sama: kertas hangat/tinta pekat,
+   tepi tegas, bayangan keras, aksen kuning-coral-teal. */
+
+.auth-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-left: 0.4rem;
+}
+.auth-sync-pill {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    letter-spacing: 0.03em;
+    padding: 0.35rem 0.5rem;
+    border: 2px solid var(--ink, #1c2430);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+.auth-signout {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+}
+.auth-profile-link { font-weight: 700; }
+
+.auth-page { max-width: 560px; }
+.auth-tabs {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.1rem;
+}
+.auth-tab {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border: 2px solid var(--ink, #1c2430);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ink, #1c2430);
+}
+.auth-tab.is-active {
+    background: var(--pixel-yellow, #ffc93c);
+    color: #1c2430;
+}
+.auth-form { display: grid; gap: 0.9rem; }
+.auth-field { display: grid; gap: 0.35rem; }
+.auth-field label { font-weight: 700; }
+.auth-field input {
+    padding: 0.75rem 0.9rem;
+    border: 2px solid var(--ink, #1c2430);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font: inherit;
+    border-radius: 0;
+}
+.auth-field input:focus-visible {
+    outline: 3px solid var(--coral, #ff6b4a);
+    outline-offset: 1px;
+}
+.auth-hint { color: var(--text-muted); font-size: 0.92rem; }
+.auth-message {
+    border: 2px solid var(--ink, #1c2430);
+    padding: 0.8rem 1rem;
+    font-weight: 600;
+    display: none;
+}
+.auth-message.is-error {
+    display: block;
+    background: #ffe3da;
+    color: #7a2410;
+    box-shadow: 4px 4px 0 var(--coral, #ff6b4a);
+}
+.auth-message.is-success {
+    display: block;
+    background: #d9f2f1;
+    color: #07514f;
+    box-shadow: 4px 4px 0 var(--teal, #0e9594);
+}
+body:not(.light-theme) .auth-message.is-error {
+    background: #3a1d14; color: #ffb59d;
+}
+body:not(.light-theme) .auth-message.is-success {
+    background: #0d2f2e; color: #8fe3e1;
+}
+.auth-links {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+.auth-link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    color: var(--accent, #d94f30);
+    cursor: pointer;
+    text-decoration: underline;
+}
+.sync-status-line {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    letter-spacing: 0.03em;
+    color: var(--text-secondary);
+    margin-top: 1rem;
+}
+
+/* Profil */
+.profile-head {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.avatar-pixel {
+    width: 96px;
+    height: 96px;
+    border: 3px solid var(--ink, #1c2430);
+    box-shadow: 5px 5px 0 var(--ink, #1c2430);
+    background: var(--bg-secondary);
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+.avatar-pixel-svg { width: 80px; height: 80px; }
+.profile-username {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+.avatar-colors { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.avatar-color-choice {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--ink, #1c2430);
+    cursor: pointer;
+    padding: 0;
+}
+.avatar-color-choice.is-active {
+    outline: 3px solid var(--coral, #ff6b4a);
+    outline-offset: 2px;
+}
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.8rem;
+}
+.profile-stat {
+    border: 2px solid var(--border-color);
+    background: var(--bg-card);
+    padding: 0.9rem;
+    display: grid;
+    gap: 0.2rem;
+}
+.profile-stat strong { font-size: 1.25rem; }
+.profile-stat span { color: var(--text-secondary); font-size: 0.9rem; }
+.profile-chapters { display: grid; gap: 0.7rem; }
+.profile-chapter {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    gap: 0.8rem;
+    align-items: center;
+}
+.profile-chapter .progress-track { margin: 0; }
+
+@media (max-width: 640px) {
+    .auth-sync-pill { display: none; }
+    .profile-chapter { grid-template-columns: 2.4rem 1fr auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .auth-tab, .auth-field input { transition: none; }
+}

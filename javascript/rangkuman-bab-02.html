@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangkuman Bab 2 | CodeStart</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .summary-wrapper {
+            width: min(950px, 92%);
+            margin: 40px auto;
+        }
+
+        .summary-card {
+            background: #111b2e;
+            border: 1px solid #293750;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card h2 {
+            color: #8db8ff;
+            margin-top: 0;
+        }
+
+        .summary-lesson {
+            background: #0b1425;
+            border: 1px solid #293750;
+            border-radius: 10px;
+            padding: 17px;
+            margin: 12px 0;
+        }
+
+        .summary-lesson h3 {
+            margin-top: 0;
+            color: #dce8ff;
+        }
+
+        .summary-example {
+            background: #080e1b;
+            border-left: 4px solid #5593ff;
+            padding: 14px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 12px;
+        }
+
+        .summary-example code {
+            color: #c5dcff;
+            white-space: pre-wrap;
+        }
+
+        .summary-quiz-option {
+            display: block;
+            background: #0b1425;
+            border: 1px solid #293750;
+            padding: 13px;
+            border-radius: 8px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .summary-quiz-option:hover {
+            border-color: #5593ff;
+        }
+
+        .summary-quiz-option input {
+            margin-right: 9px;
+        }
+
+        .summary-button {
+            background: #5593ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            cursor: pointer;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .summary-button:hover {
+            background: #3979e5;
+        }
+
+        .summary-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        .summary-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 25px 0 45px;
+        }
+
+        .summary-progress {
+            background: #080e1b;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .summary-progress-bar {
+            height: 10px;
+            background: #293750;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .summary-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #5593ff;
+            transition: width 0.3s ease;
+        }
+    </style>
+    <link rel="stylesheet" href="../auth.css">
+</head>
+
+<body>
+
+<div class="summary-wrapper">
+
+    <section class="summary-card">
+        <p>JAVASCRIPT • BAB 2 • RANGKUMAN</p>
+        <h1>Rangkuman Variabel dan Tipe Data</h1>
+
+        <p>
+            Selamat! Kamu sudah menyelesaikan seluruh materi utama
+            Bab 2. Sebelum melanjutkan ke bab berikutnya, mari kita
+            mengingat kembali hal-hal penting yang sudah dipelajari.
+        </p>
+
+        <div class="summary-progress">
+            <b>Progres Pelajaran Bab 2</b>
+            <p id="progressText">Memuat progres...</p>
+
+            <div class="summary-progress-bar">
+                <div class="summary-progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="summary-card">
+        <h2>1. Rangkuman Materi</h2>
+
+        <div class="summary-lesson">
+            <h3>Pelajaran 1 — Apa Itu Variabel?</h3>
+
+            <p>
+                Variabel adalah tempat untuk menyimpan data dalam
+                sebuah program. Data tersebut dapat digunakan kembali
+                ketika program dijalankan.
+            </p>
+
+            <div class="summary-example">
+                <code>let nama = "Hafidz";
+let umur = 20;
+
+console.log(nama);
+console.log(umur);</code>
+            </div>
+        </div>
+
+        <div class="summary-lesson">
+            <h3>Pelajaran 2 — Mengenal let, const, dan var</h3>
+
+            <p>
+                JavaScript memiliki beberapa cara untuk membuat variabel.
+                Ketiganya memiliki aturan penggunaan yang berbeda.
+            </p>
+
+            <div class="summary-example">
+                <code>let nilai = 80;
+nilai = 90;
+
+const nama = "Hafidz";
+
+var jurusan = "Informatika";</code>
+            </div>
+
+            <p>
+                <b>let:</b> Nilainya dapat diubah kembali.
+                <br>
+                <b>const:</b> Tidak dapat diberikan nilai baru.
+                <br>
+                <b>var:</b> Cara lama untuk membuat variabel.
+            </p>
+        </div>
+
+        <div class="summary-lesson">
+            <h3>Pelajaran 3 — Tipe Data String dan Number</h3>
+
+            <p>
+                String digunakan untuk menyimpan teks, sedangkan
+                Number digunakan untuk menyimpan angka.
+            </p>
+
+            <div class="summary-example">
+                <code>let nama = "Hafidz";
+let umur = 20;
+let nilai = 90.5;
+
+console.log(typeof nama);
+console.log(typeof umur);</code>
+            </div>
+        </div>
+
+        <div class="summary-lesson">
+            <h3>Pelajaran 4 — Boolean, Null, dan Undefined</h3>
+
+            <p>
+                Boolean digunakan untuk menyimpan nilai true atau false.
+                Null menunjukkan nilai kosong yang diberikan secara sengaja,
+                sedangkan undefined menunjukkan variabel yang belum memiliki nilai.
+            </p>
+
+            <div class="summary-example">
+                <code>let sudahLogin = true;
+let dataPengguna = null;
+let alamat;
+
+console.log(sudahLogin);
+console.log(dataPengguna);
+console.log(alamat);</code>
+            </div>
+        </div>
+
+        <div class="summary-lesson">
+            <h3>Pelajaran 5 — Menggabungkan Variabel dan Tipe Data</h3>
+
+            <p>
+                Beberapa variabel dengan tipe data berbeda dapat
+                digunakan bersama untuk menghasilkan informasi yang lebih lengkap.
+            </p>
+
+            <div class="summary-example">
+                <code>let nama = "Hafidz";
+let umur = 20;
+let aktif = true;
+
+console.log(`Nama: ${nama}`);
+console.log(`Umur: ${umur}`);
+console.log(`Status: ${aktif}`);</code>
+            </div>
+        </div>
+    </section>
+
+    <section class="summary-card">
+        <h2>2. Hal Penting yang Perlu Diingat</h2>
+
+        <ul>
+            <li>Variabel digunakan untuk menyimpan data.</li>
+            <li>Gunakan let jika nilai variabel perlu diubah.</li>
+            <li>Gunakan const jika variabel tidak perlu diberi nilai baru.</li>
+            <li>String digunakan untuk teks.</li>
+            <li>Number digunakan untuk angka.</li>
+            <li>Boolean memiliki nilai true dan false.</li>
+            <li>Null adalah nilai kosong yang disengaja.</li>
+            <li>Undefined berarti variabel belum memiliki nilai.</li>
+            <li>Template Literals membantu menggabungkan teks dan variabel.</li>
+        </ul>
+    </section>
+
+    <section class="summary-card">
+        <h2>3. Evaluasi Akhir Bab 2</h2>
+
+        <p>
+            Sekarang uji pemahamanmu melalui lima pertanyaan berikut.
+            Pilih jawaban yang paling tepat.
+        </p>
+
+        <form id="summaryQuiz">
+
+            <p><b>1. Keyword apa yang digunakan untuk membuat variabel yang nilainya dapat diubah?</b></p>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q1" value="0">
+                const
+            </label>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q1" value="1">
+                let
+            </label>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q1" value="2">
+                console
+            </label>
+
+            <p><b>2. Apa tipe data dari nilai "Hello World"?</b></p>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q2" value="0">
+                Number
+            </label>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q2" value="1">
+                Boolean
+            </label>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q2" value="2">
+                String
+            </label>
+
+            <p><b>3. Apa hasil dari kode berikut?</b></p>
+
+            <div class="summary-example">
+                <code>let sudahLogin = false;
+console.log(sudahLogin);</code>
+            </div>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q3" value="0">
+                false
+            </label>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q3" value="1">
+                true
+            </label>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q3" value="2">
+                undefined
+            </label>
+
+            <p><b>4. Apa hasil dari kode berikut?</b></p>
+
+            <div class="summary-example">
+                <code>let angka = 10;
+let hasil = angka + 5;
+
+console.log(hasil);</code>
+            </div>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q4" value="0">
+                105
+            </label>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q4" value="1">
+                15
+            </label>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q4" value="2">
+                10
+            </label>
+
+            <p><b>5. Apa fungsi ${} pada Template Literals?</b></p>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q5" value="0">
+                Menghapus isi variabel
+            </label>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q5" value="1">
+                Memasukkan nilai variabel ke dalam teks
+            </label>
+
+            <label class="summary-quiz-option">
+                <input type="radio" name="q5" value="2">
+                Mengubah String menjadi Boolean
+            </label>
+
+            <button type="submit" class="summary-button">
+                Periksa Jawaban
+            </button>
+
+        </form>
+
+        <div id="quizFeedback" class="summary-feedback"></div>
+
+        <button id="retryQuiz" class="summary-button" style="display:none;">
+            Ulangi Evaluasi
+        </button>
+    </section>
+
+    <section class="summary-card">
+        <h2>4. Penyelesaian Bab 2</h2>
+
+        <p>
+            Jika kamu sudah menyelesaikan kelima pelajaran dan berhasil
+            menjawab semua soal evaluasi dengan benar, kamu akan memperoleh
+            bonus XP sebagai penghargaan atas usahamu.
+        </p>
+
+        <p id="bonusStatus">
+            Selesaikan evaluasi untuk mendapatkan bonus XP.
+        </p>
+
+        <button id="finishChapter" class="summary-button">
+            Selesaikan Bab 2
+        </button>
+
+        <p id="finishMessage"></p>
+    </section>
+
+    <div class="summary-navigation">
+        <a href="bab-02.html">← Kembali ke Bab 2</a>
+        <a href="../javascript.html">Kembali ke Kelas JavaScript</a>
+    </div>
+
+</div>
+
+<script>
+(() => {
+    "use strict";
+
+    const STORAGE_KEY = "codestart-progress-v1";
+    const BONUS_KEY = "chapter-02-bonus";
+
+    const LESSON_KEYS = [
+        "1-0",
+        "1-1",
+        "1-2",
+        "1-3",
+        "1-4"
+    ];
+
+    const answers = ["1", "2", "0", "1", "1"];
+
+    const quiz = document.getElementById("summaryQuiz");
+    const feedback = document.getElementById("quizFeedback");
+    const retryButton = document.getElementById("retryQuiz");
+    const finishButton = document.getElementById("finishChapter");
+    const finishMessage = document.getElementById("finishMessage");
+    const bonusStatus = document.getElementById("bonusStatus");
+
+    let evaluationPassed = false;
+
+    function getProgress() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+            if (saved && Array.isArray(saved.completed)) {
+                return saved;
+            }
+
+            return { completed: [], xp: 0 };
+
+        } catch {
+            return { completed: [], xp: 0 };
+        }
+    }
+
+    function saveProgress(progress) {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(progress)
+        );
+    }
+
+    function updateProgressDisplay() {
+        const progress = getProgress();
+
+        const completedCount = LESSON_KEYS.filter(key =>
+            progress.completed.includes(key)
+        ).length;
+
+        const percentage = (completedCount / 5) * 100;
+
+        document.getElementById("progressText").textContent =
+            `${completedCount} dari 5 pelajaran selesai (${percentage}%)`;
+
+        document.getElementById("progressFill").style.width =
+            percentage + "%";
+
+        if (progress.completed.includes(BONUS_KEY)) {
+            bonusStatus.textContent =
+                "Bonus Bab 2 sudah berhasil diperoleh sebelumnya! +20 XP 🎉";
+        }
+    }
+
+    quiz.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const formData = new FormData(quiz);
+        let score = 0;
+
+        for (let i = 0; i < answers.length; i++) {
+            if (formData.get("q" + (i + 1)) === answers[i]) {
+                score++;
+            }
+        }
+
+        if (score === 5) {
+            evaluationPassed = true;
+
+            feedback.textContent =
+                "Sempurna! Semua jawaban kamu benar. Kamu siap menyelesaikan Bab 2! 🎉";
+
+            feedback.style.color = "#70e69a";
+            retryButton.style.display = "none";
+
+        } else {
+            evaluationPassed = false;
+
+            feedback.textContent =
+                `Kamu berhasil menjawab ${score} dari 5 soal. Pelajari kembali materi dan coba lagi, ya!`;
+
+            feedback.style.color = "#ffb36b";
+            retryButton.style.display = "inline-block";
+        }
+    });
+
+    retryButton.addEventListener("click", () => {
+        quiz.reset();
+        evaluationPassed = false;
+
+        feedback.textContent = "";
+        retryButton.style.display = "none";
+    });
+
+    finishButton.addEventListener("click", () => {
+        const progress = getProgress();
+
+        const allLessonsCompleted = LESSON_KEYS.every(key =>
+            progress.completed.includes(key)
+        );
+
+        if (!allLessonsCompleted) {
+            finishMessage.textContent =
+                "Kamu belum menyelesaikan seluruh pelajaran Bab 2. Selesaikan kelima pelajaran terlebih dahulu, ya!";
+
+            finishMessage.style.color = "#ffb36b";
+            return;
+        }
+
+        if (!evaluationPassed && !progress.completed.includes(BONUS_KEY)) {
+            finishMessage.textContent =
+                "Selesaikan evaluasi dengan semua jawaban benar terlebih dahulu.";
+
+            finishMessage.style.color = "#ffb36b";
+            return;
+        }
+
+        if (!progress.completed.includes(BONUS_KEY)) {
+            progress.completed.push(BONUS_KEY);
+            progress.xp = (Number(progress.xp) || 0) + 20;
+
+            saveProgress(progress);
+        }
+
+        bonusStatus.textContent =
+            "Selamat! Kamu mendapatkan bonus +20 XP dari Bab 2! 🎉";
+
+        finishMessage.textContent =
+            "Bab 2 berhasil diselesaikan! Kamu siap melanjutkan ke bab berikutnya.";
+
+        finishMessage.style.color = "#70e69a";
+
+        updateProgressDisplay();
+
+        finishButton.textContent = "Bab 2 Selesai ✓";
+    });
+
+    updateProgressDisplay();
+
+})();
+</script>
+
+    <script src="../daily.js"></script>
+    <script src="../gamification.js"></script>
+    <script src="../common.js"></script>
+<script src="../supabase-config.js"></script>
+<script src="../auth.js"></script>
+</body>
+</html>

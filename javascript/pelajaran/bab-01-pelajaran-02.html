@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengenal JavaScript | CodeStart</title>
+    <link rel="stylesheet" href="../../style.css">
+
+    <style>
+        .lesson02-wrapper {
+            width: min(900px, 92%);
+            margin: 40px auto 80px;
+        }
+
+        .lesson02-breadcrumb {
+            margin-bottom: 25px;
+            color: var(--muted, #a6b4cc);
+        }
+
+        .lesson02-breadcrumb a {
+            color: var(--accent, #5593ff);
+            text-decoration: none;
+        }
+
+        .lesson02-hero {
+            padding: 35px;
+            border: 1px solid var(--border, #293750);
+            border-radius: 18px;
+            background: var(--panel, #111b2e);
+            margin-bottom: 25px;
+        }
+
+        .lesson02-hero h1 {
+            margin: 12px 0;
+            font-size: clamp(28px, 5vw, 40px);
+        }
+
+        .lesson02-tag {
+            color: #8db7ff;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .lesson02-panel {
+            padding: 28px;
+            border: 1px solid var(--border, #293750);
+            border-radius: 16px;
+            background: var(--panel, #111b2e);
+            margin-bottom: 22px;
+        }
+
+        .lesson02-panel h2 {
+            margin-top: 0;
+        }
+
+        .lesson02-panel p,
+        .lesson02-panel li {
+            line-height: 1.8;
+            color: var(--text, #edf3ff);
+        }
+
+        .lesson02-example {
+            padding: 18px;
+            background: #0b1120;
+            border: 1px solid var(--border, #293750);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .lesson02-example code {
+            color: #9fc2ff;
+            white-space: pre;
+        }
+
+        .lesson02-flow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .lesson02-flow div {
+            padding: 18px 10px;
+            text-align: center;
+            border: 1px solid var(--border, #293750);
+            border-radius: 12px;
+            background: #17243a;
+        }
+
+        .lesson02-flow strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #8db7ff;
+        }
+
+        .lesson02-editor {
+            width: 100%;
+            min-height: 150px;
+            padding: 16px;
+            resize: vertical;
+            border: 1px solid var(--border, #293750);
+            border-radius: 10px;
+            background: #080d18;
+            color: #b9d4ff;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .lesson02-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .lesson02-btn {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--accent, #5593ff);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .lesson02-btn.secondary {
+            background: #293750;
+        }
+
+        .lesson02-output {
+            min-height: 65px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #080d18;
+            color: #9fe3ae;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .lesson02-option {
+            display: block;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid var(--border, #293750);
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .lesson02-option input {
+            margin-right: 9px;
+        }
+
+        .lesson02-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .lesson02-correct {
+            color: #7ee0a0;
+        }
+
+        .lesson02-incorrect {
+            color: #ff8585;
+        }
+
+        .lesson02-complete {
+            text-align: center;
+        }
+
+        .lesson02-navigation {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .lesson02-navigation a {
+            color: #8db7ff;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .lesson02-hero,
+            .lesson02-panel {
+                padding: 20px;
+            }
+
+            .lesson02-flow {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../auth.css">
+</head>
+
+<body>
+
+    <main class="lesson02-wrapper">
+
+        <div class="lesson02-breadcrumb">
+            <a href="../bab-01.html">← Kembali ke Bab 1</a>
+            <span> / Lesson 02</span>
+        </div>
+
+        <section class="lesson02-hero">
+            <span class="lesson02-tag">BAB 01 • PELAJARAN 02</span>
+            <h1>⚡ Mengenal JavaScript</h1>
+            <p>
+                Kenali bahasa pemrograman yang membuat website menjadi
+                lebih interaktif dan dinamis.
+            </p>
+            <p>⏱️ Estimasi belajar: 5 menit</p>
+        </section>
+
+        <section class="lesson02-panel">
+            <h2>🎯 Tujuan Pembelajaran</h2>
+            <p>Setelah menyelesaikan pelajaran ini, kamu diharapkan mampu:</p>
+            <ul>
+                <li>Menjelaskan pengertian JavaScript.</li>
+                <li>Memahami fungsi JavaScript pada website.</li>
+                <li>Mengetahui contoh penggunaan JavaScript.</li>
+                <li>Mencoba menjalankan kode JavaScript sederhana.</li>
+            </ul>
+        </section>
+
+        <section class="lesson02-panel">
+            <h2>1. Apa Itu JavaScript?</h2>
+            <p>
+                JavaScript adalah bahasa pemrograman yang banyak digunakan
+                untuk membuat website menjadi interaktif. Dengan JavaScript,
+                sebuah halaman web tidak hanya menampilkan informasi, tetapi
+                juga dapat merespons tindakan penggunanya.
+            </p>
+            <p>
+                Contohnya, ketika kamu menekan tombol, membuka menu,
+                mengisi formulir, atau melihat pesan yang muncul di layar,
+                JavaScript dapat digunakan untuk mengatur interaksi tersebut.
+            </p>
+        </section>
+
+        <section class="lesson02-panel">
+            <h2>2. Fungsi JavaScript dalam Website</h2>
+            <p>
+                Dalam pengembangan website, HTML, CSS, dan JavaScript
+                memiliki peran yang berbeda.
+            </p>
+
+            <ul>
+                <li><strong>HTML:</strong> Membuat struktur dan isi halaman.</li>
+                <li><strong>CSS:</strong> Mengatur tampilan dan desain halaman.</li>
+                <li><strong>JavaScript:</strong> Mengatur interaksi dan perilaku halaman.</li>
+            </ul>
+
+            <div class="lesson02-example">
+                <code>HTML       → Struktur website
+CSS        → Tampilan website
+JavaScript → Interaksi website</code>
+            </div>
+        </section>
+
+        <section class="lesson02-panel">
+            <h2>3. Contoh JavaScript dalam Kehidupan Sehari-hari</h2>
+            <p>Beberapa contoh penggunaan JavaScript yang sering kamu temui:</p>
+            <ul>
+                <li>Tombol suka atau like pada sebuah postingan.</li>
+                <li>Menu navigasi yang dapat dibuka dan ditutup.</li>
+                <li>Validasi formulir saat pengguna memasukkan data.</li>
+                <li>Pesan pemberitahuan setelah menekan sebuah tombol.</li>
+            </ul>
+            <p>
+                Jadi, JavaScript membantu website memberikan respons
+                terhadap tindakan yang dilakukan penggunanya.
+            </p>
+        </section>
+
+        <section class="lesson02-panel">
+            <h2>4. Contoh Kode JavaScript Pertama</h2>
+            <p>
+                Salah satu perintah sederhana yang bisa digunakan untuk
+                menampilkan informasi adalah <code>console.log()</code>.
+            </p>
+
+            <div class="lesson02-example">
+                <code>console.log("Halo, dunia!");
+console.log("Saya sedang belajar JavaScript.");</code>
+            </div>
+
+            <p>
+                Perintah tersebut akan menampilkan dua baris teks
+                pada bagian output atau console.
+            </p>
+        </section>
+
+        <section class="lesson02-panel">
+            <h2>💻 Praktik Langsung</h2>
+            <p>
+                Sekarang coba jalankan kode JavaScript berikut.
+                Kamu juga boleh mengubah nama dan isi pesannya.
+            </p>
+
+            <textarea id="codeEditor" class="lesson02-editor" spellcheck="false">let nama = "Hafidz";
+
+console.log("Halo, " + nama);
+console.log("Selamat datang di CodeStart!");</textarea>
+
+            <div class="lesson02-actions">
+                <button class="lesson02-btn" id="runCode">▶ Jalankan Kode</button>
+                <button class="lesson02-btn secondary" id="resetCode">↻ Reset</button>
+            </div>
+
+            <h3>Output:</h3>
+            <pre id="codeOutput" class="lesson02-output">Hasil program akan muncul di sini...</pre>
+        </section>
+
+        <section class="lesson02-panel">
+            <h2>📝 Kuis Pemahaman</h2>
+            <p><strong>JavaScript dapat digunakan untuk apa?</strong></p>
+
+            <label class="lesson02-option">
+                <input type="radio" name="quiz" value="0">
+                Menggambar di atas kertas.
+            </label>
+
+            <label class="lesson02-option">
+                <input type="radio" name="quiz" value="1">
+                Membuat halaman website menjadi interaktif.
+            </label>
+
+            <label class="lesson02-option">
+                <input type="radio" name="quiz" value="2">
+                Mengganti seluruh perangkat keras laptop.
+            </label>
+
+            <button class="lesson02-btn" id="checkAnswer">Periksa Jawaban</button>
+
+            <p id="quizFeedback" class="lesson02-feedback"></p>
+        </section>
+
+        <section class="lesson02-panel lesson02-complete">
+            <h2>🏆 Selesaikan Pelajaran</h2>
+            <p>
+                Sudah memahami materi dan mencoba praktiknya?
+                Tandai pelajaran ini sebagai selesai untuk mendapatkan XP.
+            </p>
+
+            <button class="lesson02-btn" id="completeLesson">
+                Tandai Selesai (+10 XP)
+            </button>
+
+            <p id="completionMessage"></p>
+        </section>
+
+        <div class="lesson02-navigation">
+            <a href="bab-01-pelajaran-01.html">← Pelajaran Sebelumnya</a>
+            <a href="bab-01-pelajaran-03.html">Pelajaran Selanjutnya →</a>
+        </div>
+
+    </main>
+
+    <script>
+        // CODE PLAYGROUND
+        const editor = document.getElementById("codeEditor");
+        const output = document.getElementById("codeOutput");
+
+        const originalCode = `let nama = "Hafidz";
+
+console.log("Halo, " + nama);
+console.log("Selamat datang di CodeStart!");`;
+
+        document.getElementById("runCode").addEventListener("click", () => {
+            const logs = [];
+            const originalLog = console.log;
+
+            try {
+                console.log = (...args) => {
+                    logs.push(
+                        args.map(value => {
+                            if (typeof value === "object" && value !== null) {
+                                return JSON.stringify(value);
+                            }
+                            return String(value);
+                        }).join(" ")
+                    );
+                };
+
+                new Function(editor.value)();
+
+                output.textContent = logs.join("\n") ||
+                    "(Program tidak menghasilkan output)";
+            } catch (error) {
+                output.textContent = error.name + ": " + error.message;
+            } finally {
+                console.log = originalLog;
+            }
+        });
+
+        document.getElementById("resetCode").addEventListener("click", () => {
+            editor.value = originalCode;
+            output.textContent = "Hasil program akan muncul di sini...";
+        });
+
+
+        // KUIS
+        let quizCorrect = false;
+
+        document.getElementById("checkAnswer").addEventListener("click", () => {
+            const selected = document.querySelector('input[name="quiz"]:checked');
+            const feedback = document.getElementById("quizFeedback");
+
+            if (!selected) {
+                feedback.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+                feedback.className = "lesson02-feedback lesson02-incorrect";
+                return;
+            }
+
+            if (selected.value === "1") {
+                quizCorrect = true;
+                feedback.textContent =
+                    "Benar! JavaScript digunakan untuk membuat website menjadi interaktif.";
+                feedback.className = "lesson02-feedback lesson02-correct";
+            } else {
+                quizCorrect = false;
+                feedback.textContent =
+                    "Belum tepat. Coba baca kembali materi tentang fungsi JavaScript.";
+                feedback.className = "lesson02-feedback lesson02-incorrect";
+            }
+        });
+
+
+        // PROGRES DAN XP
+        const STORAGE_KEY = "codestart-progress-v1";
+        const LESSON_KEY = "0-1";
+
+        function getProgress() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+                if (
+                    saved &&
+                    Array.isArray(saved.completed) &&
+                    typeof saved.xp === "number"
+                ) {
+                    return saved;
+                }
+            } catch (error) {
+                console.warn("Data progres tidak dapat dibaca.", error);
+            }
+
+            return {
+                completed: [],
+                xp: 0
+            };
+        }
+
+        document.getElementById("completeLesson").addEventListener("click", () => {
+            const message = document.getElementById("completionMessage");
+
+            if (!quizCorrect) {
+                message.textContent =
+                    "Selesaikan kuis dengan jawaban yang benar terlebih dahulu.";
+                return;
+            }
+
+            const progress = getProgress();
+
+            if (!progress.completed.includes(LESSON_KEY)) {
+                progress.completed.push(LESSON_KEY);
+                progress.xp += 10;
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+
+                message.textContent =
+                    "Selamat! Pelajaran selesai. Kamu mendapatkan 10 XP! 🎉";
+            } else {
+                message.textContent =
+                    "Pelajaran ini sudah pernah diselesaikan. XP tidak ditambahkan lagi.";
+            }
+
+            document.getElementById("completeLesson").disabled = true;
+        });
+
+        // Periksa apakah pelajaran sebelumnya sudah diselesaikan
+        const currentProgress = getProgress();
+
+        if (currentProgress.completed.includes(LESSON_KEY)) {
+            document.getElementById("completionMessage").textContent =
+                "Pelajaran ini sudah pernah kamu selesaikan! 🎉";
+
+            document.getElementById("completeLesson").disabled = true;
+        }
+    </script>
+
+    <script src="../../challenges.js"></script>
+<script src="../../daily.js"></script>
+<script src="../../gamification.js"></script>
+<script src="../../common.js"></script>
+<script src="../../supabase-config.js"></script>
+<script src="../../auth.js"></script>
+</body>
+</html>

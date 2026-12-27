@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangkuman Bab 01 | CodeStart</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .summary-wrapper {
+            width: min(900px, 92%);
+            margin: 40px auto 80px;
+        }
+
+        .summary-hero,
+        .summary-panel {
+            padding: 28px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border, #293750);
+            border-radius: 16px;
+            background: var(--panel, #111b2e);
+        }
+
+        .summary-hero h1 {
+            font-size: clamp(28px, 5vw, 40px);
+            margin: 12px 0;
+        }
+
+        .summary-tag {
+            color: #8db7ff;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .summary-panel h2 {
+            margin-top: 0;
+        }
+
+        .summary-panel p,
+        .summary-panel li {
+            line-height: 1.8;
+        }
+
+        .summary-card {
+            padding: 18px;
+            margin: 14px 0;
+            border: 1px solid var(--border, #293750);
+            border-radius: 12px;
+            background: #17243a;
+        }
+
+        .summary-card h3 {
+            margin-top: 0;
+            color: #9fc2ff;
+        }
+
+        .summary-card a {
+            color: #8db7ff;
+            text-decoration: none;
+        }
+
+        .summary-code {
+            padding: 18px;
+            background: #080d18;
+            border: 1px solid var(--border, #293750);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .summary-code code {
+            color: #9fc2ff;
+            white-space: pre;
+        }
+
+        .summary-option {
+            display: block;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid var(--border, #293750);
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .summary-option input {
+            margin-right: 9px;
+        }
+
+        .summary-btn {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--accent, #5593ff);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .summary-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .summary-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            line-height: 1.7;
+        }
+
+        .summary-correct {
+            color: #7ee0a0;
+        }
+
+        .summary-incorrect {
+            color: #ff8585;
+        }
+
+        .summary-navigation {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .summary-navigation a {
+            color: #8db7ff;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .summary-hero,
+            .summary-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../auth.css">
+</head>
+
+<body>
+
+    <main class="summary-wrapper">
+
+        <div style="margin-bottom: 25px;">
+            <a href="bab-01.html"
+               style="color: #8db7ff; text-decoration: none;">
+                ← Kembali ke Bab 01
+            </a>
+        </div>
+
+        <section class="summary-hero">
+            <span class="summary-tag">CODESTART • RANGKUMAN BAB 01</span>
+            <h1>🎓 Pengenalan Pemrograman</h1>
+            <p>
+                Selamat! Kamu sudah mempelajari dasar-dasar pemrograman
+                menggunakan JavaScript. Sekarang mari kita ingat kembali
+                hal-hal penting dari seluruh pelajaran.
+            </p>
+        </section>
+
+        <section class="summary-panel">
+            <h2>📚 Ringkasan Pelajaran</h2>
+
+            <div class="summary-card">
+                <h3>01. Apa Itu Pemrograman?</h3>
+                <p>
+                    Pemrograman adalah proses memberikan instruksi kepada
+                    komputer agar dapat menjalankan tugas tertentu.
+                </p>
+                <a href="pelajaran/bab-01-pelajaran-01.html">
+                    Pelajari kembali →
+                </a>
+            </div>
+
+            <div class="summary-card">
+                <h3>02. Mengenal JavaScript</h3>
+                <p>
+                    JavaScript merupakan bahasa pemrograman yang digunakan
+                    untuk membuat website lebih interaktif dan dinamis.
+                </p>
+                <a href="pelajaran/bab-01-pelajaran-02.html">
+                    Pelajari kembali →
+                </a>
+            </div>
+
+            <div class="summary-card">
+                <h3>03. Output dengan console.log()</h3>
+                <p>
+                    console.log() digunakan untuk menampilkan teks, angka,
+                    maupun hasil perhitungan ke bagian console.
+                </p>
+                <a href="pelajaran/bab-01-pelajaran-03.html">
+                    Pelajari kembali →
+                </a>
+            </div>
+
+            <div class="summary-card">
+                <h3>04. Komentar dalam Kode</h3>
+                <p>
+                    Komentar digunakan untuk memberikan catatan atau
+                    penjelasan dalam kode tanpa menjalankan instruksi tersebut.
+                </p>
+                <a href="pelajaran/bab-01-pelajaran-04.html">
+                    Pelajari kembali →
+                </a>
+            </div>
+        </section>
+
+        <section class="summary-panel">
+            <h2>💡 Poin Penting yang Harus Diingat</h2>
+
+            <ul>
+                <li>Pemrograman digunakan untuk memberikan instruksi kepada komputer.</li>
+                <li>JavaScript dapat membuat website menjadi interaktif.</li>
+                <li>console.log() digunakan untuk menampilkan output.</li>
+                <li>Teks dapat ditampilkan menggunakan tanda kutip.</li>
+                <li>JavaScript dapat melakukan operasi matematika.</li>
+                <li>Komentar satu baris menggunakan //.</li>
+                <li>Komentar beberapa baris menggunakan /* */.</li>
+            </ul>
+        </section>
+
+        <section class="summary-panel">
+            <h2>🧪 Evaluasi Bab 01</h2>
+            <p>
+                Jawab semua pertanyaan berikut untuk menguji pemahamanmu.
+                Kamu harus menjawab seluruh soal dengan benar untuk
+                mendapatkan bonus XP.
+            </p>
+
+            <form id="evaluationForm">
+
+                <h3>1. Apa yang dimaksud dengan pemrograman?</h3>
+
+                <label class="summary-option">
+                    <input type="radio" name="q1" value="0">
+                    Proses memberikan instruksi kepada komputer.
+                </label>
+
+                <label class="summary-option">
+                    <input type="radio" name="q1" value="1">
+                    Proses menggambar menggunakan pensil.
+                </label>
+
+                <label class="summary-option">
+                    <input type="radio" name="q1" value="2">
+                    Proses memperbaiki perangkat keras.
+                </label>
+
+                <h3>2. Apa fungsi JavaScript pada website?</h3>
+
+                <label class="summary-option">
+                    <input type="radio" name="q2" value="0">
+                    Mengatur seluruh perangkat keras komputer.
+                </label>
+
+                <label class="summary-option">
+                    <input type="radio" name="q2" value="1">
+                    Membuat website menjadi interaktif.
+                </label>
+
+                <label class="summary-option">
+                    <input type="radio" name="q2" value="2">
+                    Menggantikan fungsi sistem operasi.
+                </label>
+
+                <h3>3. Apa fungsi console.log()?</h3>
+
+                <label class="summary-option">
+                    <input type="radio" name="q3" value="0">
+                    Menghapus program.
+                </label>
+
+                <label class="summary-option">
+                    <input type="radio" name="q3" value="1">
+                    Mengubah desain website.
+                </label>
+
+                <label class="summary-option">
+                    <input type="radio" name="q3" value="2">
+                    Menampilkan informasi ke console.
+                </label>
+
+                <h3>4. Apa tanda komentar satu baris dalam JavaScript?</h3>
+
+                <label class="summary-option">
+                    <input type="radio" name="q4" value="0">
+                    //
+                </label>
+
+                <label class="summary-option">
+                    <input type="radio" name="q4" value="1">
+                    ##
+                </label>
+
+                <label class="summary-option">
+                    <input type="radio" name="q4" value="2">
+                    **
+                </label>
+
+                <h3>5. Bagaimana cara membuat komentar beberapa baris?</h3>
+
+                <label class="summary-option">
+                    <input type="radio" name="q5" value="0">
+                    //
+                </label>
+
+                <label class="summary-option">
+                    <input type="radio" name="q5" value="1">
+                    /* */
+                </label>
+
+                <label class="summary-option">
+                    <input type="radio" name="q5" value="2">
+                    ==
+                </label>
+
+                <br>
+
+                <button type="submit" class="summary-btn">
+                    Periksa Hasil Evaluasi
+                </button>
+
+            </form>
+
+            <div id="evaluationFeedback" class="summary-feedback"></div>
+        </section>
+
+        <section class="summary-panel" style="text-align: center;">
+            <h2>🏆 Bab 01 Selesai!</h2>
+            <p>
+                Kamu telah mempelajari dasar-dasar pemrograman,
+                mengenal JavaScript, menampilkan output, dan menggunakan
+                komentar dalam kode.
+            </p>
+
+            <p>
+                Terus lanjutkan perjalanan belajarmu.
+                Bab berikutnya akan membahas Variabel dan Tipe Data.
+            </p>
+
+            <a href="bab-02.html">
+                <button class="summary-btn" id="nextChapter">
+                    Lanjut ke Bab 02 →
+                </button>
+            </a>
+        </section>
+
+        <div class="summary-navigation">
+            <a href="bab-01.html">← Kembali ke Bab 01</a>
+            <a href="../javascript.html">Kembali ke Kelas JavaScript</a>
+        </div>
+
+    </main>
+
+    <script>
+        const STORAGE_KEY = "codestart-progress-v1";
+        const BONUS_KEY = "chapter-01-bonus";
+
+        function getProgress() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+                if (
+                    saved &&
+                    Array.isArray(saved.completed) &&
+                    typeof saved.xp === "number"
+                ) {
+                    return saved;
+                }
+            } catch (error) {
+                console.warn("Data progres tidak dapat dibaca.", error);
+            }
+
+            return {
+                completed: [],
+                xp: 0
+            };
+        }
+
+        const form = document.getElementById("evaluationForm");
+        const feedback = document.getElementById("evaluationFeedback");
+
+        const correctAnswers = {
+            q1: "0",
+            q2: "1",
+            q3: "2",
+            q4: "0",
+            q5: "1"
+        };
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            let score = 0;
+            let unanswered = false;
+
+            for (const question in correctAnswers) {
+                const selected = form.querySelector(
+                    `input[name="${question}"]:checked`
+                );
+
+                if (!selected) {
+                    unanswered = true;
+                    break;
+                }
+
+                if (selected.value === correctAnswers[question]) {
+                    score++;
+                }
+            }
+
+            if (unanswered) {
+                feedback.textContent =
+                    "Jawab semua pertanyaan terlebih dahulu.";
+                feedback.className = "summary-feedback summary-incorrect";
+                return;
+            }
+
+            if (score === 5) {
+                const progress = getProgress();
+
+                if (!progress.completed.includes(BONUS_KEY)) {
+                    progress.completed.push(BONUS_KEY);
+                    progress.xp += 20;
+
+                    localStorage.setItem(
+                        STORAGE_KEY,
+                        JSON.stringify(progress)
+                    );
+
+                    feedback.textContent =
+                        "Sempurna! Kamu menjawab 5 dari 5 soal dengan benar. Bonus 20 XP berhasil didapatkan! 🎉";
+                } else {
+                    feedback.textContent =
+                        "Sempurna! Kamu menjawab 5 dari 5 soal dengan benar. Bonus XP sudah pernah kamu dapatkan.";
+                }
+
+                feedback.className = "summary-feedback summary-correct";
+                document.getElementById("nextChapter").disabled = false;
+
+            } else {
+                feedback.textContent =
+                    `Kamu menjawab ${score} dari 5 soal dengan benar. Coba pelajari kembali materi dan ulangi evaluasinya.`;
+
+                feedback.className = "summary-feedback summary-incorrect";
+            }
+        });
+
+        // Periksa bonus evaluasi sebelumnya
+        const progress = getProgress();
+
+        if (progress.completed.includes(BONUS_KEY)) {
+            feedback.textContent =
+                "Kamu sudah menyelesaikan evaluasi dan mendapatkan bonus XP. Kamu boleh mengulanginya untuk latihan!";
+
+            feedback.className = "summary-feedback summary-correct";
+        }
+    </script>
+
+    <script src="../daily.js"></script>
+    <script src="../gamification.js"></script>
+    <script src="../common.js"></script>
+<script src="../supabase-config.js"></script>
+<script src="../auth.js"></script>
+</body>
+</html>

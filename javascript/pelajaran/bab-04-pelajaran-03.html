@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>else if | CodeStart</title>
+    <meta name="description" content="Memeriksa beberapa kondisi secara berurutan.">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../../index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../../index.html" class="nav-link">Beranda</a>
+        <a href="../../javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="../bab-04.html" class="nav-link">Bab 04</a>
+    </nav>
+</header>
+
+<main class="lesson-page">
+    <a href="../bab-04.html" class="lesson-back">← Kembali ke Bab 04</a>
+
+    <section class="lesson-header">
+        <span class="lesson-label">JAVASCRIPT • BAB 04 • PELAJARAN 03</span>
+        <h1>else if</h1>
+        <p>Memeriksa beberapa kondisi secara berurutan.</p>
+        <div class="lesson-meta">
+            <span>⏱️ 5 menit</span>
+            <span>📚 Percabangan</span>
+            <span>⭐ Pemula</span>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>🎯 Tujuan Pembelajaran</h2>
+        <p>Setelah mempelajari materi ini, kamu diharapkan mampu:</p>
+        <ul>
+            <li>Memeriksa beberapa kondisi secara berurutan.</li>
+            <li>Menjelaskan kembali konsepnya dengan kata-katamu sendiri.</li>
+            <li>Mengubah contoh kode dan memprediksi outputnya.</li>
+        </ul>
+    </section>
+
+    <section class="lesson-panel lesson-content">
+        <span class="section-eyebrow">MATERI</span>
+        <h2>else if</h2>
+        
+                    <p><code>else if</code> digunakan ketika ada lebih
+                    dari dua kemungkinan kondisi.</p>
+
+                    <p>Kondisi diperiksa dari atas ke bawah. Blok pertama
+                    yang kondisinya benar akan dijalankan.</p>
+                
+        
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">CONTOH PRAKTIK</span>
+        <h2>Perhatikan Contohnya</h2>
+        <div class="code-example">
+            <div class="code-topbar"><span>JavaScript</span><span>Contoh kode</span></div>
+            <pre><code>let nilai = 85;
+
+if (nilai &gt;= 90) {
+    console.log(&quot;A&quot;);
+} else if (nilai &gt;= 80) {
+    console.log(&quot;B&quot;);
+} else {
+    console.log(&quot;C&quot;);
+}</code></pre>
+        </div>
+        <p><strong>Tantangan:</strong> Ubah nilai variabel pada contoh sampai cabang program yang lain yang dijalankan. Perhatikan outputnya berubah.</p>
+    </section>
+
+
+    <section class="lesson-panel deepen-panel">
+        <span class="section-eyebrow">PENDALAMAN</span>
+        <h2>Keputusan dalam program</h2>
+        <p>Percabangan membuat program bisa memilih. Aplikasi ojek online memilih tarif berdasarkan jarak, kasir memilih diskon berdasarkan total belanja, dan game memilih menang atau kalah berdasarkan skor — semuanya if dan else.</p>
+        <h3>Kesalahan umum pemula</h3>
+        <ul>
+            <li>Menulis kondisi dengan = bukan ===, sehingga kondisi selalu dianggap benar.</li>
+            <li>Mengurutkan else if dari syarat terkecil, sehingga kategori besar tidak pernah tercapai.</li>
+            <li>Memakai ternary untuk logika rumit sampai sulit dibaca; gunakan if...else.</li>
+        </ul>
+        <p>Setelah membaca ini, kerjakan tantangan terperiksa di sebelah kanan.
+        Tebak dulu outputnya sebelum menekan tombol periksa — tebakan yang
+        meleset justru menunjukkan bagian mana yang belum kamu pahami.</p>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">COBA SENDIRI</span>
+        <h2>🧑‍💻 Praktikkan Kodemu</h2>
+        <p>Ubah kode berikut, lalu tekan Jalankan Kode untuk melihat hasilnya.</p>
+        <textarea id="codeEditor" class="lesson-editor" spellcheck="false">let nilai = 85;
+
+if (nilai &gt;= 90) {
+    console.log(&quot;A&quot;);
+} else if (nilai &gt;= 80) {
+    console.log(&quot;B&quot;);
+} else {
+    console.log(&quot;C&quot;);
+}</textarea>
+        <div class="editor-actions">
+            <button type="button" class="button button-primary" id="runCode">▶ Jalankan Kode</button>
+            <button type="button" class="button button-secondary" id="resetCode">Reset Kode</button>
+        </div>
+        <div class="output-container">
+            <div class="output-heading">Console Output</div>
+            <pre id="codeOutput">Hasil program akan muncul di sini...</pre>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">UJI PEMAHAMAN</span>
+        <h2>📝 Latihan Singkat</h2>
+        <div class="lesson-question">
+            <h3>Kategori apa yang ditampilkan?</h3>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="0">
+                A
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="1">
+                B
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="2">
+                C
+            </label>
+            <button type="button" class="button button-primary" id="checkAnswer">Periksa Jawaban</button>
+            <div id="quizFeedback" class="quiz-feedback"></div>
+        </div>
+    </section>
+
+    <section class="lesson-completion">
+        <span class="section-eyebrow">PELAJARAN 03</span>
+        <h2>Sudah Memahami Materi?</h2>
+        <p>Jawab kuis dengan benar, lalu tandai pelajaran ini selesai untuk menyimpan progres dan mendapatkan 10 XP.</p>
+        <button type="button" class="button button-primary" id="completeLesson">Tandai Selesai ✓</button>
+        <p id="completionMessage"></p>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="bab-04-pelajaran-02.html" class="button button-secondary">← Pelajaran Sebelumnya</a>
+        <a href="bab-04-pelajaran-04.html" class="button button-primary">Pelajaran Selanjutnya →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script>
+"use strict";
+const STORAGE_KEY = "codestart-progress-v1";
+const LESSON_KEY = "3-2";
+const CORRECT_ANSWER = "1";
+let quizCorrect = false;
+
+document.getElementById("checkAnswer").addEventListener("click", () => {
+    const selected = document.querySelector('input[name="quiz"]:checked');
+    const feedback = document.getElementById("quizFeedback");
+    if (!selected) {
+        quizCorrect = false;
+        feedback.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+        feedback.className = "quiz-feedback incorrect";
+        return;
+    }
+    quizCorrect = selected.value === CORRECT_ANSWER;
+    feedback.textContent = quizCorrect
+        ? "Benar! Nilai 85 tidak mencapai 90, tetapi memenuhi kondisi nilai >= 80."
+        : "Belum tepat. Nilai 85 tidak mencapai 90, tetapi memenuhi kondisi nilai >= 80.";
+    feedback.className = "quiz-feedback " + (quizCorrect ? "correct" : "incorrect");
+});
+
+function getProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.completed)) return saved;
+    } catch (_) {}
+    return { completed: [], xp: 0 };
+}
+
+const completeButton = document.getElementById("completeLesson");
+const completionMessage = document.getElementById("completionMessage");
+
+function refreshCompletion() {
+    const done = getProgress().completed.includes(LESSON_KEY);
+    completeButton.textContent = done ? "✓ Pelajaran Selesai" : "Tandai Selesai ✓";
+    if (done) completionMessage.textContent =
+        "Pelajaran ini sudah tersimpan dalam progres belajarmu.";
+}
+
+completeButton.addEventListener("click", () => {
+    const progress = getProgress();
+    if (progress.completed.includes(LESSON_KEY)) {
+        completionMessage.textContent =
+            "Pelajaran ini sudah pernah diselesaikan. XP tidak bertambah lagi.";
+        return;
+    }
+    if (!quizCorrect) {
+        completionMessage.textContent =
+            "Jawab kuis dengan benar terlebih dahulu, lalu tandai selesai.";
+        return;
+    }
+    progress.completed.push(LESSON_KEY);
+    progress.xp = (Number(progress.xp) || 0) + 10;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (_) {}
+    refreshCompletion();
+    completionMessage.textContent = "Hebat! Pelajaran selesai. Kamu mendapatkan 10 XP! 🎉";
+});
+
+refreshCompletion();
+</script>
+<script src="../../challenges.js"></script>
+<script src="../../daily.js"></script>
+<script src="../../gamification.js"></script>
+<script src="../../common.js"></script>
+<script src="../../supabase-config.js"></script>
+<script src="../../auth.js"></script>
+</body>
+</html>

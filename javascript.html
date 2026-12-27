@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Belajar JavaScript - CodeStart</title>
+    <meta
+        name="description"
+        content="Pelajari JavaScript dari dasar melalui materi, latihan interaktif, dan tantangan coding di CodeStart."
+    >
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="brand" aria-label="CodeStart Beranda">
+            <span class="brand-icon">&lt;/&gt;</span>
+            <span>CodeStart</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navigasi utama">
+            <a href="index.html" class="nav-link">Beranda</a>
+            <a href="#beranda" class="nav-link">Tentang Kelas</a>
+            <a href="#belajar" class="nav-link">Jalur Belajar</a>
+            <a href="#progres" class="nav-link">Progres</a>
+            <a href="tantangan-harian.html" class="nav-link">Tantangan Harian</a>
+            <a href="pencapaian.html" class="nav-link">Pencapaian</a>
+        </nav>
+
+        <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Ganti tema"
+        >
+            ☾
+        </button>
+    </header>
+
+    <main>
+        <!-- HERO JAVASCRIPT -->
+        <section class="hero section-container" id="beranda">
+            <div class="hero-content">
+                <span class="eyebrow">
+                    ✦ CODESTART LEARNING PATH
+                </span>
+
+                <h1>
+                    Belajar JavaScript,<br>
+                    <span class="gradient-text">
+                        satu langkah setiap hari.
+                    </span>
+                </h1>
+
+                <p class="hero-description">
+                    Mulai dari nol, pahami dasar pemrograman,
+                    selesaikan tantangan, dan bangun kemampuan coding
+                    melalui praktik langsung.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#belajar" class="button button-primary">
+                        Lihat Jalur Belajar <span>→</span>
+                    </a>
+
+                    <a href="#progres" class="button button-secondary">
+                        Lihat Progres
+                    </a>
+
+                    <a href="javascript/bab-01.html" class="button button-secondary" id="continueLearning">
+                        ▶ Lanjut Belajar
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong id="totalLessons">47</strong>
+                        <span>Pelajaran</span>
+                    </div>
+
+                    <div class="stat-item">
+                        <strong>10</strong>
+                        <span>Bab belajar</span>
+                    </div>
+
+                    <div class="stat-item">
+                        <strong>4</strong>
+                        <span>Jenis latihan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ILUSTRASI KODE -->
+            <div class="code-preview">
+                <div class="code-window">
+                    <div class="window-header">
+                        <div class="window-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <span class="file-name">hello-world.js</span>
+                    </div>
+
+                    <div class="code-content">
+                        <div>
+                            <span class="line-number">1</span>
+                            <code>
+                                <span class="code-purple">const</span>
+                                nama = <span class="code-green">"Coder"</span>;
+                            </code>
+                        </div>
+
+                        <div>
+                            <span class="line-number">2</span>
+                            <code></code>
+                        </div>
+
+                        <div>
+                            <span class="line-number">3</span>
+                            <code>
+                                <span class="code-blue">console</span>.log(
+                            </code>
+                        </div>
+
+                        <div>
+                            <span class="line-number">4</span>
+                            <code>
+                                &nbsp;&nbsp;<span class="code-green">
+                                "Halo, " + nama</span>
+                            </code>
+                        </div>
+
+                        <div>
+                            <span class="line-number">5</span>
+                            <code>);</code>
+                        </div>
+                    </div>
+
+                    <div class="code-output">
+                        <span class="output-label">OUTPUT</span>
+                        <p>Halo, Coder</p>
+                        <span class="output-status">✓ Program berhasil</span>
+                    </div>
+                </div>
+
+                <div class="floating-badge">
+                    <span>⚡</span>
+                    <div>
+                        <strong>Keep Learning!</strong>
+                        <small>Progress dimulai dari sini.</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JALUR BELAJAR -->
+        <section class="learning-section section-container" id="belajar">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">LEARNING PATH</span>
+                    <h2>Jalur Pembelajaran</h2>
+                    <p>
+                        Pelajari konsep secara bertahap dari dasar
+                        hingga mampu membuat program sederhana.
+                    </p>
+                </div>
+
+                <span class="section-counter">10 BAB</span>
+            </div>
+
+            <div class="lesson-panel level-panel level-panel-wide" data-level-panel>
+                <p>Memuat levelmu…</p>
+            </div>
+
+            <div class="learning-layout">
+
+                <!-- PROGRES BELAJAR -->
+                <aside class="progress-card" id="progres">
+                    <div class="progress-icon">🎯</div>
+
+                    <h3>Perjalananmu</h3>
+
+                    <p>
+                        Terus belajar dan selesaikan pelajaran
+                        untuk meningkatkan progresmu.
+                    </p>
+
+                    <div class="progress-numbers">
+                        <strong id="completedLessons">0</strong>
+                        <span>/</span>
+                        <span id="progressTotal">47 pelajaran selesai</span>
+                    </div>
+
+                    <div
+                        class="progress-track"
+                        role="progressbar"
+                        aria-label="Progres belajar"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="0"
+                        id="progressBar"
+                    >
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+
+                    <p class="progress-caption" id="progressCaption">
+                        0% selesai. Ayo mulai belajar!
+                    </p>
+
+                    <div class="xp-card">
+                        <span>⚡</span>
+                        <div>
+                            <strong id="xpPoints">0 XP</strong>
+                            <small>Total pengalaman</small>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- DAFTAR BAB -->
+                <div class="chapter-list" id="chapterList">
+                    <div class="empty-state">
+                        <p>Daftar bab akan muncul di sini.</p>
+                        <small>
+                            Pastikan file script.js sudah dihubungkan.
+                        </small>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PETA PERJALANAN (TAHAP 2) -->
+        <section class="learning-section section-container" id="perjalanan">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">JOURNEY MAP</span>
+                    <h2>Peta Perjalanan</h2>
+                    <p>
+                        Sepuluh bab, satu perjalanan. Klik bab untuk
+                        membukanya; penanda menunjukkan posisimu sekarang.
+                    </p>
+                </div>
+                <span class="section-counter">10 BAB</span>
+            </div>
+            <div data-journey-map>
+                <p>Memuat peta perjalanan…</p>
+            </div>
+            <div class="lesson-panel daily-teaser daily-teaser-wide" data-daily-teaser>
+                <p>Memuat tantangan hari ini…</p>
+            </div>
+        </section>
+
+        <!-- LATIHAN LANJUTAN -->
+        <section class="learning-section section-container" id="latihan">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PRACTICE ARENA</span>
+                    <h2>Latihan Lanjutan</h2>
+                    <p>
+                        Empat cara berlatih: pilihan ganda, tebak output,
+                        susun logika, dan code playground bebas.
+                    </p>
+                </div>
+                <span class="section-counter">4 MODE</span>
+            </div>
+            <div class="practice-workspace" id="practiceWorkspace">
+                <div class="empty-state">
+                    <p>Arena latihan akan muncul di sini.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">&lt;/&gt;</span>
+                <span>CodeStart</span>
+            </a>
+
+            <p>
+                Belajar coding dimulai dari satu baris kode.
+            </p>
+
+            <span class="footer-copy">
+                © 2026 CodeStart · Media Pembelajaran Dasar Pemrograman
+            </span>
+        </footer>
+    </main>
+
+    <!-- SCRIPT KHUSUS HALAMAN PEMBELAJARAN -->
+    <script src="script.js"></script>
+    <script src="advanced-practice.js"></script>
+    <script src="daily.js"></script>
+    <script src="gamification.js"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

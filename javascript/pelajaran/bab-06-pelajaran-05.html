@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan: Fungsi Hitung Diskon | CodeStart</title>
+    <meta name="description" content="Menerapkan fungsi untuk menghitung harga setelah diskon.">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../../index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../../index.html" class="nav-link">Beranda</a>
+        <a href="../../javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="../../javascript/bab-06.html" class="nav-link">Bab 06</a>
+    </nav>
+</header>
+
+<main class="lesson-page">
+    <a href="../bab-06.html" class="lesson-back">← Kembali ke Bab 06</a>
+
+    <section class="lesson-header">
+        <span class="lesson-label">JAVASCRIPT • BAB 06 • PELAJARAN 05</span>
+        <h1>Latihan: Fungsi Hitung Diskon</h1>
+        <p>Menerapkan fungsi untuk menghitung harga setelah diskon.</p>
+        <div class="lesson-meta">
+            <span>⏱️ 8 menit</span>
+            <span>📚 Fungsi</span>
+            <span>⭐ Pemula</span>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>🎯 Tujuan Pembelajaran</h2>
+        <p>Setelah mempelajari materi ini, kamu diharapkan mampu:</p>
+        <ul>
+            <li>Menerapkan fungsi untuk menghitung harga setelah diskon.</li>
+            <li>Menjelaskan kembali konsepnya dengan kata-katamu sendiri.</li>
+            <li>Mengubah contoh kode dan memprediksi hasilnya.</li>
+        </ul>
+    </section>
+
+    <section class="lesson-panel lesson-content">
+        <span class="section-eyebrow">MATERI</span>
+        <h2>Latihan: Fungsi Hitung Diskon</h2>
+        <p>Sekarang gabungkan parameter dan return: fungsi <code>hargaDiskon(harga, persen)</code> menghitung potongan lalu mengembalikan harga akhir.</p>
+        <p>Rumusnya: potongan = harga * persen / 100, harga akhir = harga - potongan. Simpan potongan di variabel lokal agar mudah dibaca.</p>
+        <p>Variabel yang dibuat di dalam fungsi hanya hidup di dalam fungsi itu. Di luar, variabel tersebut tidak dikenal.</p>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">CONTOH PRAKTIK</span>
+        <h2>Perhatikan Contohnya</h2>
+        <div class="code-example">
+            <div class="code-topbar"><span>JavaScript</span><span>Contoh kode</span></div>
+            <pre><code>function hargaDiskon(harga, persen) {
+    let potongan = harga * persen / 100;
+    return harga - potongan;
+}
+
+console.log(hargaDiskon(100000, 20));</code></pre>
+        </div>
+        <p><strong>Tantangan:</strong> Ubah contoh kode di editor sebelah kanan. Sebelum menjalankan, tebak dulu hasilnya.</p>
+    </section>
+
+    <section class="lesson-panel deepen-panel">
+        <span class="section-eyebrow">PENDALAMAN</span>
+        <h2>Fungsi itu seperti resep</h2>
+        <p>Fungsi adalah resep: ditulis sekali, bisa dipakai berkali-kali dengan bahan berbeda. Warung yang menghitung diskon tidak menulis ulang rumus untuk tiap pelanggan — cukup memanggil fungsi yang sama dengan harga yang berbeda.</p>
+        <h3>Kesalahan umum pemula</h3>
+        <ul>
+            <li>Membuat fungsi tapi lupa memanggilnya, sehingga tidak ada yang berjalan.</li>
+            <li>Mengira parameter dan argumen itu sama: parameter ada di definisi, argumen adalah nilai saat memanggil.</li>
+            <li>Menampilkan hasil dengan console.log padahal yang dibutuhkan nilai return untuk dihitung lagi.</li>
+        </ul>
+        <p>Setelah membaca ini, kerjakan tantangan terperiksa di sebelah kanan.
+        Tebak dulu hasilnya sebelum menekan tombol periksa — tebakan yang
+        meleset justru menunjukkan bagian mana yang belum kamu pahami.</p>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">COBA SENDIRI</span>
+        <h2>🧑‍💻 Praktikkan Kodemu</h2>
+        <p>Ubah kode berikut, lalu tekan Jalankan Kode untuk melihat hasilnya.</p>
+        <textarea id="codeEditor" class="lesson-editor" spellcheck="false">function hargaDiskon(harga, persen) {
+    let potongan = harga * persen / 100;
+    return harga - potongan;
+}
+
+console.log(hargaDiskon(100000, 20));</textarea>
+        <div class="editor-actions">
+            <button type="button" class="button button-primary" id="runCode">▶ Jalankan Kode</button>
+            <button type="button" class="button button-secondary" id="resetCode">Reset Kode</button>
+        </div>
+        <div class="output-container">
+            <div class="output-heading">Console Output</div>
+            <pre id="codeOutput">Hasil program akan muncul di sini...</pre>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">UJI PEMAHAMAN</span>
+        <h2>📝 Latihan Singkat</h2>
+        <div class="lesson-question">
+            <h3>Berapa hasil hargaDiskon(50000, 10)?</h3>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="0">
+                45000
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="1">
+                5000
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="2">
+                40000
+            </label>
+            <button type="button" class="button button-primary" id="checkAnswer">Periksa Jawaban</button>
+            <div id="quizFeedback" class="quiz-feedback"></div>
+        </div>
+    </section>
+
+    <section class="lesson-completion">
+        <span class="section-eyebrow">PELAJARAN 05</span>
+        <h2>Sudah Memahami Materi?</h2>
+        <p>Jawab kuis dengan benar dan luluskan tantangan kode, lalu tandai pelajaran ini selesai untuk menyimpan progres dan mendapatkan 10 XP.</p>
+        <button type="button" class="button button-primary" id="completeLesson">Tandai Selesai ✓</button>
+        <p id="completionMessage"></p>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="bab-06-pelajaran-04.html" class="button button-secondary">← Pelajaran Sebelumnya</a>
+        <a href="../bab-07.html" class="button button-primary">Lanjut ke Bab 07 →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script>
+"use strict";
+const STORAGE_KEY = "codestart-progress-v1";
+const LESSON_KEY = "5-4";
+const CORRECT_ANSWER = "0";
+let quizCorrect = false;
+
+document.getElementById("checkAnswer").addEventListener("click", () => {
+    const selected = document.querySelector('input[name="quiz"]:checked');
+    const feedback = document.getElementById("quizFeedback");
+    if (!selected) {
+        quizCorrect = false;
+        feedback.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+        feedback.className = "quiz-feedback incorrect";
+        return;
+    }
+    quizCorrect = selected.value === CORRECT_ANSWER;
+    feedback.textContent = quizCorrect
+        ? "Benar! Potongan 10% dari 50000 adalah 5000, jadi harga akhirnya 45000."
+        : "Belum tepat. Potongan 10% dari 50000 adalah 5000, jadi harga akhirnya 45000.";
+    feedback.className = "quiz-feedback " + (quizCorrect ? "correct" : "incorrect");
+});
+
+function getProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.completed)) return saved;
+    } catch (_) {}
+    return { completed: [], xp: 0 };
+}
+
+const completeButton = document.getElementById("completeLesson");
+const completionMessage = document.getElementById("completionMessage");
+
+function refreshCompletion() {
+    const done = getProgress().completed.includes(LESSON_KEY);
+    completeButton.textContent = done ? "✓ Pelajaran Selesai" : "Tandai Selesai ✓";
+    if (done) completionMessage.textContent =
+        "Pelajaran ini sudah tersimpan dalam progres belajarmu.";
+}
+
+completeButton.addEventListener("click", () => {
+    const progress = getProgress();
+    if (progress.completed.includes(LESSON_KEY)) {
+        completionMessage.textContent =
+            "Pelajaran ini sudah pernah diselesaikan. XP tidak bertambah lagi.";
+        return;
+    }
+    if (!quizCorrect) {
+        completionMessage.textContent =
+            "Jawab kuis dengan benar terlebih dahulu, lalu tandai selesai.";
+        return;
+    }
+    progress.completed.push(LESSON_KEY);
+    progress.xp = (Number(progress.xp) || 0) + 10;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (_) {}
+    refreshCompletion();
+    completionMessage.textContent = "Hebat! Pelajaran selesai. Kamu mendapatkan 10 XP! 🎉";
+});
+
+refreshCompletion();
+</script>
+<script src="../../challenges.js"></script>
+<script src="../../daily.js"></script>
+<script src="../../gamification.js"></script>
+<script src="../../common.js"></script>
+<script src="../../supabase-config.js"></script>
+<script src="../../auth.js"></script>
+</body>
+</html>

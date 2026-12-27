@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengenal let, const, dan var | CodeStart</title>
+    <link rel="stylesheet" href="../../style.css">
+
+    <style>
+        .lesson04-wrapper {
+            width: min(900px, 92%);
+            margin: 40px auto 80px;
+        }
+
+        .lesson04-breadcrumb {
+            margin-bottom: 25px;
+            color: var(--muted, #a6b4cc);
+        }
+
+        .lesson04-breadcrumb a,
+        .lesson04-navigation a {
+            color: var(--accent, #5593ff);
+            text-decoration: none;
+        }
+
+        .lesson04-hero,
+        .lesson04-panel {
+            padding: 28px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border, #293750);
+            border-radius: 16px;
+            background: var(--panel, #111b2e);
+        }
+
+        .lesson04-hero h1 {
+            font-size: clamp(27px, 5vw, 38px);
+            margin: 12px 0;
+        }
+
+        .lesson04-tag {
+            color: #8db7ff;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .lesson04-panel h2 {
+            margin-top: 0;
+        }
+
+        .lesson04-panel p,
+        .lesson04-panel li {
+            line-height: 1.8;
+        }
+
+        .lesson04-example {
+            padding: 18px;
+            background: #080d18;
+            border: 1px solid var(--border, #293750);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .lesson04-example code {
+            color: #9fc2ff;
+            white-space: pre;
+        }
+
+        .lesson04-editor {
+            width: 100%;
+            min-height: 190px;
+            padding: 16px;
+            resize: vertical;
+            border: 1px solid var(--border, #293750);
+            border-radius: 10px;
+            background: #080d18;
+            color: #b9d4ff;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .lesson04-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .lesson04-btn {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--accent, #5593ff);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .lesson04-btn.secondary {
+            background: #293750;
+        }
+
+        .lesson04-output {
+            min-height: 75px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #080d18;
+            color: #9fe3ae;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .lesson04-option {
+            display: block;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid var(--border, #293750);
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .lesson04-option input {
+            margin-right: 9px;
+        }
+
+        .lesson04-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .lesson04-correct {
+            color: #7ee0a0;
+        }
+
+        .lesson04-incorrect {
+            color: #ff8585;
+        }
+
+        .lesson04-navigation {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .lesson04-hero,
+            .lesson04-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../auth.css">
+</head>
+
+<body>
+
+<main class="lesson04-wrapper">
+
+    <div class="lesson04-breadcrumb">
+        <a href="../bab-02.html">← Kembali ke Bab 02</a>
+        <span> / Lesson 02</span>
+    </div>
+
+    <section class="lesson04-hero">
+        <span class="lesson04-tag">BAB 02 • PELAJARAN 02</span>
+        <h1>📝 Mengenal let, const, dan var</h1>
+        <p>
+            Pelajari tiga cara membuat variabel di JavaScript
+            dan pahami kapan harus menggunakan masing-masing.
+        </p>
+        <p>⏱️ Estimasi belajar: 6 menit</p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>🎯 Tujuan Pembelajaran</h2>
+        <p>Setelah menyelesaikan pelajaran ini, kamu diharapkan mampu:</p>
+        <ul>
+            <li>Mengenal let, const, dan var.</li>
+            <li>Memahami perbedaan ketiganya.</li>
+            <li>Mengetahui variabel yang bisa diubah dan yang tidak bisa diberi nilai ulang.</li>
+            <li>Memilih cara membuat variabel yang sesuai kebutuhan.</li>
+        </ul>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>1. Mengapa Ada let, const, dan var?</h2>
+        <p>
+            Pada pelajaran sebelumnya, kita sudah mengetahui bahwa
+            variabel digunakan untuk menyimpan data.
+        </p>
+
+        <p>
+            Dalam JavaScript, kita bisa membuat variabel menggunakan
+            tiga kata kunci, yaitu let, const, dan var.
+            Meskipun fungsinya sama-sama untuk membuat variabel,
+            ketiganya memiliki aturan yang berbeda.
+        </p>
+
+        <div class="lesson04-example">
+            <code>let nama = "Hafidz";
+const kelas = "TI24B";
+var umur = 20;</code>
+        </div>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>2. Mengenal let</h2>
+        <p>
+            <code>let</code> digunakan untuk membuat variabel
+            yang nilainya masih bisa diubah setelah dibuat.
+        </p>
+
+        <p>Contohnya:</p>
+
+        <div class="lesson04-example">
+            <code>let umur = 19;
+
+umur = 20;
+
+console.log(umur);</code>
+        </div>
+
+        <p>
+            Pada contoh tersebut, awalnya variabel umur berisi angka 19.
+            Kemudian nilainya diubah menjadi 20.
+        </p>
+
+        <p>
+            Karena menggunakan let, perubahan nilai tersebut
+            diperbolehkan.
+        </p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>3. Mengenal const</h2>
+        <p>
+            <code>const</code> digunakan untuk membuat variabel
+            yang tidak boleh diberi nilai ulang setelah dibuat.
+        </p>
+
+        <p>Contohnya:</p>
+
+        <div class="lesson04-example">
+            <code>const nama = "Hafidz";
+
+console.log(nama);</code>
+        </div>
+
+        <p>
+            Nilai variabel nama bisa digunakan kembali,
+            tetapi tidak boleh diberikan nilai baru.
+        </p>
+
+        <p>Contoh yang tidak diperbolehkan:</p>
+
+        <div class="lesson04-example">
+            <code>const nama = "Hafidz";
+
+nama = "Andi"; // Akan menghasilkan error</code>
+        </div>
+
+        <p>
+            Jadi, gunakan const ketika sebuah variabel tidak perlu
+            diberi nilai ulang.
+        </p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>4. Mengenal var</h2>
+        <p>
+            <code>var</code> merupakan cara lama untuk membuat variabel
+            di JavaScript. Sebelum adanya let dan const,
+            programmer sering menggunakan var.
+        </p>
+
+        <div class="lesson04-example">
+            <code>var makanan = "Nasi Goreng";
+
+console.log(makanan);</code>
+        </div>
+
+        <p>
+            Var juga memungkinkan nilai variabel diubah.
+            Namun, var memiliki aturan cakupan atau scope yang berbeda
+            dari let dan const.
+        </p>
+
+        <p>
+            Dalam pemrograman JavaScript modern, let dan const
+            umumnya lebih disarankan karena aturan penggunaannya
+            lebih mudah dikontrol.
+        </p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>5. Perbedaan let, const, dan var</h2>
+
+        <p>Perhatikan tabel berikut:</p>
+
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr>
+                        <th style="padding: 12px; border-bottom: 1px solid var(--border);">Kata Kunci</th>
+                        <th style="padding: 12px; border-bottom: 1px solid var(--border);">Nilai Bisa Diubah?</th>
+                        <th style="padding: 12px; border-bottom: 1px solid var(--border);">Scope</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 12px;">let</td>
+                        <td style="padding: 12px;">Ya</td>
+                        <td style="padding: 12px;">Block</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px;">const</td>
+                        <td style="padding: 12px;">Tidak bisa diberi nilai ulang</td>
+                        <td style="padding: 12px;">Block</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px;">var</td>
+                        <td style="padding: 12px;">Ya</td>
+                        <td style="padding: 12px;">Function</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            Scope adalah wilayah atau bagian program tempat
+            sebuah variabel dapat diakses.
+            Kita akan mempelajarinya lebih lanjut pada materi berikutnya.
+        </p>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>💻 Praktik Langsung</h2>
+        <p>
+            Sekarang coba gunakan let, const, dan var
+            dalam satu program sederhana.
+        </p>
+
+        <p><strong>Tantangan:</strong></p>
+        <ol>
+            <li>Buat variabel let bernama <code>nama</code>.</li>
+            <li>Buat variabel const bernama <code>kelas</code>.</li>
+            <li>Buat variabel var bernama <code>umur</code>.</li>
+            <li>Ubah nilai variabel nama menggunakan let.</li>
+            <li>Tampilkan ketiganya menggunakan console.log().</li>
+        </ol>
+
+        <textarea
+            id="codeEditor"
+            class="lesson04-editor"
+            spellcheck="false"
+            placeholder="Tulis kode JavaScript kamu di sini..."
+        ></textarea>
+
+        <div class="lesson04-actions">
+            <button class="lesson04-btn" id="runCode">▶ Jalankan Kode</button>
+            <button class="lesson04-btn secondary" id="resetCode">↻ Reset</button>
+        </div>
+
+        <h3>Output:</h3>
+        <pre id="codeOutput" class="lesson04-output">Hasil program akan muncul di sini...</pre>
+    </section>
+
+    <section class="lesson04-panel">
+        <h2>📝 Kuis Pemahaman</h2>
+        <p>
+            <strong>
+                Kata kunci manakah yang digunakan untuk membuat
+                variabel yang tidak boleh diberi nilai ulang?
+            </strong>
+        </p>
+
+        <label class="lesson04-option">
+            <input type="radio" name="quiz" value="0">
+            let
+        </label>
+
+        <label class="lesson04-option">
+            <input type="radio" name="quiz" value="1">
+            const
+        </label>
+
+        <label class="lesson04-option">
+            <input type="radio" name="quiz" value="2">
+            var
+        </label>
+
+        <button class="lesson04-btn" id="checkAnswer">
+            Periksa Jawaban
+        </button>
+
+        <p id="quizFeedback" class="lesson04-feedback"></p>
+    </section>
+
+    <section class="lesson04-panel" style="text-align: center;">
+        <h2>🏆 Selesaikan Pelajaran</h2>
+        <p>
+            Kamu sudah mempelajari let, const, dan var.
+            Selesaikan kuis untuk mendapatkan XP.
+        </p>
+
+        <button class="lesson04-btn" id="completeLesson">
+            Tandai Selesai (+10 XP)
+        </button>
+
+        <p id="completionMessage"></p>
+    </section>
+
+    <div class="lesson04-navigation">
+        <a href="bab-02-pelajaran-01.html">← Pelajaran Sebelumnya</a>
+        <a href="bab-02-pelajaran-03.html">Pelajaran Berikutnya →</a>
+    </div>
+
+</main>
+
+<script>
+    // CODE PLAYGROUND
+    const editor = document.getElementById("codeEditor");
+    const output = document.getElementById("codeOutput");
+
+    const originalCode = "";
+
+    document.getElementById("runCode").addEventListener("click", () => {
+        const logs = [];
+        const originalLog = console.log;
+
+        try {
+            console.log = (...args) => {
+                logs.push(
+                    args.map(value => {
+                        if (typeof value === "object" && value !== null) {
+                            return JSON.stringify(value);
+                        }
+                        return String(value);
+                    }).join(" ")
+                );
+            };
+
+            new Function(editor.value)();
+
+            output.textContent = logs.join("\n") ||
+                "(Program tidak menghasilkan output)";
+        } catch (error) {
+            output.textContent = error.name + ": " + error.message;
+        } finally {
+            console.log = originalLog;
+        }
+    });
+
+    document.getElementById("resetCode").addEventListener("click", () => {
+        editor.value = originalCode;
+        output.textContent = "Hasil program akan muncul di sini...";
+    });
+
+
+    // KUIS
+    let quizCorrect = false;
+
+    document.getElementById("checkAnswer").addEventListener("click", () => {
+        const selected = document.querySelector('input[name="quiz"]:checked');
+        const feedback = document.getElementById("quizFeedback");
+
+        if (!selected) {
+            feedback.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+            feedback.className = "lesson04-feedback lesson04-incorrect";
+            return;
+        }
+
+        if (selected.value === "1") {
+            quizCorrect = true;
+            feedback.textContent =
+                "Benar! const digunakan untuk variabel yang tidak boleh diberi nilai ulang.";
+            feedback.className = "lesson04-feedback lesson04-correct";
+        } else {
+            quizCorrect = false;
+            feedback.textContent =
+                "Belum tepat. Ingat, const digunakan untuk variabel yang tidak boleh diberi nilai ulang.";
+            feedback.className = "lesson04-feedback lesson04-incorrect";
+        }
+    });
+
+
+    // PROGRES DAN XP
+    const STORAGE_KEY = "codestart-progress-v1";
+    const LESSON_KEY = "1-1";
+
+    function getProgress() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+            if (
+                saved &&
+                Array.isArray(saved.completed) &&
+                typeof saved.xp === "number"
+            ) {
+                return saved;
+            }
+        } catch (error) {
+            console.warn("Data progres tidak dapat dibaca.", error);
+        }
+
+        return {
+            completed: [],
+            xp: 0
+        };
+    }
+
+    document.getElementById("completeLesson").addEventListener("click", () => {
+        const message = document.getElementById("completionMessage");
+
+        if (!quizCorrect) {
+            message.textContent =
+                "Selesaikan kuis dengan jawaban yang benar terlebih dahulu.";
+            return;
+        }
+
+        const progress = getProgress();
+
+        if (!progress.completed.includes(LESSON_KEY)) {
+            progress.completed.push(LESSON_KEY);
+            progress.xp += 10;
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+
+            message.textContent =
+                "Selamat! Kamu mendapatkan 10 XP! 🎉";
+        } else {
+            message.textContent =
+                "Pelajaran sudah selesai. Membuka pelajaran berikutnya...";
+        }
+
+        window.location.href = "bab-02-pelajaran-03.html";
+    });
+
+    const currentProgress = getProgress();
+
+    if (currentProgress.completed.includes(LESSON_KEY)) {
+        document.getElementById("completionMessage").textContent =
+            "Pelajaran ini sudah selesai! Kamu bisa melanjutkan ke Pelajaran 3.";
+
+        document.getElementById("completeLesson").disabled = false;
+    }
+</script>
+
+    <script src="../../challenges.js"></script>
+<script src="../../daily.js"></script>
+<script src="../../gamification.js"></script>
+<script src="../../common.js"></script>
+<script src="../../supabase-config.js"></script>
+<script src="../../auth.js"></script>
+</body>
+</html>

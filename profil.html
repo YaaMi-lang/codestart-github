@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil | CodeStart</title>
+    <meta name="description" content="Profil belajarmu di CodeStart: level, XP, streak, lencana, dan progres sepuluh bab JavaScript.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="tantangan-harian.html" class="nav-link">Tantangan Harian</a>
+        <a href="pencapaian.html" class="nav-link">Pencapaian</a>
+    </nav>
+</header>
+
+<main class="lesson-page profile-page">
+    <section class="lesson-header">
+        <span class="lesson-label">CODESTART • PROFIL</span>
+        <h1>Profil Belajarmu</h1>
+        <p>Identitas, level, dan perjalananmu dalam satu tempat.</p>
+    </section>
+
+    <section class="lesson-panel" id="guestPanel" hidden>
+        <span class="section-eyebrow">MODE TAMU</span>
+        <h2>Kamu belum masuk</h2>
+        <p id="guestText">Progresmu saat ini tersimpan di browser ini.
+        Masuk atau daftar agar progres mengikuti akunmu di perangkat
+        mana pun — progres tamumu akan tergabung otomatis.</p>
+        <div class="lesson-navigation">
+            <a href="masuk.html" class="button button-primary">Masuk / Daftar</a>
+            <a href="javascript.html" class="button button-secondary">▶ Lanjut Belajar</a>
+        </div>
+        <p class="sync-status-line" data-sync-status></p>
+    </section>
+
+    <div id="profileRoot" hidden>
+        <section class="lesson-panel">
+            <div class="profile-head">
+                <div class="avatar-pixel" id="avatarBox" aria-hidden="true"></div>
+                <div>
+                    <span class="section-eyebrow">PROFIL</span>
+                    <h2 id="profileName">Coder</h2>
+                    <p class="profile-username" id="profileUsername">@coder</p>
+                    <p id="profileJoined"></p>
+                    <p class="sync-status-line" data-sync-status></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-panel level-panel" data-level-panel>
+            <p>Memuat levelmu…</p>
+        </section>
+
+        <section class="lesson-panel">
+            <span class="section-eyebrow">RINGKASAN</span>
+            <h2>Statistik Perjalanan</h2>
+            <div class="profile-stats" id="profileStats">
+                <p>Memuat statistik…</p>
+            </div>
+        </section>
+
+        <section class="lesson-panel">
+            <span class="section-eyebrow">PROGRES BAB</span>
+            <h2>Sepuluh Bab JavaScript</h2>
+            <div class="profile-chapters" id="profileChapters">
+                <p>Memuat progres bab…</p>
+            </div>
+        </section>
+
+        <section class="lesson-panel">
+            <span class="section-eyebrow">UBAH PROFIL</span>
+            <h2>Nama, Username &amp; Avatar</h2>
+            <div class="auth-message" id="profileMessage" role="status"
+                 aria-live="polite"></div>
+            <form class="auth-form" id="profileForm" novalidate>
+                <div class="auth-field">
+                    <label for="editDisplayName">Nama tampilan</label>
+                    <input id="editDisplayName" type="text" maxlength="40"
+                           autocomplete="name">
+                </div>
+                <div class="auth-field">
+                    <label for="editUsername">Username</label>
+                    <input id="editUsername" type="text" maxlength="24"
+                           autocomplete="username">
+                    <span class="auth-hint">Huruf kecil, angka, dan garis
+                        bawah, 3–24 karakter. Harus unik.</span>
+                </div>
+                <div class="auth-field">
+                    <label>Warna avatar pixel</label>
+                    <div class="avatar-colors" id="avatarColors"></div>
+                </div>
+                <div class="lesson-navigation">
+                    <button type="button" class="button button-secondary"
+                            id="shuffleAvatar">🎲 Acak Avatar</button>
+                    <button type="submit" class="button button-primary"
+                            id="saveProfile">Simpan Profil</button>
+                </div>
+            </form>
+        </section>
+
+        <div class="lesson-navigation">
+            <a href="javascript.html" class="button button-primary">▶ Lanjut Belajar</a>
+            <a href="pencapaian.html" class="button button-secondary">Lihat Lencana</a>
+            <button type="button" class="button button-secondary"
+                    id="signOutButton">Keluar</button>
+        </div>
+        <p class="auth-hint">Keluar tidak menghapus progres di browser ini;
+            progres tetap ada sebagai mode tamu dan tergabung lagi saat
+            akun yang sama masuk kembali.</p>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script src="daily.js"></script>
+<script src="gamification.js"></script>
+<script src="common.js"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+<script>
+(function () {
+    "use strict";
+    var auth = window.CodeStartAuth;
+    var game = window.CodeStartGame;
+    var chosenColor = "teal";
+    var chosenSeed = "codestart";
+
+    function esc(value) {
+        return String(value == null ? "" : value).replace(/[&<>"]/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+        });
+    }
+    function show(text, kind) {
+        var message = document.getElementById("profileMessage");
+        message.textContent = text;
+        message.className = "auth-message is-" + kind;
+    }
+    function renderAvatar() {
+        document.getElementById("avatarBox").innerHTML =
+            auth.avatarSvg(chosenSeed, chosenColor);
+        document.querySelectorAll(".avatar-color-choice").forEach(function (btn) {
+            btn.classList.toggle("is-active", btn.dataset.color === chosenColor);
+        });
+    }
+    function renderStats() {
+        if (!game) return;
+        var today = game.jakartaDateString();
+        var state = game.loadState(window.localStorage, today);
+        var level = game.levelForXp(state.progress.xp);
+        var unlocked = game.BADGES.filter(function (b) {
+            return state.badges[b.id];
+        }).length;
+        var stats = [
+            ["Level " + level.level, level.title],
+            [state.progress.xp + " XP",
+             state.courseXp + "/" + game.COURSE_XP_MAX + " XP kursus"],
+            [state.streakCurrent + " hari",
+             "streak · terpanjang " + state.streakLongest],
+            [unlocked + "/" + game.BADGES.length, "lencana terbuka"],
+            [state.lessonsDone + "/" + game.TOTAL_LESSONS, "pelajaran selesai"],
+            [state.dailyDates.includes(today) ? "Selesai ✓" : "Belum",
+             "tantangan hari ini"]
+        ];
+        document.getElementById("profileStats").innerHTML =
+            stats.map(function (pair) {
+                return '<div class="profile-stat"><strong>' + esc(pair[0]) +
+                    "</strong><span>" + esc(pair[1]) + "</span></div>";
+            }).join("");
+        document.getElementById("profileChapters").innerHTML =
+            game.CHAPTER_COUNTS.map(function (count, c) {
+                var done = 0;
+                for (var i = 0; i < count; i++) {
+                    if (state.completedSet.has(c + "-" + i)) done++;
+                }
+                var percent = Math.round(done / count * 100);
+                var number = String(c + 1).padStart(2, "0");
+                return '<div class="profile-chapter">' +
+                    '<span class="journey-node-number">' + number + "</span>" +
+                    "<div><strong>" + esc(game.CHAPTER_TITLES[c]) + "</strong>" +
+                    '<div class="progress-track" role="progressbar" ' +
+                    'aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+                    percent + '"><div class="progress-fill" style="width:' +
+                    percent + '%"></div></div></div>' +
+                    "<span>" + done + "/" + count + "</span></div>";
+            }).join("");
+    }
+    function render() {
+        var user = auth && auth.getUser();
+        document.getElementById("guestPanel").hidden = Boolean(user);
+        document.getElementById("profileRoot").hidden = !user;
+        if (!user) {
+            if (auth && !auth.configured) {
+                document.getElementById("guestText").textContent =
+                    "Akun belum dihubungkan ke Supabase oleh pemilik situs, " +
+                    "jadi progresmu tersimpan di browser ini sebagai mode " +
+                    "tamu. Semua fitur belajar tetap berfungsi penuh.";
+            }
+            return;
+        }
+        var profile = auth.getProfile() || {};
+        chosenSeed = profile.avatar_seed || user.id;
+        chosenColor = profile.avatar_color || "teal";
+        document.getElementById("profileName").textContent =
+            profile.display_name || "Coder";
+        document.getElementById("profileUsername").textContent =
+            "@" + (profile.username || "coder") + " · " + user.email;
+        if (profile.created_at) {
+            var joined = new Intl.DateTimeFormat("id-ID", {
+                day: "numeric", month: "long", year: "numeric"
+            }).format(new Date(profile.created_at));
+            document.getElementById("profileJoined").textContent =
+                "Bergabung sejak " + joined;
+        }
+        document.getElementById("editDisplayName").value =
+            profile.display_name || "";
+        document.getElementById("editUsername").value =
+            profile.username || "";
+        renderAvatar();
+        renderStats();
+    }
+
+    var colorsBox = document.getElementById("avatarColors");
+    Object.keys(auth.AVATAR_COLORS).forEach(function (color) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "avatar-color-choice";
+        btn.dataset.color = color;
+        btn.style.background = auth.AVATAR_COLORS[color];
+        btn.setAttribute("aria-label", "Warna avatar " + color);
+        btn.addEventListener("click", function () {
+            chosenColor = color;
+            renderAvatar();
+        });
+        colorsBox.appendChild(btn);
+    });
+    document.getElementById("shuffleAvatar").addEventListener("click", function () {
+        chosenSeed = Math.random().toString(36).slice(2, 12);
+        renderAvatar();
+    });
+    document.getElementById("profileForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var save = document.getElementById("saveProfile");
+        save.disabled = true;
+        try {
+            await auth.updateProfile({
+                display_name: document.getElementById("editDisplayName").value,
+                username: document.getElementById("editUsername").value,
+                avatar_seed: chosenSeed,
+                avatar_color: chosenColor
+            });
+            show("Profil tersimpan ✓", "success");
+            render();
+        } catch (error) {
+            show(auth.translateAuthError(error), "error");
+        } finally {
+            save.disabled = false;
+        }
+    });
+    document.getElementById("signOutButton").addEventListener("click", async function () {
+        await auth.signOut();
+        render();
+    });
+
+    auth.ready.then(render);
+    document.addEventListener("codestart:auth", render);
+    document.addEventListener("codestart:synced", renderStats);
+})();
+</script>
+</body>
+</html>

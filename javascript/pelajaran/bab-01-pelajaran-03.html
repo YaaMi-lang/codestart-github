@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Output dengan console.log() | CodeStart</title>
+    <link rel="stylesheet" href="../../style.css">
+
+    <style>
+        .lesson03-wrapper {
+            width: min(900px, 92%);
+            margin: 40px auto 80px;
+        }
+
+        .lesson03-breadcrumb {
+            margin-bottom: 25px;
+            color: var(--muted, #a6b4cc);
+        }
+
+        .lesson03-breadcrumb a,
+        .lesson03-navigation a {
+            color: var(--accent, #5593ff);
+            text-decoration: none;
+        }
+
+        .lesson03-hero,
+        .lesson03-panel {
+            padding: 28px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border, #293750);
+            border-radius: 16px;
+            background: var(--panel, #111b2e);
+        }
+
+        .lesson03-hero h1 {
+            font-size: clamp(27px, 5vw, 38px);
+            margin: 12px 0;
+        }
+
+        .lesson03-tag {
+            color: #8db7ff;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .lesson03-panel h2 {
+            margin-top: 0;
+        }
+
+        .lesson03-panel p,
+        .lesson03-panel li {
+            line-height: 1.8;
+        }
+
+        .lesson03-example {
+            padding: 18px;
+            background: #080d18;
+            border: 1px solid var(--border, #293750);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .lesson03-example code {
+            color: #9fc2ff;
+            white-space: pre;
+        }
+
+        .lesson03-editor {
+            width: 100%;
+            min-height: 180px;
+            padding: 16px;
+            resize: vertical;
+            border: 1px solid var(--border, #293750);
+            border-radius: 10px;
+            background: #080d18;
+            color: #b9d4ff;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .lesson03-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .lesson03-btn {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--accent, #5593ff);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .lesson03-btn.secondary {
+            background: #293750;
+        }
+
+        .lesson03-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .lesson03-output {
+            min-height: 75px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #080d18;
+            color: #9fe3ae;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .lesson03-option {
+            display: block;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid var(--border, #293750);
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .lesson03-option input {
+            margin-right: 9px;
+        }
+
+        .lesson03-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .lesson03-navigation {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .lesson03-hero,
+            .lesson03-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../auth.css">
+</head>
+
+<body>
+
+    <main class="lesson03-wrapper">
+
+        <div class="lesson03-breadcrumb">
+            <a href="../bab-01.html">← Kembali ke Bab 1</a>
+            <span> / Lesson 03</span>
+        </div>
+
+        <section class="lesson03-hero">
+            <span class="lesson03-tag">BAB 01 • PELAJARAN 03</span>
+            <h1>🖥️ Output dengan console.log()</h1>
+            <p>
+                Belajar menampilkan informasi, angka, dan hasil perhitungan
+                menggunakan JavaScript.
+            </p>
+            <p>⏱️ Estimasi belajar: 5 menit</p>
+        </section>
+
+        <section class="lesson03-panel">
+            <h2>🎯 Tujuan Pembelajaran</h2>
+            <p>Setelah menyelesaikan pelajaran ini, kamu diharapkan mampu:</p>
+            <ul>
+                <li>Memahami pengertian output dalam pemrograman.</li>
+                <li>Menggunakan perintah console.log().</li>
+                <li>Menampilkan teks dan angka.</li>
+                <li>Menampilkan hasil perhitungan sederhana.</li>
+            </ul>
+        </section>
+
+        <section class="lesson03-panel">
+            <h2>1. Apa Itu Output?</h2>
+            <p>
+                Output adalah hasil yang dikeluarkan oleh sebuah program
+                setelah menjalankan instruksi tertentu.
+            </p>
+            <p>
+                Misalnya, ketika kamu menggunakan kalkulator dan memasukkan
+                angka 5 + 5, hasil yang muncul adalah 10. Angka 10 tersebut
+                merupakan output dari perhitungan.
+            </p>
+            <p>
+                Dalam JavaScript, kita dapat menampilkan output melalui
+                beberapa cara. Salah satu cara paling sederhana adalah
+                menggunakan console.log().
+            </p>
+        </section>
+
+        <section class="lesson03-panel">
+            <h2>2. Mengenal console.log()</h2>
+            <p>
+                <code>console.log()</code> merupakan perintah JavaScript
+                yang digunakan untuk menampilkan informasi ke bagian console.
+                Perintah ini sering digunakan untuk memeriksa hasil program
+                ketika sedang belajar atau melakukan debugging.
+            </p>
+
+            <div class="lesson03-example">
+                <code>console.log("Halo, CodeStart!");</code>
+            </div>
+
+            <p>Hasil yang ditampilkan:</p>
+
+            <div class="lesson03-example">
+                <code>Halo, CodeStart!</code>
+            </div>
+        </section>
+
+        <section class="lesson03-panel">
+            <h2>3. Menampilkan Teks dan Angka</h2>
+            <p>
+                JavaScript dapat menampilkan teks maupun angka menggunakan
+                console.log(). Perhatikan contoh berikut:
+            </p>
+
+            <div class="lesson03-example">
+                <code>console.log("Saya sedang belajar coding");
+console.log(100);
+console.log(25.5);</code>
+            </div>
+
+            <p>Output:</p>
+
+            <div class="lesson03-example">
+                <code>Saya sedang belajar coding
+100
+25.5</code>
+            </div>
+
+            <p>
+                Perhatikan bahwa teks ditulis menggunakan tanda kutip,
+                sedangkan angka dapat ditulis secara langsung tanpa tanda kutip.
+            </p>
+        </section>
+
+        <section class="lesson03-panel">
+            <h2>4. Menampilkan Hasil Perhitungan</h2>
+            <p>
+                Selain teks dan angka, console.log() juga bisa digunakan
+                untuk menampilkan hasil operasi matematika.
+            </p>
+
+            <div class="lesson03-example">
+                <code>console.log(10 + 5);
+console.log(20 - 8);
+console.log(6 * 4);
+console.log(20 / 5);</code>
+            </div>
+
+            <p>Output:</p>
+
+            <div class="lesson03-example">
+                <code>15
+12
+24
+4</code>
+            </div>
+
+            <p>
+                Operator yang digunakan adalah penjumlahan (+), pengurangan (-),
+                perkalian (*), dan pembagian (/).
+            </p>
+        </section>
+
+        <section class="lesson03-panel">
+            <h2>💻 Praktik Langsung</h2>
+            <p>
+                Sekarang coba buat program sederhana untuk menampilkan
+                identitas dan hasil perhitungan.
+            </p>
+
+           <textarea
+                id="codeEditor"
+                class="lesson03-editor"
+                spellcheck="false"
+                placeholder="Tulis kode JavaScript kamu di sini..."
+            ></textarea>
+
+            <div class="lesson03-actions">
+                <button class="lesson03-btn" id="runCode">▶ Jalankan Kode</button>
+                <button class="lesson03-btn secondary" id="resetCode">↻ Reset</button>
+            </div>
+
+            <h3>Output:</h3>
+            <pre id="codeOutput" class="lesson03-output">Hasil program akan muncul di sini...</pre>
+        </section>
+
+        <section class="lesson03-panel">
+            <h2>📝 Kuis Pemahaman</h2>
+            <p><strong>Apa fungsi utama dari console.log() dalam JavaScript?</strong></p>
+
+            <label class="lesson03-option">
+                <input type="radio" name="quiz" value="0">
+                Menghapus seluruh kode program.
+            </label>
+
+            <label class="lesson03-option">
+                <input type="radio" name="quiz" value="1">
+                Mengubah warna halaman website.
+            </label>
+
+            <label class="lesson03-option">
+                <input type="radio" name="quiz" value="2">
+                Menampilkan informasi ke bagian console.
+            </label>
+
+            <button class="lesson03-btn" id="checkAnswer">Periksa Jawaban</button>
+
+            <p id="quizFeedback" class="lesson03-feedback"></p>
+        </section>
+
+        <section class="lesson03-panel" style="text-align: center;">
+            <h2>🏆 Selesaikan Pelajaran</h2>
+            <p>
+                Sudah memahami materi dan mencoba praktiknya?
+                Selesaikan kuis untuk membuka reward XP.
+            </p>
+
+            <button class="lesson03-btn" id="completeLesson">
+                Tandai Selesai (+10 XP)
+            </button>
+
+            <p id="completionMessage"></p>
+        </section>
+
+        <div class="lesson03-navigation">
+            <a href="bab-01-pelajaran-02.html">← Pelajaran Sebelumnya</a>
+            <a href="bab-01-pelajaran-04.html">Pelajaran Selanjutnya →</a>
+        </div>
+
+    </main>
+
+    <script>
+        // CODE PLAYGROUND
+        const editor = document.getElementById("codeEditor");
+        const output = document.getElementById("codeOutput");
+
+        const originalCode = "";
+
+        document.getElementById("runCode").addEventListener("click", () => {
+            const logs = [];
+            const originalLog = console.log;
+
+            try {
+                console.log = (...args) => {
+                    logs.push(
+                        args.map(value => {
+                            if (typeof value === "object" && value !== null) {
+                                return JSON.stringify(value);
+                            }
+                            return String(value);
+                        }).join(" ")
+                    );
+                };
+
+                new Function(editor.value)();
+
+                output.textContent = logs.join("\n") ||
+                    "(Program tidak menghasilkan output)";
+            } catch (error) {
+                output.textContent = error.name + ": " + error.message;
+            } finally {
+                console.log = originalLog;
+            }
+        });
+
+        document.getElementById("resetCode").addEventListener("click", () => {
+            editor.value = originalCode;
+            output.textContent = "Hasil program akan muncul di sini...";
+        });
+
+
+        // KUIS
+        let quizCorrect = false;
+
+        document.getElementById("checkAnswer").addEventListener("click", () => {
+            const selected = document.querySelector('input[name="quiz"]:checked');
+            const feedback = document.getElementById("quizFeedback");
+
+            if (!selected) {
+                feedback.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+                feedback.className = "lesson03-feedback lesson03-incorrect";
+                return;
+            }
+
+            if (selected.value === "2") {
+                quizCorrect = true;
+                feedback.textContent =
+                    "Benar! console.log() digunakan untuk menampilkan informasi ke console.";
+                feedback.className = "lesson03-feedback lesson03-correct";
+            } else {
+                quizCorrect = false;
+                feedback.textContent =
+                    "Belum tepat. Coba baca kembali materi tentang console.log().";
+                feedback.className = "lesson03-feedback lesson03-incorrect";
+            }
+        });
+
+
+        // PROGRES DAN XP
+        const STORAGE_KEY = "codestart-progress-v1";
+        const LESSON_KEY = "0-2";
+
+        function getProgress() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+                if (
+                    saved &&
+                    Array.isArray(saved.completed) &&
+                    typeof saved.xp === "number"
+                ) {
+                    return saved;
+                }
+            } catch (error) {
+                console.warn("Data progres tidak dapat dibaca.", error);
+            }
+
+            return {
+                completed: [],
+                xp: 0
+            };
+        }
+
+        document.getElementById("completeLesson").addEventListener("click", () => {
+            const message = document.getElementById("completionMessage");
+
+            if (!quizCorrect) {
+                message.textContent =
+                    "Selesaikan kuis dengan jawaban yang benar terlebih dahulu.";
+                return;
+            }
+
+            const progress = getProgress();
+
+            if (!progress.completed.includes(LESSON_KEY)) {
+                progress.completed.push(LESSON_KEY);
+                progress.xp += 10;
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+
+                message.textContent =
+                    "Selamat! Pelajaran selesai. Kamu mendapatkan 10 XP! 🎉";
+            } else {
+                message.textContent =
+                    "Pelajaran ini sudah pernah diselesaikan. XP tidak ditambahkan lagi.";
+            }
+
+            document.getElementById("completeLesson").disabled = true;
+        });
+
+        const currentProgress = getProgress();
+
+        if (currentProgress.completed.includes(LESSON_KEY)) {
+            document.getElementById("completionMessage").textContent =
+                "Pelajaran ini sudah pernah kamu selesaikan! 🎉";
+
+            document.getElementById("completeLesson").disabled = true;
+        }
+    </script>
+
+    <script src="../../challenges.js"></script>
+<script src="../../daily.js"></script>
+<script src="../../gamification.js"></script>
+<script src="../../common.js"></script>
+<script src="../../supabase-config.js"></script>
+<script src="../../auth.js"></script>
+</body>
+</html>

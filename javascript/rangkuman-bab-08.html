@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangkuman Bab 08 | CodeStart</title>
+    <meta name="description" content="Rangkuman dan evaluasi Bab 08 Objek di CodeStart.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../index.html" class="nav-link">Beranda</a>
+        <a href="../javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="bab-08.html" class="nav-link">Bab 08</a>
+    </nav>
+</header>
+
+<main class="lesson-page">
+    <a href="bab-08.html" class="lesson-back">← Kembali ke Bab 08</a>
+
+    <section class="lesson-header">
+        <span class="lesson-label">JAVASCRIPT • BAB 08 • RANGKUMAN</span>
+        <h1>Rangkuman Objek</h1>
+        <p>Ulangi inti Bab 08, lalu kerjakan evaluasinya. Jawab semua
+        soal dengan benar setelah menyelesaikan pelajaran bab ini untuk bonus 20 XP.</p>
+        <p id="progressText"></p>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>📚 Rangkuman Materi</h2>
+            <div class="summary-lesson">
+                <h3>Objek &amp; Properti</h3>
+                <p>Data berlabel dalam kurung kurawal; diambil dengan titik.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Ubah &amp; Tambah Properti</h3>
+                <p>Tetapkan nilai baru atau properti baru kapan saja; yang tidak ada = undefined.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Method &amp; this</h3>
+                <p>Fungsi di dalam objek; this menunjuk objek pemiliknya.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Array Berisi Objek</h3>
+                <p>Pola data aplikasi nyata: daftar objek diulang dengan for...of.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Data Siswa</h3>
+                <p>Saring objek dengan if berdasarkan propertinya.</p>
+            </div>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>🧪 Evaluasi Bab 08</h2>
+        <form id="summaryQuiz">
+
+                <div class="lesson-question">
+                    <h3>1. Properti objek diambil dengan?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="0">
+                        Tanda titik
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="1">
+                        Tanda pagar
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="2">
+                        Tanda seru
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>2. Properti yang tidak ada menghasilkan?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="0">
+                        Error
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="1">
+                        undefined
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="2">
+                        0
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>3. Method adalah?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="0">
+                        Properti berisi fungsi
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="1">
+                        Array dalam objek
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="2">
+                        Nama variabel
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>4. this di dalam method menunjuk?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="0">
+                        Fungsi lain
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="1">
+                        Objek pemiliknya
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="2">
+                        Browser
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>5. daftar[0].nama artinya?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="0">
+                        Nama objek pertama
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="1">
+                        Jumlah daftar
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="2">
+                        Properti daftar
+                    </label>
+                </div>
+            <button type="submit" class="button button-primary">Periksa Evaluasi</button>
+            <button type="button" class="button button-secondary" id="retryQuiz">Ulangi</button>
+            <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="bab-08.html" class="button button-secondary">← Kembali ke Bab 08</a>
+        <a href="proyek-bab-08.html" class="button button-primary">Proyek Mini Bab 08 →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script>
+"use strict";
+const STORAGE_KEY = "codestart-progress-v1";
+const BONUS_KEY = "chapter-08-bonus";
+const LESSON_KEYS = ["7-0", "7-1", "7-2", "7-3", "7-4"];
+const ANSWERS = ['0', '1', '0', '1', '0'];
+
+function getProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.completed)) return saved;
+    } catch (_) {}
+    return { completed: [], xp: 0 };
+}
+
+const feedback = document.getElementById("quizFeedback");
+const progress = getProgress();
+const doneCount = LESSON_KEYS.filter(k => progress.completed.includes(k)).length;
+document.getElementById("progressText").textContent =
+    doneCount + " dari " + LESSON_KEYS.length + " pelajaran selesai" +
+    (progress.completed.includes(BONUS_KEY) ? " · Bonus evaluasi sudah diterima ✓" : "");
+
+document.getElementById("summaryQuiz").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    let score = 0;
+    ANSWERS.forEach((answer, i) => {
+        if (form.get("q" + (i + 1)) === answer) score++;
+    });
+    if (score < ANSWERS.length) {
+        feedback.textContent = "Skor kamu " + score + "/" + ANSWERS.length +
+            ". Baca lagi rangkumannya, lalu coba lagi ya.";
+        feedback.className = "quiz-feedback incorrect";
+        return;
+    }
+    const current = getProgress();
+    if (!LESSON_KEYS.every(k => current.completed.includes(k))) {
+        feedback.textContent = "Semua jawaban benar! Bonus 20 XP bisa diklaim " +
+            "setelah semua pelajaran bab ini selesai.";
+        feedback.className = "quiz-feedback correct";
+        return;
+    }
+    if (!current.completed.includes(BONUS_KEY)) {
+        current.completed.push(BONUS_KEY);
+        current.xp = (Number(current.xp) || 0) + 20;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(current)); } catch (_) {}
+        feedback.textContent = "Sempurna! Kamu mendapatkan bonus 20 XP 🎉";
+    } else {
+        feedback.textContent = "Sempurna! Bonus evaluasi bab ini sudah pernah kamu terima.";
+    }
+    feedback.className = "quiz-feedback correct";
+});
+
+document.getElementById("retryQuiz").addEventListener("click", () => {
+    document.getElementById("summaryQuiz").reset();
+    feedback.textContent = "";
+    feedback.className = "quiz-feedback";
+});
+</script>
+<script src="../daily.js"></script>
+<script src="../gamification.js"></script>
+<script src="../common.js"></script>
+<script src="../supabase-config.js"></script>
+<script src="../auth.js"></script>
+</body>
+</html>

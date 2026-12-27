@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>push, pop, dan length | CodeStart</title>
+    <meta name="description" content="Menambah, menghapus, dan menghitung isi array.">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../../index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../../index.html" class="nav-link">Beranda</a>
+        <a href="../../javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="../../javascript/bab-07.html" class="nav-link">Bab 07</a>
+    </nav>
+</header>
+
+<main class="lesson-page">
+    <a href="../bab-07.html" class="lesson-back">← Kembali ke Bab 07</a>
+
+    <section class="lesson-header">
+        <span class="lesson-label">JAVASCRIPT • BAB 07 • PELAJARAN 02</span>
+        <h1>push, pop, dan length</h1>
+        <p>Menambah, menghapus, dan menghitung isi array.</p>
+        <div class="lesson-meta">
+            <span>⏱️ 6 menit</span>
+            <span>📚 Array</span>
+            <span>⭐ Pemula</span>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>🎯 Tujuan Pembelajaran</h2>
+        <p>Setelah mempelajari materi ini, kamu diharapkan mampu:</p>
+        <ul>
+            <li>Menambah, menghapus, dan menghitung isi array.</li>
+            <li>Menjelaskan kembali konsepnya dengan kata-katamu sendiri.</li>
+            <li>Mengubah contoh kode dan memprediksi hasilnya.</li>
+        </ul>
+    </section>
+
+    <section class="lesson-panel lesson-content">
+        <span class="section-eyebrow">MATERI</span>
+        <h2>push, pop, dan length</h2>
+        <p><code>push(item)</code> menambah item di akhir array, <code>pop()</code> menghapus item terakhir, dan <code>length</code> memberi tahu jumlah item.</p>
+        <p>Ketiganya sangat sering dipakai: daftar belanja bertambah saat kamu ingat barang baru, berkurang saat barang sudah dibeli.</p>
+        <p>Perhatikan: <code>length</code> adalah properti, bukan fungsi — ditulis tanpa tanda kurung.</p>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">CONTOH PRAKTIK</span>
+        <h2>Perhatikan Contohnya</h2>
+        <div class="code-example">
+            <div class="code-topbar"><span>JavaScript</span><span>Contoh kode</span></div>
+            <pre><code>let belanja = [&quot;beras&quot;, &quot;telur&quot;];
+belanja.push(&quot;susu&quot;);
+console.log(belanja.length);
+belanja.pop();
+console.log(belanja.length);</code></pre>
+        </div>
+        <p><strong>Tantangan:</strong> Ubah contoh kode di editor sebelah kanan. Sebelum menjalankan, tebak dulu hasilnya.</p>
+    </section>
+
+    <section class="lesson-panel deepen-panel">
+        <span class="section-eyebrow">PENDALAMAN</span>
+        <h2>Array itu rak bernomor</h2>
+        <p>Array seperti rak loker bernomor mulai dari 0. Daftar belanja, daftar nama siswa, daftar skor — semua lebih rapi disimpan dalam satu array daripada puluhan variabel terpisah.</p>
+        <h3>Kesalahan umum pemula</h3>
+        <ul>
+            <li>Mengira indeks mulai dari 1; item pertama ada di indeks 0.</li>
+            <li>Mengakses indeks di luar isi array sehingga hasilnya undefined.</li>
+            <li>Lupa bahwa push menambah di akhir, bukan mengganti item terakhir.</li>
+        </ul>
+        <p>Setelah membaca ini, kerjakan tantangan terperiksa di sebelah kanan.
+        Tebak dulu hasilnya sebelum menekan tombol periksa — tebakan yang
+        meleset justru menunjukkan bagian mana yang belum kamu pahami.</p>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">COBA SENDIRI</span>
+        <h2>🧑‍💻 Praktikkan Kodemu</h2>
+        <p>Ubah kode berikut, lalu tekan Jalankan Kode untuk melihat hasilnya.</p>
+        <textarea id="codeEditor" class="lesson-editor" spellcheck="false">let belanja = [&quot;beras&quot;, &quot;telur&quot;];
+belanja.push(&quot;susu&quot;);
+console.log(belanja.length);
+belanja.pop();
+console.log(belanja.length);</textarea>
+        <div class="editor-actions">
+            <button type="button" class="button button-primary" id="runCode">▶ Jalankan Kode</button>
+            <button type="button" class="button button-secondary" id="resetCode">Reset Kode</button>
+        </div>
+        <div class="output-container">
+            <div class="output-heading">Console Output</div>
+            <pre id="codeOutput">Hasil program akan muncul di sini...</pre>
+        </div>
+    </section>
+
+    <section class="lesson-panel">
+        <span class="section-eyebrow">UJI PEMAHAMAN</span>
+        <h2>📝 Latihan Singkat</h2>
+        <div class="lesson-question">
+            <h3>Setelah push lalu pop, jumlah item array?</h3>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="0">
+                Bertambah satu
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="1">
+                Kembali seperti semula
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="quiz" value="2">
+                Menjadi nol
+            </label>
+            <button type="button" class="button button-primary" id="checkAnswer">Periksa Jawaban</button>
+            <div id="quizFeedback" class="quiz-feedback"></div>
+        </div>
+    </section>
+
+    <section class="lesson-completion">
+        <span class="section-eyebrow">PELAJARAN 02</span>
+        <h2>Sudah Memahami Materi?</h2>
+        <p>Jawab kuis dengan benar dan luluskan tantangan kode, lalu tandai pelajaran ini selesai untuk menyimpan progres dan mendapatkan 10 XP.</p>
+        <button type="button" class="button button-primary" id="completeLesson">Tandai Selesai ✓</button>
+        <p id="completionMessage"></p>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="bab-07-pelajaran-01.html" class="button button-secondary">← Pelajaran Sebelumnya</a>
+        <a href="bab-07-pelajaran-03.html" class="button button-primary">Pelajaran Selanjutnya →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script>
+"use strict";
+const STORAGE_KEY = "codestart-progress-v1";
+const LESSON_KEY = "6-1";
+const CORRECT_ANSWER = "1";
+let quizCorrect = false;
+
+document.getElementById("checkAnswer").addEventListener("click", () => {
+    const selected = document.querySelector('input[name="quiz"]:checked');
+    const feedback = document.getElementById("quizFeedback");
+    if (!selected) {
+        quizCorrect = false;
+        feedback.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+        feedback.className = "quiz-feedback incorrect";
+        return;
+    }
+    quizCorrect = selected.value === CORRECT_ANSWER;
+    feedback.textContent = quizCorrect
+        ? "Benar! push menambah satu, pop menghapus satu, jadi jumlahnya kembali seperti semula."
+        : "Belum tepat. push menambah satu, pop menghapus satu, jadi jumlahnya kembali seperti semula.";
+    feedback.className = "quiz-feedback " + (quizCorrect ? "correct" : "incorrect");
+});
+
+function getProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.completed)) return saved;
+    } catch (_) {}
+    return { completed: [], xp: 0 };
+}
+
+const completeButton = document.getElementById("completeLesson");
+const completionMessage = document.getElementById("completionMessage");
+
+function refreshCompletion() {
+    const done = getProgress().completed.includes(LESSON_KEY);
+    completeButton.textContent = done ? "✓ Pelajaran Selesai" : "Tandai Selesai ✓";
+    if (done) completionMessage.textContent =
+        "Pelajaran ini sudah tersimpan dalam progres belajarmu.";
+}
+
+completeButton.addEventListener("click", () => {
+    const progress = getProgress();
+    if (progress.completed.includes(LESSON_KEY)) {
+        completionMessage.textContent =
+            "Pelajaran ini sudah pernah diselesaikan. XP tidak bertambah lagi.";
+        return;
+    }
+    if (!quizCorrect) {
+        completionMessage.textContent =
+            "Jawab kuis dengan benar terlebih dahulu, lalu tandai selesai.";
+        return;
+    }
+    progress.completed.push(LESSON_KEY);
+    progress.xp = (Number(progress.xp) || 0) + 10;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (_) {}
+    refreshCompletion();
+    completionMessage.textContent = "Hebat! Pelajaran selesai. Kamu mendapatkan 10 XP! 🎉";
+});
+
+refreshCompletion();
+</script>
+<script src="../../challenges.js"></script>
+<script src="../../daily.js"></script>
+<script src="../../gamification.js"></script>
+<script src="../../common.js"></script>
+<script src="../../supabase-config.js"></script>
+<script src="../../auth.js"></script>
+</body>
+</html>

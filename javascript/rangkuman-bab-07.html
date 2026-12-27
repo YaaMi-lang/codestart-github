@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangkuman Bab 07 | CodeStart</title>
+    <meta name="description" content="Rangkuman dan evaluasi Bab 07 Array di CodeStart.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../index.html" class="brand" aria-label="CodeStart Beranda">
+        <span class="brand-icon">&lt;/&gt;</span><span>CodeStart</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../index.html" class="nav-link">Beranda</a>
+        <a href="../javascript.html" class="nav-link">Kelas JavaScript</a>
+        <a href="bab-07.html" class="nav-link">Bab 07</a>
+    </nav>
+</header>
+
+<main class="lesson-page">
+    <a href="bab-07.html" class="lesson-back">← Kembali ke Bab 07</a>
+
+    <section class="lesson-header">
+        <span class="lesson-label">JAVASCRIPT • BAB 07 • RANGKUMAN</span>
+        <h1>Rangkuman Array</h1>
+        <p>Ulangi inti Bab 07, lalu kerjakan evaluasinya. Jawab semua
+        soal dengan benar setelah menyelesaikan pelajaran bab ini untuk bonus 20 XP.</p>
+        <p id="progressText"></p>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>📚 Rangkuman Materi</h2>
+            <div class="summary-lesson">
+                <h3>Array &amp; Indeks</h3>
+                <p>Banyak nilai dalam satu variabel; indeks mulai dari 0.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>push, pop, length</h3>
+                <p>push menambah di akhir, pop menghapus terakhir, length menghitung isi.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>for...of</h3>
+                <p>Mengunjungi tiap item tanpa mengatur indeks.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>includes &amp; indexOf</h3>
+                <p>includes menjawab ada/tidak, indexOf memberi posisi atau -1.</p>
+            </div>
+            <div class="summary-lesson">
+                <h3>Daftar Belanja</h3>
+                <p>Gabungan push + perulangan untuk daftar bernomor.</p>
+            </div>
+    </section>
+
+    <section class="lesson-panel">
+        <h2>🧪 Evaluasi Bab 07</h2>
+        <form id="summaryQuiz">
+
+                <div class="lesson-question">
+                    <h3>1. Indeks item pertama array adalah?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="0">
+                        1
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="1">
+                        0
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="2">
+                        -1
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>2. push berfungsi untuk?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="0">
+                        Menghapus item
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="1">
+                        Menambah item di akhir
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="2">
+                        Mengurutkan
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>3. length ditulis dengan?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="0">
+                        length()
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="1">
+                        length
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="2">
+                        length[]
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>4. for...of memberi kita?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="0">
+                        Indeks
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="1">
+                        Isi item
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="2">
+                        Panjang array
+                    </label>
+                </div>
+                <div class="lesson-question">
+                    <h3>5. indexOf item yang tidak ada menghasilkan?</h3>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="0">
+                        0
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="1">
+                        -1
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="2">
+                        false
+                    </label>
+                </div>
+            <button type="submit" class="button button-primary">Periksa Evaluasi</button>
+            <button type="button" class="button button-secondary" id="retryQuiz">Ulangi</button>
+            <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <div class="lesson-navigation">
+        <a href="bab-07.html" class="button button-secondary">← Kembali ke Bab 07</a>
+        <a href="proyek-bab-07.html" class="button button-primary">Proyek Mini Bab 07 →</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 CodeStart — Start Your Coding Journey!</p>
+</footer>
+
+<script>
+"use strict";
+const STORAGE_KEY = "codestart-progress-v1";
+const BONUS_KEY = "chapter-07-bonus";
+const LESSON_KEYS = ["6-0", "6-1", "6-2", "6-3", "6-4"];
+const ANSWERS = ['1', '1', '1', '1', '1'];
+
+function getProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.completed)) return saved;
+    } catch (_) {}
+    return { completed: [], xp: 0 };
+}
+
+const feedback = document.getElementById("quizFeedback");
+const progress = getProgress();
+const doneCount = LESSON_KEYS.filter(k => progress.completed.includes(k)).length;
+document.getElementById("progressText").textContent =
+    doneCount + " dari " + LESSON_KEYS.length + " pelajaran selesai" +
+    (progress.completed.includes(BONUS_KEY) ? " · Bonus evaluasi sudah diterima ✓" : "");
+
+document.getElementById("summaryQuiz").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    let score = 0;
+    ANSWERS.forEach((answer, i) => {
+        if (form.get("q" + (i + 1)) === answer) score++;
+    });
+    if (score < ANSWERS.length) {
+        feedback.textContent = "Skor kamu " + score + "/" + ANSWERS.length +
+            ". Baca lagi rangkumannya, lalu coba lagi ya.";
+        feedback.className = "quiz-feedback incorrect";
+        return;
+    }
+    const current = getProgress();
+    if (!LESSON_KEYS.every(k => current.completed.includes(k))) {
+        feedback.textContent = "Semua jawaban benar! Bonus 20 XP bisa diklaim " +
+            "setelah semua pelajaran bab ini selesai.";
+        feedback.className = "quiz-feedback correct";
+        return;
+    }
+    if (!current.completed.includes(BONUS_KEY)) {
+        current.completed.push(BONUS_KEY);
+        current.xp = (Number(current.xp) || 0) + 20;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(current)); } catch (_) {}
+        feedback.textContent = "Sempurna! Kamu mendapatkan bonus 20 XP 🎉";
+    } else {
+        feedback.textContent = "Sempurna! Bonus evaluasi bab ini sudah pernah kamu terima.";
+    }
+    feedback.className = "quiz-feedback correct";
+});
+
+document.getElementById("retryQuiz").addEventListener("click", () => {
+    document.getElementById("summaryQuiz").reset();
+    feedback.textContent = "";
+    feedback.className = "quiz-feedback";
+});
+</script>
+<script src="../daily.js"></script>
+<script src="../gamification.js"></script>
+<script src="../common.js"></script>
+<script src="../supabase-config.js"></script>
+<script src="../auth.js"></script>
+</body>
+</html>
